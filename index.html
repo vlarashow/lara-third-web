@@ -178,6 +178,10 @@
     .av{width:28px;height:28px;border-radius:50%;object-fit:cover;display:inline-grid;place-items:center;background:var(--primary);color:#fff;font-weight:800;flex:none;vertical-align:middle;margin-inline-end:6px}
     dialog{width:min(440px,94vw);max-height:85dvh;border-radius:18px;border:1px solid var(--glass-border);background:var(--bg);color:var(--text);font-family:inherit}
     dialog>*{margin-bottom:8px;max-width:100%}
+    .me{display:inline-flex;align-items:center;cursor:pointer;font-size:.74rem;font-weight:800;min-width:0}
+    .me b{max-width:84px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+    .who{cursor:pointer}
+    @media (max-width:560px){header .brand h1{display:none}}
   </style>
   <script>
 // حارس لارا: لا يدخل إلا صاحب حساب مسجل في موقع لارا
@@ -271,6 +275,13 @@ html.lg-ok #lg{display:none}
     /* ===== صلاحيات المشرف (بنفس بيانات موقع لارا) ===== */
     const notify = (uid, kind, text) => F.addDoc(F.collection(db, 'notices', uid, 'items'),
       { ...(kind && { kind }), text, read: false, createdAt: F.serverTimestamp(), createdAtText: now() });
+    async function warn(uid, both) {
+      const t = prompt('نص التحذير:')?.trim(); if (!t) return;
+      await F.addDoc(F.collection(db, 'libraryNotices', uid, 'items'), { text: t, both, read: false, createdAt: F.serverTimestamp() });
+      if (both) await notify(uid, '', t);
+      alert('أُرسل التحذير');
+    }
+
     async function openPanel() {
       document.getElementById('lgPanel')?.remove();
       const rows = el('div');
@@ -292,7 +303,8 @@ html.lg-ok #lg{display:none}
           });
           const row = el('div', { className: 'lgUser' }, el('p', { textContent: `${u.displayName || 'مستخدم'} — ${u.email || ''} ${b ? '(محظور من المكتبة)' : ''}` }),
             act(u.isVerified ? 'إلغاء التوثيق (ولارا)' : 'توثيق (ولارا)', () => F.setDoc(ref('users', u.uid), { isVerified: !u.isVerified }, { merge: true })),
-            act('تحذير', async () => { const t = prompt('نص التحذير:')?.trim(); if (t) await notify(u.uid, '', t); }),
+            act('تحذير للمكتبة', () => warn(u.uid, false)),
+            act('تحذير للمكتبة ولارا', () => warn(u.uid, true)),
             b ? act('رفع الحظر', () => F.deleteDoc(ref('libraryBans', u.uid)))
               : act('حظر من المكتبة', async () => { if (confirm('حظر من المكتبة فقط؟')) await F.setDoc(ref('libraryBans', u.uid), { name: u.displayName || '', at: F.serverTimestamp() }); }));
           rows.append(row);
@@ -388,11 +400,56 @@ html.lg-ok #lg{display:none}
     myPins = new Set(cloud?.titles || local); refreshBooks();
     savePins = () => { const titles = [...myPins]; try { localStorage.setItem(key, JSON.stringify(titles)); } catch {} F.setDoc(ref('libraryPins', user.uid), { titles }).catch(console.error); };
 
+    /* الملف الشخصي */
+    F.setDoc(ref('libraryProfiles', user.uid), { name, username: profile?.username || '', photo, verified: admin || !!profile?.isVerified }).catch(console.error);
+    async function viewProfile(uid, x = {}) {
+      dlg.dataset.view = '';
+      const c = await read('libraryProfiles', uid).catch(() => null) || {};
+      const n = c.name || x.authorName || 'مستخدم', u = c.username || x.authorUsername;
+      const s = await F.getDocs(F.query(F.collection(db, 'libraryPosts'), F.where('uid', '==', uid)));
+      show('الملف الشخصي', el('div', {}, avatar(c.photo || x.authorPhoto, n), el('strong', { textContent: n }), ...(c.verified ? [badge()] : [])),
+        el('p', { textContent: (u ? '@' + u + ' · ' : '') + 'مشاركاته في المكتبة: ' + s.size }),
+        ...s.docs.slice(0, 20).map(d => el('p', { className: 'glass empty', style: 'padding:8px', textContent: d.data().text || '(صورة)' })));
+    }
+
+    /* الدعم: التحذيرات والرسائل */
+    const help = btn('🛟 الدعم', () => support());
+    document.querySelector('header').append(help);
+    const docs = s => s.docs.map(d => ({ ...d.data(), id: d.id, ref: d.ref })).sort((a, b) => (b.createdAt?.seconds || 0) - (a.createdAt?.seconds || 0));
+    let notices = [], tickets = [];
+    const dot = () => {
+      const k = admin ? tickets.filter(t => !t.reply).length : notices.filter(n => !n.read).length + tickets.filter(t => t.reply && !t.seen).length;
+      help.textContent = '🛟 الدعم' + (k ? ` (${k})` : '');
+    };
+    F.onSnapshot(F.collection(db, 'libraryNotices', user.uid, 'items'), s => { notices = docs(s); dot(); }, console.error);
+    const mine = F.collection(db, 'libraryTickets');
+    F.onSnapshot(admin ? mine : F.query(mine, F.where('uid', '==', user.uid)), s => { tickets = docs(s); dot(); }, console.error);
+    async function support() {
+      dlg.dataset.view = '';
+      const box = t => el('div', { className: 'glass empty', style: 'padding:8px;text-align:start' }, el('p', { textContent: t }));
+      const list = tickets.map(t => {
+        const b = box(`${admin ? t.name + ': ' : 'رسالتك: '}${t.text}${t.reply ? '\nرد المشرف: ' + t.reply : ''}`);
+        b.firstChild.style.whiteSpace = 'pre-wrap';
+        if (admin) b.append(btn('رد', async () => { const r = prompt('ردك:')?.trim(); if (r) { await F.updateDoc(t.ref, { reply: r, seen: false }); await support(); } }),
+          btn('حذف', async () => { await F.deleteDoc(t.ref); dlg.close(); }));
+        return b;
+      });
+      const input = el('textarea', { className: 'search-input', rows: 3, maxLength: 1000, placeholder: 'اكتب رسالتك للدعم...', style: 'display:block;width:100%;border-radius:12px' });
+      show('🛟 الدعم', ...notices.map(n => box('⚠️ ' + n.text + (n.both ? ' (في المكتبة ولارا)' : ''))),
+        ...(admin ? [] : [input, btn('إرسال', async () => {
+          const t = input.value.trim(); if (!t) return;
+          await F.addDoc(mine, { uid: user.uid, name, text: t, reply: '', seen: true, createdAt: F.serverTimestamp() });
+          input.value = ''; alert('وصلت رسالتك');
+        })]), ...list, ...(list.length || notices.length ? [] : [el('p', { textContent: 'لا توجد رسائل' })]));
+      for (const n of notices) if (!n.read) F.updateDoc(n.ref, { read: true }).catch(console.error);
+      if (!admin) for (const t of tickets) if (t.reply && !t.seen) F.updateDoc(t.ref, { seen: true }).catch(console.error);
+    }
+
     /* مشاركة الآراء: نفس مشاركات موقع لارا */
     const sub = document.querySelector('header .brand p');
     sub.replaceChildren(name + (profile?.username ? ` @${profile.username}` : ''));
     if (admin || profile?.isVerified) sub.append(badge());
-    document.querySelector('header .brand-icon').replaceWith(avatar(photo, name));
+    document.querySelector('header .brand-icon').replaceWith(el('span', { className: 'me', onclick: () => viewProfile(user.uid, { authorName: name }) }, avatar(photo, name), el('b', { textContent: name })));
     let image = '';
     const text = el('textarea', { className: 'search-input', placeholder: 'اكتب رأيك هنا...', rows: 3, style: 'max-width:none;border-radius:16px;flex:none' });
     const file = el('input', { type: 'file', accept: 'image/*', onchange: async () => {
@@ -413,7 +470,7 @@ html.lg-ok #lg{display:none}
         text.value = ''; clearImage();
       }), posts));
 
-    const head = x => el('div', {}, avatar(x.uid === user.uid ? photo : x.authorPhoto, x.authorName), el('strong', { textContent: x.authorName || 'مستخدم' }),
+    const head = x => el('div', {}, el('span', { className: 'who', onclick: () => viewProfile(x.uid, x) }, avatar(x.uid === user.uid ? photo : x.authorPhoto, x.authorName), el('strong', { textContent: x.authorName || 'مستخدم' })),
       ...(x.isAuthorAdmin || x.isAuthorVerified || (x.uid === user.uid && profile?.isVerified) ? [badge()] : []),
       el('small', { textContent: `${x.authorUsername ? ' @' + x.authorUsername : ''}${x.isAuthorAdmin ? ' · مشرف' : ''} · ${x.createdAtText || ''}` }));
     const body = x => el('p', { textContent: x.text || '', style: 'white-space:pre-wrap;overflow-wrap:anywhere' });
