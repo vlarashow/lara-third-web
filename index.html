@@ -169,11 +169,20 @@
     header .brand p { font-size: 0.7rem; }
     header .glass-btn { padding: 3px 10px; font-size: 0.76rem; }
     .verified { width: 15px; height: 15px; color: #ff7a00; vertical-align: middle; margin-inline: 3px; }
+    [hidden]{display:none!important}
+    header{padding:4px 8px;flex-wrap:nowrap;gap:4px;border-radius:14px;margin-inline:6px}
+    header .brand{min-width:0;gap:6px}header .brand>div:last-child{min-width:0}
+    header .brand h1{font-size:.76rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    header .brand p{display:none}header .brand-icon{width:26px;height:26px;flex:none}
+    header .glass-btn{padding:1px 7px;font-size:.72rem;white-space:nowrap}
+    .av{width:28px;height:28px;border-radius:50%;object-fit:cover;display:inline-grid;place-items:center;background:var(--primary);color:#fff;font-weight:800;flex:none;vertical-align:middle;margin-inline-end:6px}
+    dialog{width:min(440px,94vw);max-height:85dvh;border-radius:18px;border:1px solid var(--glass-border);background:var(--bg);color:var(--text);font-family:inherit}
+    dialog>*{margin-bottom:8px;max-width:100%}
   </style>
   <script>
 // حارس لارا: لا يدخل إلا صاحب حساب مسجل في موقع لارا
 (() => {
-  const https://vlarashow.github.io/lara-game/ = '../index.html'; // ◄ ضع هنا رابط موقع لارا
+  const LARA_URL = 'https://vlarashow.github.io/lara-game/';
   const CONFIG = { apiKey: 'AIzaSyAVP8GeK3LGTMum57hFFN6WEHKE-tvOKVQ', authDomain: 'lara-show.firebaseapp.com', projectId: 'lara-show', appId: '1:836765177428:web:99bf00b8d957788e9a3fc1' };
   const SITE_KEY = '6LdAW1IuAAAAAAd5oARtEDiKDR_Rqt1dwto3xTvv';
   const ADMIN_UID = 'EkR92IGfg8QbwR3TPZ1a4qtvo5m1';
@@ -237,6 +246,7 @@ html.lg-ok #lg{display:none}
         if (!admin) {
           if (!user.emailVerified && user.providerData.some(p => p.providerId === 'password')) return reject('فعّل بريدك الإلكتروني أولاً');
           const [ban, profile, site] = await Promise.all([read('banned', user.uid), read('users', user.uid), read('site', 'config')]);
+          if (await read('libraryBans', user.uid).catch(() => null)) return reject('تم حظرك من المكتبة');
           if (ban?.deleted || ban?.disabled) return reject(ban.reason || 'حسابك معطّل أو محذوف');
           if (!profile) return reject('هذا الحساب غير مسجل في موقع لارا');
           if (site?.maintenance) return reject('الموقع تحت الصيانة');
@@ -261,32 +271,6 @@ html.lg-ok #lg{display:none}
     /* ===== صلاحيات المشرف (بنفس بيانات موقع لارا) ===== */
     const notify = (uid, kind, text) => F.addDoc(F.collection(db, 'notices', uid, 'items'),
       { ...(kind && { kind }), text, read: false, createdAt: F.serverTimestamp(), createdAtText: now() });
-    const ban = (u, kind, reason) => F.setDoc(ref('banned', u.uid), {
-      deleted: kind === 'deleted', disabled: kind === 'disabled', reason,
-      name: u.displayName || '', email: u.email || '', at: F.serverTimestamp() });
-
-    // الحذف مع حفظ نسخة في سلة المحذوفات، حتى يمكن استعادتها من موقع لارا
-    async function removeAccount(u, reason) {
-      await ban(u, 'deleted', reason);
-      const keep = (id, item) => F.setDoc(ref('trash', u.uid, 'items', id), item);
-      const profile = await read('users', u.uid);
-      if (profile) await keep('user', { kind: 'user', data: profile });
-      for (const { id: postId, data: post } of await list('posts')) {
-        const own = post.uid === u.uid;
-        for (const { id: replyId, data: reply } of await list('posts', postId, 'replies')) {
-          if (!own && reply.uid !== u.uid) continue;
-          await keep(`reply_${postId}_${replyId}`, { kind: 'reply', postId, replyId, postOwner: post.uid, data: reply });
-          await F.deleteDoc(ref('posts', postId, 'replies', replyId));
-        }
-        if (own) { await keep(`post_${postId}`, { kind: 'post', postId, data: post }); await F.deleteDoc(ref('posts', postId)); }
-      }
-      for (const n of await list('usernames')) if (n.data.uid === u.uid) await F.deleteDoc(ref('usernames', n.id));
-      for (const q of await list('support_requests')) if (q.data.uid === u.uid) await F.deleteDoc(ref('support_requests', q.id));
-      for (const n of await list('notices', u.uid, 'items')) await F.deleteDoc(ref('notices', u.uid, 'items', n.id));
-      await F.deleteDoc(ref('appeals', u.uid));
-      await F.deleteDoc(ref('users', u.uid));
-    }
-
     async function openPanel() {
       document.getElementById('lgPanel')?.remove();
       const rows = el('div');
@@ -296,35 +280,21 @@ html.lg-ok #lg{display:none}
       const panel = el('div', { id: 'lgPanel' }, el('div', { className: 'lgBox' }, btn('إغلاق', () => panel.remove()), search), rows);
       document.body.append(panel);
       try {
-        const [users, bans] = await Promise.all([list('users'), list('banned')]);
+        const [users, bans] = await Promise.all([list('users'), list('libraryBans')]);
         const all = new Map(users.map(x => [x.id, { ...x.data, uid: x.id }]));
         const banned = new Map(bans.map(x => [x.id, x.data]));
-        for (const [uid, b] of banned) if (!all.has(uid)) all.set(uid, { uid, displayName: b.name, email: b.email });
+        for (const [uid, b] of banned) if (!all.has(uid)) all.set(uid, { uid, displayName: b.name });
         for (const u of all.values()) {
           if (u.uid === ADMIN_UID) continue;
           const b = banned.get(u.uid);
-          const state = !b ? '' : b.deleted ? 'محذوف' : b.disabled ? 'معطّل' : 'موقوف عن النشر';
-          const act = (label, ask, job) => btn(label, async () => {
-            const text = ask ? prompt(ask) : '';
-            if (text === null) return;
-            try { await job(text.trim()); await openPanel(); }
-            catch (e) { alert('تعذّر التنفيذ: ' + (e.code || e.message)); }
+          const act = (label, job) => btn(label, async () => {
+            try { await job(); await openPanel(); } catch (e) { alert('تعذّر التنفيذ: ' + (e.code || e.message)); }
           });
-          const row = el('div', { className: 'lgUser' }, el('p', { textContent: `${u.displayName || 'مستخدم'} — ${u.email || ''} ${state}` }));
-          if (b?.deleted) row.append(el('a', { href: LARA_URL, textContent: 'استعادته من موقع لارا' }));
-          else {
-            row.append(
-              act(u.isVerified ? 'إلغاء التوثيق' : 'توثيق', '', () => F.setDoc(ref('users', u.uid), { isVerified: !u.isVerified }, { merge: true })),
-              act('تحذير', 'نص التحذير:', async t => { if (t) await notify(u.uid, '', t); }));
-            if (b) row.append(act('رفع العقوبة', 'ملاحظة (اختيارية):', async t => {
-              await notify(u.uid, b.disabled ? 'enabled' : 'allowed', t);
-              await F.deleteDoc(ref('banned', u.uid));
-              await F.deleteDoc(ref('appeals', u.uid));
-            }));
-            if (!b) row.append(act('إيقاف النشر', 'السبب:', t => ban(u, 'ban', t || 'تم إيقاف النشر في حسابك لمخالفة قوانين الموقع.')));
-            if (!b?.disabled) row.append(act('تعطيل', 'السبب:', t => ban(u, 'disabled', t || 'تم تعطيل حسابك لمخالفة قوانين الموقع.')));
-            row.append(act('حذف', 'سبب الحذف (سيُحذف الحساب ومشاركاته):', t => removeAccount(u, t || 'تم حذف حسابك من الموقع لمخالفة القوانين.')));
-          }
+          const row = el('div', { className: 'lgUser' }, el('p', { textContent: `${u.displayName || 'مستخدم'} — ${u.email || ''} ${b ? '(محظور من المكتبة)' : ''}` }),
+            act(u.isVerified ? 'إلغاء التوثيق (ولارا)' : 'توثيق (ولارا)', () => F.setDoc(ref('users', u.uid), { isVerified: !u.isVerified }, { merge: true })),
+            act('تحذير', async () => { const t = prompt('نص التحذير:')?.trim(); if (t) await notify(u.uid, '', t); }),
+            b ? act('رفع الحظر', () => F.deleteDoc(ref('libraryBans', u.uid)))
+              : act('حظر من المكتبة', async () => { if (confirm('حظر من المكتبة فقط؟')) await F.setDoc(ref('libraryBans', u.uid), { name: u.displayName || '', at: F.serverTimestamp() }); }));
           rows.append(row);
         }
       } catch (e) { rows.textContent = 'تعذّر تحميل الحسابات: ' + (e.code || e.message); }
@@ -338,7 +308,9 @@ html.lg-ok #lg{display:none}
       try { await fn(); } catch (e) { alert('تعذّر التنفيذ: ' + (e.code || e.message)); } } });
     const now = () => new Date().toLocaleString('ar-IQ', { timeZone: 'Asia/Baghdad' });
     const name = profile?.displayName || user.displayName || (user.email || 'مستخدم').split('@')[0];
-    const author = () => ({ uid: user.uid, authorName: name, authorUsername: profile?.username || '', isAuthorAdmin: admin,
+    const photo = profile?.photoURL || user.photoURL || '';
+    const avatar = (src, n) => /^(https:|data:image\/)/.test(src || '') ? el('img', { className: 'av', src, alt: '', referrerPolicy: 'no-referrer' }) : el('span', { className: 'av', textContent: (n || '؟')[0] });
+    const author = () => ({ authorPhoto: photo, uid: user.uid, authorName: name, authorUsername: profile?.username || '', isAuthorAdmin: admin,
       isAuthorVerified: admin || !!profile?.isVerified, createdAt: F.serverTimestamp(), createdAtText: now() });
     function badge() {
       const s = document.createElement('span');
@@ -348,8 +320,9 @@ html.lg-ok #lg{display:none}
     }
     const allowed = async () => {
       if (admin) return true;
-      const [ban, site] = await Promise.all([read('banned', user.uid), read('site', 'config')]);
-      if (!ban && !site?.postsLocked) return true;
+      const [b1, b2, site, lib] = await Promise.all([read('banned', user.uid), read('libraryBans', user.uid), read('site', 'config'), read('libraryMeta', 'config')]);
+      const ban = b1 || b2;
+      if (!ban && !site?.postsLocked && !lib?.postsLocked) return true;
       alert(ban ? 'حسابك موقوف عن النشر' : 'النشر متوقف مؤقتاً'); return false;
     };
 
@@ -360,83 +333,128 @@ html.lg-ok #lg{display:none}
       refreshBooks(); manage();
     }, () => {});
 
-    const panel = el('section', { className: 'glass book-card', hidden: true, style: 'margin-bottom:16px' });
+    const dlg = el('dialog'); document.body.append(dlg);
+    const show = (title, ...k) => { dlg.replaceChildren(el('h3', { textContent: title }), ...k, btn('إغلاق', () => dlg.close())); if (!dlg.open) dlg.showModal(); };
+    let config = {};
+    const setConfig = async v => { await F.setDoc(ref('libraryMeta', 'config'), v, { merge: true }); };
+    function form(i) {
+      const b = BOOKS[i] || { icon: '📘', color: 'linear-gradient(135deg,#0f766e,#115e59)', status: 'جاهز' };
+      const inputs = [['title', 'اسم الملزمة'], ['grade', 'الصف'], ['desc', 'الوصف'], ['url', 'الرابط'], ['icon', 'الرمز']]
+        .map(([k, p]) => el('input', { name: k, placeholder: p, value: b[k] || '', className: 'search-input', style: 'display:block;width:100%' }));
+      const st = el('select', { className: 'search-input' }, el('option', { textContent: 'جاهز' }), el('option', { textContent: 'قريباً' }));
+      st.value = b.status;
+      show(i === undefined ? 'إضافة ملزمة' : 'تعديل ملزمة', ...inputs, st, btn('حفظ', async () => {
+        const v = { ...b, status: st.value }; for (const n of inputs) v[n.name] = n.value.trim();
+        if (!v.title) return alert('اكتب الاسم');
+        if (/^\s*(javascript|data):/i.test(v.url)) return alert('رابط غير مسموح');
+        BOOKS[i ?? BOOKS.length] = v; await save(); manage();
+      }));
+    }
     function manage() {
-      if (!admin) return;
-      const edit = async i => {
-        const b = { ...(BOOKS[i] || { icon: '📘', color: 'linear-gradient(135deg,#0f766e,#115e59)', pinned: false }) };
-        for (const [k, label] of [['title', 'اسم البوابة'], ['grade', 'الصف'], ['desc', 'الوصف'], ['url', 'الرابط']]) {
-          const v = prompt(label, b[k] || ''); if (v === null) return; b[k] = v.trim();
-        }
-        if (!b.title) return;
-        if (/^\s*(javascript|data):/i.test(b.url)) return alert('رابط غير مسموح');
-        b.status = confirm('هل هي جاهزة للفتح؟ (إلغاء = قريباً)') ? 'جاهز' : 'قريباً';
-        BOOKS[i ?? BOOKS.length] = b; await save();
-      };
-      panel.replaceChildren(el('h2', { textContent: '⚙️ الإدارة' }), btn('👥 الحسابات', openPanel), btn('+ إضافة بوابة', () => edit()),
-        ...BOOKS.map((b, i) => el('div', {}, el('strong', { textContent: b.title + ' ' }),
-          btn(b.pinned ? 'إلغاء التثبيت' : '📌 تثبيت', () => { b.pinned = !b.pinned; return save(); }),
-          btn('✏️ تعديل', () => edit(i)),
-          btn('🗑️ حذف', () => { if (confirm('حذف البوابة؟')) { BOOKS.splice(i, 1); return save(); } }))));
+      if (!admin || !dlg.open || dlg.dataset.view !== 'books') return;
+      const move = (i, d) => { const j = i + d; if (j < 0 || j >= BOOKS.length) return; [BOOKS[i], BOOKS[j]] = [BOOKS[j], BOOKS[i]]; return save(); };
+      show('الملازم', btn('+ إضافة', () => form()), ...BOOKS.map((b, i) => el('div', {}, el('strong', { textContent: b.title + ' ' }),
+        btn('↑', () => move(i, -1)), btn('↓', () => move(i, 1)), btn('✏️', () => form(i)),
+        btn(b.pinned ? 'إلغاء تثبيت الجميع' : '📌 للجميع', () => { b.pinned = !b.pinned; return save(); }),
+        btn('🗑️', () => { if (confirm('حذف الملزمة؟')) { BOOKS.splice(i, 1); return save(); } }))));
     }
-    if (admin) {
-      document.querySelector('header').append(btn('⚙️ إدارة', () => { panel.hidden = !panel.hidden; }));
-      document.querySelector('main').prepend(panel); manage();
+    async function reports() {
+      const s = await F.getDocs(F.collection(db, 'libraryReports'));
+      show('البلاغات', ...(s.empty ? [el('p', { textContent: 'لا توجد بلاغات' })] : s.docs.map(d => el('div', {}, el('p', { textContent: d.data().text || '(صورة)' }),
+        btn('حذف المشاركة', async () => { await F.deleteDoc(ref('libraryPosts', d.data().postId)); await F.deleteDoc(d.ref); await reports(); }),
+        btn('تجاهل', async () => { await F.deleteDoc(d.ref); await reports(); })))));
     }
+    async function menu() {
+      dlg.dataset.view = '';
+      const count = async c => (await F.getDocs(F.collection(db, c))).size;
+      const [u, p, r] = await Promise.all(['users', 'libraryPosts', 'libraryReports'].map(count));
+      show('⚙️ إعدادات المشرف', el('p', { textContent: `الحسابات: ${u} · المشاركات: ${p} · البلاغات: ${r}` }),
+        btn('👥 الحسابات', () => { dlg.close(); return openPanel(); }),
+        btn('📚 الملازم', () => { dlg.dataset.view = 'books'; dlg.showModal(); manage(); }),
+        btn('🚩 البلاغات', reports),
+        btn(config.postsLocked ? '🔓 تشغيل النشر' : '🔒 إيقاف النشر', async () => { await setConfig({ postsLocked: !config.postsLocked }); config.postsLocked = !config.postsLocked; await menu(); }),
+        btn('📢 الإعلان', async () => { const t = prompt('نص الإعلان (فارغ للإزالة):', config.announce || ''); if (t !== null) await setConfig({ announce: t.trim() }); }));
+    }
+    if (admin) document.querySelector('header').append(btn('⚙️ المشرف', menu));
+
+    const news = el('div', { className: 'glass empty', hidden: true, style: 'padding:10px;margin-bottom:12px' });
+    document.querySelector('main').prepend(news);
+    F.onSnapshot(ref('libraryMeta', 'config'), d => { config = d.data() || {}; news.textContent = '📢 ' + (config.announce || ''); news.hidden = !config.announce; }, () => {});
+
+    /* التثبيت الشخصي: يراه صاحبه فقط */
+    const key = 'pins_' + user.uid;
+    let local = []; try { local = JSON.parse(localStorage.getItem(key)) || []; } catch {}
+    const cloud = await read('libraryPins', user.uid).catch(() => null);
+    myPins = new Set(cloud?.titles || local); refreshBooks();
+    savePins = () => { const titles = [...myPins]; try { localStorage.setItem(key, JSON.stringify(titles)); } catch {} F.setDoc(ref('libraryPins', user.uid), { titles }).catch(console.error); };
 
     /* مشاركة الآراء: نفس مشاركات موقع لارا */
     const sub = document.querySelector('header .brand p');
     sub.replaceChildren(name + (profile?.username ? ` @${profile.username}` : ''));
     if (admin || profile?.isVerified) sub.append(badge());
-    document.querySelector('header').append(btn('💬 الآراء', () => text.scrollIntoView({ behavior: 'smooth', block: 'center' })));
+    document.querySelector('header .brand-icon').replaceWith(avatar(photo, name));
     let image = '';
     const text = el('textarea', { className: 'search-input', placeholder: 'اكتب رأيك هنا...', rows: 3, style: 'max-width:none;border-radius:16px;flex:none' });
     const file = el('input', { type: 'file', accept: 'image/*', onchange: async () => {
-      image = ''; if (!file.files[0]) return;
+      image = ''; preview.hidden = true; if (!file.files[0]) return;
       const bmp = await createImageBitmap(file.files[0]), r = Math.min(1, 900 / Math.max(bmp.width, bmp.height));
       const c = el('canvas', { width: bmp.width * r, height: bmp.height * r });
-      c.getContext('2d').drawImage(bmp, 0, 0, c.width, c.height); image = c.toDataURL('image/jpeg', 0.7);
+      c.getContext('2d').drawImage(bmp, 0, 0, c.width, c.height); image = c.toDataURL('image/jpeg', 0.7); preview.firstChild.src = image; preview.hidden = false;
     } });
+    const clearImage = () => { image = file.value = ''; preview.hidden = true; };
+    const preview = el('div', { hidden: true }, el('img', { style: 'max-height:120px;border-radius:12px' }), btn('✖ إزالة', clearImage));
+    const subject = el('select', { className: 'search-input', style: 'flex:none' }, ...['عام', ...BOOKS.map(b => b.title)].map(t => el('option', { textContent: t })));
     const posts = el('div', { style: 'display:flex;flex-direction:column;gap:12px' });
-    document.querySelector('main').append(el('section', { style: 'margin-top:28px;display:flex;flex-direction:column;gap:10px' },
-      el('h2', { textContent: '💬 مشاركة الآراء' }), text, file,
+    document.querySelector('main').append(el('section', { id: 'opinions', hidden: true, style: 'display:flex;flex-direction:column;gap:10px' },
+      el('h2', { textContent: '💬 مشاركة الآراء' }), subject, text, file, preview,
       btn('نشر المشاركة', async () => {
         const t = text.value.trim(); if ((!t && !image) || !await allowed()) return;
-        await F.addDoc(F.collection(db, 'posts'), { ...author(), authorPhoto: profile?.photoURL || '', text: t, image });
-        text.value = file.value = image = '';
+        await F.addDoc(F.collection(db, 'libraryPosts'), { ...author(), text: t, image, subject: subject.value });
+        text.value = ''; clearImage();
       }), posts));
 
-    const head = x => el('div', {}, el('strong', { textContent: x.authorName || 'مستخدم' }),
+    const head = x => el('div', {}, avatar(x.uid === user.uid ? photo : x.authorPhoto, x.authorName), el('strong', { textContent: x.authorName || 'مستخدم' }),
       ...(x.isAuthorAdmin || x.isAuthorVerified || (x.uid === user.uid && profile?.isVerified) ? [badge()] : []),
       el('small', { textContent: `${x.authorUsername ? ' @' + x.authorUsername : ''}${x.isAuthorAdmin ? ' · مشرف' : ''} · ${x.createdAtText || ''}` }));
     const body = x => el('p', { textContent: x.text || '', style: 'white-space:pre-wrap;overflow-wrap:anywhere' });
     const open = new Set();
-    F.onSnapshot(F.collection(db, 'posts'), snap => {
+    F.onSnapshot(F.collection(db, 'libraryPosts'), snap => {
       const all = snap.docs.map(d => ({ ...d.data(), id: d.id }))
         .sort((a, b) => (!!b.pinned - !!a.pinned) || ((b.createdAt?.seconds || 0) - (a.createdAt?.seconds || 0)));
       posts.replaceChildren(...all.map(p => {
         const replies = el('div');
         const load = async () => {
-          const s = await F.getDocs(F.collection(db, 'posts', p.id, 'replies'));
+          const s = await F.getDocs(F.collection(db, 'libraryPosts', p.id, 'replies'));
           const list = s.docs.map(d => ({ ...d.data(), id: d.id })).sort((a, b) => (a.createdAt?.seconds || 0) - (b.createdAt?.seconds || 0));
           const input = el('input', { className: 'search-input', placeholder: 'اكتب ردك...' });
           replies.replaceChildren(...list.map(r => el('div', {}, head(r), body(r),
-            ...(admin || r.uid === user.uid ? [btn('حذف الرد', async () => { await F.deleteDoc(ref('posts', p.id, 'replies', r.id)); await load(); })] : []))),
+            ...(admin || r.uid === user.uid ? [btn('حذف الرد', async () => { await F.deleteDoc(ref('libraryPosts', p.id, 'replies', r.id)); await load(); })] : []))),
             input, btn('إرسال', async () => {
               const t = input.value.trim(); if (!t || !await allowed()) return;
-              await F.addDoc(F.collection(db, 'posts', p.id, 'replies'), { ...author(), text: t }); await load();
+              await F.addDoc(F.collection(db, 'libraryPosts', p.id, 'replies'), { ...author(), text: t }); await load();
             }));
         };
-        const card = el('article', { className: 'glass book-card' }, ...(p.pinned ? [el('span', { textContent: '📌 مثبّت' })] : []), head(p), body(p));
+        const card = el('article', { className: 'glass book-card' }, ...(p.pinned ? [el('span', { textContent: '📌 مثبّت' })] : []), head(p), el('span', { className: 'badge', textContent: p.subject || 'عام' }), body(p));
         if (String(p.image).startsWith('data:image/')) card.append(el('img', { src: p.image, style: 'max-width:100%;border-radius:14px' }));
         const bar = el('div', {}, btn('الردود', () => { open.add(p.id); return load(); }));
-        if (admin) bar.append(btn(p.pinned ? 'إلغاء التثبيت' : '📌 تثبيت', () => F.setDoc(ref('posts', p.id), { pinned: !p.pinned }, { merge: true })));
-        if (admin || p.uid === user.uid) bar.append(btn('حذف', () => confirm('حذف المشاركة؟') && F.deleteDoc(ref('posts', p.id))));
+        if (admin) bar.append(btn(p.pinned ? 'إلغاء التثبيت' : '📌 تثبيت', () => F.setDoc(ref('libraryPosts', p.id), { pinned: !p.pinned }, { merge: true })));
+        if (admin || p.uid === user.uid) bar.append(btn('حذف', () => confirm('حذف المشاركة؟') && F.deleteDoc(ref('libraryPosts', p.id))));
+        if (p.uid !== user.uid) bar.append(btn('🚩 إبلاغ', async () => {
+          await F.setDoc(ref('libraryReports', p.id + '_' + user.uid), { postId: p.id, by: user.uid, text: (p.text || '').slice(0, 300) }); alert('وصل بلاغك للمشرف');
+        }));
         card.append(bar, replies);
         if (open.has(p.id)) load().catch(() => {});
         return card;
       }));
     }, () => { posts.textContent = 'تعذّر تحميل المشاركات'; });
+
+    const tab = (label, op) => btn(label, () => {
+      document.getElementById('opinions').hidden = !op;
+      for (const q of ['.toolbar', '#booksGrid']) document.querySelector(q).hidden = op;
+      for (const t of tabs.children) t.classList.toggle('active', t.textContent === label);
+    });
+    const tabs = el('nav', { className: 'filters', style: 'margin-bottom:12px' }, tab('📚 الملازم', false), tab('💬 الآراء', true));
+    tabs.firstChild.classList.add('active'); news.after(tabs);
   }
 
   const run = () => start().catch(() => {
@@ -455,7 +473,7 @@ html.lg-ok #lg{display:none}
         <p>كل الكتب والمواد في موقع ويب واحد مستقل</p>
       </div>
     </div>
-    <button class="glass-btn" id="themeToggle" type="button">الوضع الليلي</button>
+    <button class="glass-btn" id="themeToggle" type="button">🌙</button>
   </header>
 
   <main>
@@ -493,7 +511,7 @@ html.lg-ok #lg{display:none}
       {
         title: "الفيزياء — ثالث متوسط",
         grade: "ثالث متوسط",
-        desc: "قريباً: القوانين والمسائل الوزارية مع اختبارات قصيرة.",
+        desc: "القوانين والمسائل الوزارية مع اختبارات قصيرة.",
         icon: "⚡",
         color: "linear-gradient(135deg, #c05621, #9c4221)",
         url: "./third-physics/",
@@ -521,6 +539,12 @@ html.lg-ok #lg{display:none}
       });
     }
 
+    let myPins = new Set(), savePins = () => {};
+    booksGrid.addEventListener("click", e => {
+      const t = e.target.closest("[data-pin]"); if (!t) return;
+      myPins.has(t.dataset.pin) ? myPins.delete(t.dataset.pin) : myPins.add(t.dataset.pin);
+      savePins(); renderBooks();
+    });
     const esc = s => String(s ?? "").replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
     function renderBooks() {
       const q = searchInput.value.trim().toLowerCase();
@@ -535,12 +559,13 @@ html.lg-ok #lg{display:none}
         return;
       }
 
-      filtered.sort((a, b) => !!b.pinned - !!a.pinned);
+      filtered.sort((a, b) => myPins.has(b.title) - myPins.has(a.title) || !!b.pinned - !!a.pinned);
       booksGrid.innerHTML = filtered.map(b => `
         <article class="glass book-card">
           <div class="book-top">
             <div class="book-cover" style="background:${esc(b.color)};">${esc(b.icon)}</div>
             <span class="badge">${esc(b.status)}</span>
+            <button type="button" class="glass-btn ${myPins.has(b.title) ? "active" : ""}" data-pin="${esc(b.title)}">📌 ${myPins.has(b.title) ? "مثبّت لي" : "تثبيت"}</button>
           </div>
           <h2>${esc(b.title)}</h2>
           <p>${esc(b.desc)}</p>
@@ -564,13 +589,13 @@ html.lg-ok #lg{display:none}
     const themeToggle = document.getElementById("themeToggle");
     if (localStorage.getItem("lara_library_theme") === "dark") {
       document.body.classList.add("dark");
-      themeToggle.textContent = "الوضع النهاري";
+      themeToggle.textContent = "☀️";
     }
     themeToggle.onclick = () => {
       document.body.classList.toggle("dark");
       const isDark = document.body.classList.contains("dark");
       localStorage.setItem("lara_library_theme", isDark ? "dark" : "light");
-      themeToggle.textContent = isDark ? "الوضع النهاري" : "الوضع الليلي";
+      themeToggle.textContent = isDark ? "☀️" : "🌙";
     };
 
     renderFilters();
