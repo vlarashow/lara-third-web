@@ -1,1 +1,1378 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>ملزمة لارا - أحياء ثالث متوسط</title><link rel="preconnect" href="https://fonts.googleapis.com" /><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin /><link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" /><style>
+    /* =====================================================================
+       ملزمة لارا - نظام التصميم الزجاجي (iOS Glassmorphism Design System)
+       ===================================================================== */
+    :root {
+      /* Light Glass Mode */
+      --bg-base: #eef2ff;
+      --bg-blob-1: rgba(56, 189, 248, 0.45);
+      --bg-blob-2: rgba(167, 139, 250, 0.45);
+      --bg-blob-3: rgba(244, 114, 182, 0.35);
+      --bg-blob-4: rgba(52, 211, 153, 0.35);
 
+      --glass-bg: rgba(255, 255, 255, 0.62);
+      --glass-bg-strong: rgba(255, 255, 255, 0.82);
+      --glass-bg-subtle: rgba(255, 255, 255, 0.38);
+      --glass-border: rgba(255, 255, 255, 0.78);
+      --glass-shadow: 0 12px 36px rgba(31, 38, 135, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+      --glass-shadow-sm: 0 6px 20px rgba(31, 38, 135, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.85);
+
+      --text-primary: #0f172a;
+      --text-secondary: #334155;
+      --text-muted: #64748b;
+
+      --accent: #0284c7;
+      --accent-2: #6366f1;
+      --accent-glow: rgba(14, 165, 233, 0.35);
+      --success: #059669;
+      --success-bg: rgba(16, 185, 129, 0.15);
+      --danger: #dc2626;
+      --danger-bg: rgba(239, 68, 68, 0.14);
+      --warning: #d97706;
+      --warning-bg: rgba(245, 158, 11, 0.16);
+
+      --radius-lg: 24px;
+      --radius-md: 18px;
+      --radius-sm: 12px;
+      --radius-pill: 999px;
+
+      --header-h: 72px;
+      --bottom-nav-h: 74px;
+      --transition: 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    [data-theme="dark"] {
+      --bg-base: #070b19;
+      --bg-blob-1: rgba(14, 165, 233, 0.25);
+      --bg-blob-2: rgba(139, 92, 246, 0.26);
+      --bg-blob-3: rgba(236, 72, 153, 0.2);
+      --bg-blob-4: rgba(16, 185, 129, 0.18);
+
+      --glass-bg: rgba(15, 23, 42, 0.58);
+      --glass-bg-strong: rgba(15, 23, 42, 0.86);
+      --glass-bg-subtle: rgba(30, 41, 59, 0.42);
+      --glass-border: rgba(255, 255, 255, 0.14);
+      --glass-shadow: 0 16px 42px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+      --glass-shadow-sm: 0 8px 24px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+
+      --text-primary: #f8fafc;
+      --text-secondary: #cbd5e1;
+      --text-muted: #94a3b8;
+
+      --accent: #38bdf8;
+      --accent-2: #818cf8;
+      --accent-glow: rgba(56, 189, 248, 0.32);
+      --success: #34d399;
+      --success-bg: rgba(16, 185, 129, 0.2);
+      --danger: #f87171;
+      --danger-bg: rgba(239, 68, 68, 0.2);
+      --warning: #fbbf24;
+      --warning-bg: rgba(245, 158, 11, 0.2);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-family: 'Cairo', system-ui, -apple-system, sans-serif;
+    }
+
+    body {
+      background-color: var(--bg-base);
+      color: var(--text-primary);
+      min-height: 100vh;
+      overflow-x: hidden;
+      transition: background-color 0.4s ease, color 0.4s ease;
+      line-height: 1.7;
+    }
+
+    /* Animated Ambient Background Blobs */
+    .ambient-bg {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      overflow: hidden;
+      pointer-events: none;
+    }
+    .blob {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(72px);
+      animation: floatBlob 18s infinite alternate ease-in-out;
+      will-change: transform;
+    }
+    .blob-1 { width: 42vw; height: 42vw; min-width: 280px; min-height: 280px; top: -10%; right: -8%; background: var(--bg-blob-1); }
+    .blob-2 { width: 38vw; height: 38vw; min-width: 260px; min-height: 260px; bottom: -10%; left: -6%; background: var(--bg-blob-2); animation-delay: -5s; }
+    .blob-3 { width: 30vw; height: 30vw; min-width: 220px; min-height: 220px; top: 38%; left: 32%; background: var(--bg-blob-3); animation-delay: -9s; }
+    .blob-4 { width: 28vw; height: 28vw; min-width: 200px; min-height: 200px; bottom: 20%; right: 15%; background: var(--bg-blob-4); animation-delay: -13s; }
+
+    @keyframes floatBlob {
+      0% { transform: translate(0, 0) scale(1); }
+      50% { transform: translate(28px, -24px) scale(1.08); }
+      100% { transform: translate(-22px, 26px) scale(0.95); }
+    }
+
+    /* Glass Utility Classes */
+    .glass {
+      background: var(--glass-bg);
+      backdrop-filter: blur(22px) saturate(165%);
+      -webkit-backdrop-filter: blur(22px) saturate(165%);
+      border: 1px solid var(--glass-border);
+      box-shadow: var(--glass-shadow);
+    }
+    .glass-strong {
+      background: var(--glass-bg-strong);
+      backdrop-filter: blur(28px) saturate(180%);
+      -webkit-backdrop-filter: blur(28px) saturate(180%);
+      border: 1px solid var(--glass-border);
+      box-shadow: var(--glass-shadow);
+    }
+    .glass-subtle {
+      background: var(--glass-bg-subtle);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid var(--glass-border);
+      box-shadow: var(--glass-shadow-sm);
+    }
+
+    /* iOS Style Glass Buttons */
+    .btn-glass {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 0.9rem;
+      color: var(--text-primary);
+      background: var(--glass-bg);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid var(--glass-border);
+      box-shadow: var(--glass-shadow-sm);
+      border-radius: var(--radius-pill);
+      padding: 9px 18px;
+      cursor: pointer;
+      transition: transform var(--transition), box-shadow var(--transition), background var(--transition), border-color var(--transition);
+      user-select: none;
+    }
+    .btn-glass:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 26px rgba(14, 165, 233, 0.2), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+      border-color: var(--accent);
+    }
+    .btn-glass:active { transform: scale(0.96); }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      box-shadow: 0 8px 24px var(--accent-glow), inset 0 1px 0 rgba(255, 255, 255, 0.4);
+    }
+    .btn-primary:hover {
+      color: #fff;
+      box-shadow: 0 12px 30px var(--accent-glow), inset 0 1px 0 rgba(255, 255, 255, 0.5);
+    }
+
+    .btn-icon {
+      width: 42px;
+      height: 42px;
+      padding: 0;
+      border-radius: 50%;
+    }
+
+    /* Floating Top Header */
+    .top-header {
+      position: fixed;
+      top: 12px;
+      left: 12px;
+      right: 12px;
+      height: var(--header-h);
+      border-radius: var(--radius-lg);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 18px;
+      z-index: 100;
+      gap: 12px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      cursor: pointer;
+      min-width: 0;
+    }
+    .brand-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      font-size: 1.35rem;
+      box-shadow: 0 6px 18px var(--accent-glow);
+      flex-shrink: 0;
+    }
+    .brand-text { min-width: 0; }
+    .brand-title {
+      font-size: 1.05rem;
+      font-weight: 800;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      line-height: 1.25;
+    }
+    .brand-subtitle {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      font-weight: 600;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+    .search-trigger-label { display: none; }
+    @media (min-width: 640px) {
+      .search-trigger-label { display: inline; }
+    }
+
+    /* Main Layout Container */
+    .app-layout {
+      padding: calc(var(--header-h) + 30px) 16px calc(var(--bottom-nav-h) + 34px);
+      max-width: 1280px;
+      margin: 0 auto;
+    }
+
+    @media (min-width: 1024px) {
+      .app-layout {
+        display: grid;
+        grid-template-columns: 290px minmax(0, 1fr);
+        gap: 24px;
+        padding-bottom: 40px;
+      }
+    }
+
+    /* Desktop Sidebar */
+    .sidebar {
+      display: none;
+    }
+    @media (min-width: 1024px) {
+      .sidebar {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+        position: sticky;
+        top: calc(var(--header-h) + 28px);
+        max-height: calc(100vh - var(--header-h) - 50px);
+        overflow-y: auto;
+        padding: 16px;
+        border-radius: var(--radius-lg);
+      }
+    }
+    .sidebar::-webkit-scrollbar { width: 5px; }
+    .sidebar::-webkit-scrollbar-thumb { background: var(--glass-border); border-radius: 10px; }
+
+    .sidebar-title {
+      font-size: 0.85rem;
+      font-weight: 800;
+      color: var(--text-muted);
+      padding: 0 8px 6px;
+      border-bottom: 1px solid var(--glass-border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .chapter-nav-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      width: 100%;
+      text-align: right;
+      padding: 11px 12px;
+      border-radius: var(--radius-md);
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--text-secondary);
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 0.88rem;
+      cursor: pointer;
+      transition: all var(--transition);
+    }
+    .chapter-nav-item:hover {
+      background: var(--glass-bg-subtle);
+      border-color: var(--glass-border);
+      color: var(--text-primary);
+    }
+    .chapter-nav-item.active {
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #fff;
+      box-shadow: 0 8px 20px var(--accent-glow);
+    }
+    .ch-num-badge {
+      width: 28px;
+      height: 28px;
+      border-radius: 10px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(255, 255, 255, 0.25);
+      font-size: 0.8rem;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+    .chapter-nav-item:not(.active) .ch-num-badge {
+      background: var(--glass-bg-subtle);
+      border: 1px solid var(--glass-border);
+      color: var(--accent);
+    }
+    .nav-score-dot {
+      margin-right: auto;
+      font-size: 0.7rem;
+      padding: 2px 7px;
+      border-radius: var(--radius-pill);
+      background: var(--success-bg);
+      color: var(--success);
+      font-weight: 800;
+    }
+    .chapter-nav-item.active .nav-score-dot {
+      background: rgba(255, 255, 255, 0.25);
+      color: #fff;
+    }
+
+    /* Mobile Bottom Glass Nav */
+    .bottom-nav {
+      position: fixed;
+      bottom: 12px;
+      left: 12px;
+      right: 12px;
+      height: var(--bottom-nav-h);
+      border-radius: var(--radius-lg);
+      display: flex;
+      align-items: center;
+      justify-content: space-around;
+      z-index: 100;
+      padding: 6px;
+    }
+    @media (min-width: 1024px) {
+      .bottom-nav { display: none; }
+    }
+    .bottom-nav-btn {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      height: 100%;
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-family: inherit;
+      font-size: 0.72rem;
+      font-weight: 700;
+      border-radius: var(--radius-md);
+      cursor: pointer;
+      transition: all var(--transition);
+    }
+    .bottom-nav-btn.active {
+      color: var(--accent);
+      background: var(--glass-bg-subtle);
+    }
+    .bottom-nav-btn span.ico { font-size: 1.25rem; line-height: 1; }
+
+    /* Hero / Home View */
+    .hero-card {
+      border-radius: var(--radius-lg);
+      padding: 28px 24px;
+      margin-bottom: 22px;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 14px;
+      border-radius: var(--radius-pill);
+      background: var(--glass-bg-subtle);
+      border: 1px solid var(--glass-border);
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--accent);
+      margin-bottom: 12px;
+    }
+    .hero-title {
+      font-size: clamp(1.45rem, 3.2vw, 2.2rem);
+      font-weight: 900;
+      line-height: 1.3;
+      margin-bottom: 10px;
+    }
+    .hero-title span {
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .hero-desc {
+      color: var(--text-secondary);
+      font-size: 0.96rem;
+      max-width: 720px;
+      margin-bottom: 18px;
+    }
+    .hero-stats {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .stat-pill {
+      padding: 8px 16px;
+      border-radius: var(--radius-pill);
+      font-size: 0.82rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    /* Chapters Grid */
+    .chapters-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 16px;
+    }
+    .ch-card {
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      cursor: pointer;
+      transition: transform var(--transition), box-shadow var(--transition), border-color var(--transition);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      position: relative;
+      overflow: hidden;
+    }
+    .ch-card:hover {
+      transform: translateY(-5px);
+      border-color: var(--accent);
+      box-shadow: 0 18px 40px rgba(14, 165, 233, 0.2);
+    }
+    .ch-card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .ch-card-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+      background: linear-gradient(135deg, rgba(14,165,233,0.18), rgba(99,102,241,0.18));
+      border: 1px solid var(--glass-border);
+    }
+    .ch-card-tag {
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: var(--radius-pill);
+      background: var(--glass-bg-subtle);
+      border: 1px solid var(--glass-border);
+      color: var(--text-muted);
+    }
+    .ch-card-tag.done {
+      background: var(--success-bg);
+      color: var(--success);
+      border-color: transparent;
+    }
+    .ch-card h3 {
+      font-size: 1.08rem;
+      font-weight: 800;
+    }
+    .ch-card p {
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+      flex: 1;
+    }
+    .ch-card-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      font-weight: 700;
+      padding-top: 8px;
+      border-top: 1px solid var(--glass-border);
+    }
+
+    /* Chapter Detail View */
+    .ch-header {
+      border-radius: var(--radius-lg);
+      padding: 22px;
+      margin-bottom: 18px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+    .ch-header-info {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .ch-header-icon {
+      width: 56px;
+      height: 56px;
+      border-radius: 18px;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #fff;
+      font-size: 1.8rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 8px 22px var(--accent-glow);
+      flex-shrink: 0;
+    }
+    .ch-header h2 {
+      font-size: 1.35rem;
+      font-weight: 900;
+      line-height: 1.3;
+    }
+    .ch-header p {
+      font-size: 0.86rem;
+      color: var(--text-secondary);
+    }
+
+    /* Chapter Tabs (iOS Segmented Glass Control) */
+    .tabs-bar {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding: 8px;
+      border-radius: var(--radius-pill);
+      margin-bottom: 20px;
+      scrollbar-width: none;
+    }
+    .tabs-bar::-webkit-scrollbar { display: none; }
+    .tab-btn {
+      flex-shrink: 0;
+      padding: 9px 18px;
+      border-radius: var(--radius-pill);
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--text-secondary);
+      font-family: inherit;
+      font-size: 0.86rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all var(--transition);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .tab-btn:hover { color: var(--text-primary); }
+    .tab-btn.active {
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #fff;
+      box-shadow: 0 6px 18px var(--accent-glow);
+    }
+
+    /* Content Cards */
+    .section-title {
+      font-size: 1.1rem;
+      font-weight: 800;
+      margin: 18px 0 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .cards-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .info-card {
+      border-radius: var(--radius-md);
+      padding: 18px;
+      transition: transform var(--transition), border-color var(--transition);
+    }
+    .info-card.highlight-pulse {
+      animation: highlightPulse 2s ease;
+    }
+    @keyframes highlightPulse {
+      0%, 100% { border-color: var(--glass-border); box-shadow: var(--glass-shadow); }
+      50% { border-color: var(--accent); box-shadow: 0 0 0 4px var(--accent-glow); }
+    }
+    .info-card-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 8px;
+      flex-wrap: wrap;
+    }
+    .card-badge {
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 3px 10px;
+      border-radius: var(--radius-pill);
+      background: rgba(14, 165, 233, 0.14);
+      color: var(--accent);
+    }
+    .card-badge.purple { background: rgba(99, 102, 241, 0.14); color: var(--accent-2); }
+    .card-badge.amber { background: var(--warning-bg); color: var(--warning); }
+    .card-badge.green { background: var(--success-bg); color: var(--success); }
+
+    .info-card h4 {
+      font-size: 1.02rem;
+      font-weight: 800;
+      color: var(--text-primary);
+    }
+    .info-card .card-body {
+      font-size: 0.94rem;
+      color: var(--text-secondary);
+      line-height: 1.8;
+    }
+    .formula-box {
+      direction: ltr;
+      text-align: center;
+      font-family: 'Cairo', monospace;
+      font-size: 1.2rem;
+      font-weight: 800;
+      padding: 14px;
+      margin: 10px 0;
+      border-radius: var(--radius-sm);
+      background: var(--glass-bg-subtle);
+      border: 1px dashed var(--accent);
+      color: var(--accent);
+      letter-spacing: 0.5px;
+    }
+
+    /* Simple Explanation Expandable Box */
+    .simple-btn {
+      margin-top: 12px;
+      font-size: 0.82rem;
+      padding: 6px 14px;
+    }
+    .simple-box {
+      display: none;
+      margin-top: 12px;
+      padding: 14px;
+      border-radius: var(--radius-sm);
+      background: rgba(16, 185, 129, 0.1);
+      border: 1px solid rgba(16, 185, 129, 0.3);
+      font-size: 0.9rem;
+      color: var(--text-primary);
+      animation: fadeSlide 0.3s ease;
+    }
+    .simple-box.open { display: block; }
+    .simple-box strong { color: var(--success); }
+
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(-6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Comparison Table */
+    .table-wrap {
+      overflow-x: auto;
+      border-radius: var(--radius-md);
+    }
+    table.glass-table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 460px;
+      font-size: 0.9rem;
+    }
+    table.glass-table th, table.glass-table td {
+      padding: 12px 14px;
+      text-align: right;
+      border-bottom: 1px solid var(--glass-border);
+    }
+    table.glass-table th {
+      background: rgba(14, 165, 233, 0.12);
+      color: var(--accent);
+      font-weight: 800;
+    }
+    table.glass-table tr:last-child td { border-bottom: none; }
+
+    /* Interactive SVG Diagram Engine */
+    .diagram-card {
+      border-radius: var(--radius-lg);
+      padding: 18px;
+      margin-bottom: 18px;
+    }
+    .diagram-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    .diagram-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .diagram-controls .btn-glass {
+      padding: 6px 12px;
+      font-size: 0.82rem;
+    }
+    .diagram-stage {
+      position: relative;
+      width: 100%;
+      height: 360px;
+      border-radius: var(--radius-md);
+      background: var(--glass-bg-subtle);
+      border: 1px solid var(--glass-border);
+      overflow: hidden;
+      cursor: grab;
+      touch-action: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .diagram-stage:active { cursor: grabbing; }
+    .diagram-viewport {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transform-origin: center center;
+      transition: transform 0.12s ease-out;
+    }
+    .diagram-viewport svg {
+      width: 100%;
+      height: 100%;
+      max-width: 560px;
+      max-height: 340px;
+      overflow: visible;
+    }
+    .hotspot {
+      cursor: pointer;
+    }
+    .hotspot-pulse {
+      animation: pulseRing 2s infinite;
+      transform-origin: center;
+    }
+    @keyframes pulseRing {
+      0% { opacity: 0.8; }
+      50% { opacity: 0.25; }
+      100% { opacity: 0.8; }
+    }
+    .diagram-popover {
+      position: absolute;
+      bottom: 12px;
+      left: 12px;
+      right: 12px;
+      padding: 12px 16px;
+      border-radius: var(--radius-md);
+      display: none;
+      z-index: 10;
+      animation: fadeSlide 0.25s ease;
+    }
+    .diagram-popover.open { display: block; }
+    .diagram-popover-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 4px;
+    }
+    .diagram-popover-head strong { color: var(--accent); font-size: 0.96rem; }
+    .diagram-popover p { font-size: 0.86rem; color: var(--text-secondary); }
+
+    /* Quiz & Ministerial Questions UI */
+    .quiz-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 14px 18px;
+      border-radius: var(--radius-md);
+      margin-bottom: 16px;
+    }
+    .timer-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 14px;
+      border-radius: var(--radius-pill);
+      background: var(--warning-bg);
+      color: var(--warning);
+      font-weight: 800;
+      font-size: 0.9rem;
+      direction: ltr;
+    }
+    .timer-pill.danger { background: var(--danger-bg); color: var(--danger); }
+    .progress-bar-wrap {
+      width: 100%;
+      height: 8px;
+      background: var(--glass-bg-subtle);
+      border-radius: var(--radius-pill);
+      overflow: hidden;
+      margin-bottom: 16px;
+    }
+    .progress-bar-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--accent), var(--accent-2));
+      border-radius: var(--radius-pill);
+      transition: width 0.35s ease;
+    }
+    .question-card {
+      border-radius: var(--radius-md);
+      padding: 20px;
+      margin-bottom: 16px;
+    }
+    .question-text {
+      font-size: 1.02rem;
+      font-weight: 800;
+      margin-bottom: 14px;
+    }
+    .options-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .option-btn {
+      width: 100%;
+      text-align: right;
+      padding: 12px 16px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--glass-border);
+      background: var(--glass-bg-subtle);
+      color: var(--text-primary);
+      font-family: inherit;
+      font-size: 0.92rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all var(--transition);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .option-btn:hover:not(:disabled) {
+      border-color: var(--accent);
+      background: rgba(14, 165, 233, 0.1);
+    }
+    .option-btn.correct {
+      background: var(--success-bg);
+      border-color: var(--success);
+      color: var(--success);
+    }
+    .option-btn.wrong {
+      background: var(--danger-bg);
+      border-color: var(--danger);
+      color: var(--danger);
+    }
+    .q-feedback {
+      margin-top: 12px;
+      padding: 10px 14px;
+      border-radius: var(--radius-sm);
+      font-size: 0.88rem;
+      font-weight: 600;
+      display: none;
+    }
+    .q-feedback.show { display: block; }
+    .q-feedback.ok { background: var(--success-bg); color: var(--success); }
+    .q-feedback.err { background: var(--danger-bg); color: var(--danger); }
+
+    /* Modals (Search, Calculator, Mobile Chapters Drawer) */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(7, 11, 25, 0.55);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      z-index: 200;
+      display: none;
+      align-items: flex-start;
+      justify-content: center;
+      padding: 24px 14px;
+      overflow-y: auto;
+    }
+    .modal-overlay.open { display: flex; }
+    .modal-box {
+      width: 100%;
+      max-width: 720px;
+      border-radius: var(--radius-lg);
+      padding: 22px;
+      margin-top: 20px;
+      animation: fadeSlide 0.25s ease;
+      max-height: calc(100vh - 70px);
+      display: flex;
+      flex-direction: column;
+    }
+    .modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--glass-border);
+    }
+    .modal-head h3 { font-size: 1.15rem; font-weight: 900; display: flex; align-items: center; gap: 8px; }
+    .modal-body {
+      overflow-y: auto;
+      flex: 1;
+      padding-left: 4px;
+    }
+
+    /* Search Input */
+    .search-input-wrap {
+      position: relative;
+      margin-bottom: 14px;
+    }
+    .search-input {
+      width: 100%;
+      padding: 13px 44px 13px 16px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--glass-border);
+      background: var(--glass-bg-subtle);
+      color: var(--text-primary);
+      font-family: inherit;
+      font-size: 0.96rem;
+      font-weight: 600;
+      outline: none;
+      transition: border-color var(--transition), box-shadow var(--transition);
+    }
+    .search-input:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 4px var(--accent-glow);
+    }
+    .search-input-icon {
+      position: absolute;
+      right: 16px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 1.1rem;
+      pointer-events: none;
+    }
+    .search-result-item {
+      padding: 12px 14px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--glass-border);
+      background: var(--glass-bg-subtle);
+      margin-bottom: 10px;
+      cursor: pointer;
+      transition: all var(--transition);
+    }
+    .search-result-item:hover {
+      border-color: var(--accent);
+      transform: translateX(-3px);
+    }
+    .search-result-item mark {
+      background: rgba(250, 204, 21, 0.45);
+      color: inherit;
+      padding: 0 3px;
+      border-radius: 4px;
+    }
+
+    /* Calculator Form */
+    .calc-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 12px;
+      margin: 12px 0;
+    }
+    .field-group { display: flex; flex-direction: column; gap: 5px; }
+    .field-group label { font-size: 0.82rem; font-weight: 700; color: var(--text-secondary); }
+    .field-input, .field-select {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--glass-border);
+      background: var(--glass-bg-subtle);
+      color: var(--text-primary);
+      font-family: inherit;
+      font-size: 0.92rem;
+      font-weight: 700;
+      outline: none;
+    }
+    .field-input:focus, .field-select:focus { border-color: var(--accent); }
+    .calc-output {
+      margin-top: 14px;
+      padding: 16px;
+      border-radius: var(--radius-md);
+      background: rgba(14, 165, 233, 0.1);
+      border: 1px solid var(--accent);
+      display: none;
+    }
+    .calc-output.show { display: block; }
+    .calc-step {
+      font-size: 0.9rem;
+      margin: 6px 0;
+      padding: 6px 10px;
+      border-radius: 8px;
+      background: var(--glass-bg-subtle);
+    }
+    .calc-final {
+      font-size: 1.15rem;
+      font-weight: 900;
+      color: var(--accent);
+      margin-top: 10px;
+      text-align: center;
+      direction: ltr;
+    }
+
+    /* Floating Calculator Button */
+    .fab-calc {
+      position: fixed;
+      bottom: 94px;
+      left: 18px;
+      z-index: 95;
+      width: 54px;
+      height: 54px;
+      border-radius: 50%;
+      font-size: 1.4rem;
+      box-shadow: 0 10px 28px var(--accent-glow);
+    }
+    @media (min-width: 1024px) {
+      .fab-calc { bottom: 24px; left: 24px; }
+    }
+
+    /* Toast Message */
+    .toast {
+      position: fixed;
+      bottom: 100px;
+      right: 50%;
+      transform: translateX(50%) translateY(20px);
+      padding: 10px 20px;
+      border-radius: var(--radius-pill);
+      font-size: 0.86rem;
+      font-weight: 700;
+      z-index: 300;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.3s ease;
+    }
+    .toast.show { opacity: 1; transform: translateX(50%) translateY(0); }
+
+    /* Unit Conversions Grid */
+    .conv-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+      gap: 10px;
+      margin-top: 10px;
+    }
+    .conv-card {
+      padding: 12px;
+      border-radius: var(--radius-sm);
+      text-align: center;
+    }
+    .conv-card .sym { font-size: 1.1rem; font-weight: 900; color: var(--accent); direction: ltr; }
+    .conv-card .val { font-size: 0.85rem; color: var(--text-secondary); margin-top: 4px; direction: ltr; font-weight: 700; }
+
+    /* Score Banner */
+    .score-banner {
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      text-align: center;
+      margin-bottom: 18px;
+    }
+    .score-circle {
+      width: 110px;
+      height: 110px;
+      border-radius: 50%;
+      margin: 0 auto 12px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #fff;
+      font-size: 1.6rem;
+      font-weight: 900;
+      box-shadow: 0 10px 28px var(--accent-glow);
+    }
+    .score-circle small { font-size: 0.72rem; font-weight: 600; opacity: 0.9; }
+  
+:root{--bg-base:#fb923c;--bg-blob-1:rgba(253,224,71,.55);--bg-blob-2:rgba(234,88,12,.5);--bg-blob-3:rgba(244,63,94,.28);--bg-blob-4:rgba(254,215,170,.6);
+--glass-bg:rgba(255,255,255,.68);--glass-bg-subtle:rgba(255,255,255,.52);--text-primary:#2b1205;--text-secondary:#4a230f;--text-muted:#6b3a20;--accent:#c2410c;--accent-2:#9a3412;--accent-glow:rgba(124,45,18,.35)}
+[data-theme="dark"]{--bg-base:#3b1604;--bg-blob-1:rgba(249,115,22,.34);--bg-blob-2:rgba(180,83,9,.36);--bg-blob-3:rgba(190,18,60,.22);--bg-blob-4:rgba(251,191,36,.16);
+--glass-bg:rgba(30,12,4,.55);--glass-bg-strong:rgba(35,15,6,.9);--glass-bg-subtle:rgba(30,12,4,.4);--text-primary:#fff7ed;--text-secondary:#fed7aa;--text-muted:#fdba74;--accent:#fb923c;--accent-2:#f97316}
+/* Liquid Glass */
+.btn-glass,.option-btn,.bottom-nav-btn{position:relative;border-radius:999px;backdrop-filter:blur(10px) saturate(200%);-webkit-backdrop-filter:blur(10px) saturate(200%);box-shadow:inset 1.5px 1.5px 1px rgba(255,255,255,.75),inset -1px -1px 1px rgba(255,255,255,.4),inset 0 -8px 16px rgba(255,255,255,.14),0 6px 18px rgba(80,30,0,.18);transition:transform .45s cubic-bezier(.3,2,.5,1),filter .2s,background-color .2s}
+.btn-glass{background:linear-gradient(160deg,rgba(255,255,255,.5),rgba(255,255,255,.12) 55%,rgba(255,255,255,.3))}
+.option-btn{border-radius:22px}
+.btn-glass:hover,.option-btn:not(:disabled):hover{transform:translateY(-2px)}
+.btn-glass:active,.option-btn:not(:disabled):active,.bottom-nav-btn:active{transform:scale(.92);filter:brightness(1.12);transition-duration:.08s}
+.btn-primary{background:linear-gradient(160deg,#ea580c,#9a3412);color:#fff}
+button:focus-visible{outline:3px solid var(--text-primary);outline-offset:2px}
+.diagram-stage{height:min(46vh,420px);min-height:270px}
+.diagram-viewport{width:100%;transition:transform .25s ease-out;will-change:transform}
+.diagram-stage.moving .diagram-viewport{transition:none}
+.diagram-viewport svg{width:100%;height:auto}
+.dg-label{font:800 15px Cairo,sans-serif;fill:#431407;stroke:#fff7ed;stroke-width:5px;paint-order:stroke;opacity:0;pointer-events:none;transition:opacity .25s}
+.show-labels .dg-label{opacity:1}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* v3: glass buttons + navigation */
+.btn-glass,.option-btn{isolation:isolate;border:0;background:linear-gradient(180deg,rgba(255,255,255,.62),rgba(255,255,255,.22) 48%,rgba(255,255,255,.38));box-shadow:0 10px 24px rgba(90,30,0,.24),inset 0 0 14px rgba(255,255,255,.45)}
+.btn-glass::before,.option-btn::before,.bottom-nav::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1.5px;background:linear-gradient(135deg,#fff,rgba(255,255,255,.15) 35%,rgba(255,255,255,.1) 65%,#fff);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none}
+.btn-glass{min-height:44px}
+.btn-primary{background:linear-gradient(180deg,#f97316,#c2410c 55%,#ea580c);color:#fff}
+[data-theme="dark"] .btn-glass:not(.btn-primary),[data-theme="dark"] .option-btn{background:linear-gradient(180deg,rgba(255,255,255,.2),rgba(255,255,255,.05) 50%,rgba(255,255,255,.12));box-shadow:0 10px 24px rgba(0,0,0,.4),inset 0 0 12px rgba(255,255,255,.14)}
+.option-btn.correct{background:var(--success-bg);box-shadow:0 0 0 2px var(--success)}
+.option-btn.wrong{background:var(--danger-bg);box-shadow:0 0 0 2px var(--danger)}
+@media (max-width:1023px){
+.bottom-nav{border-radius:999px;left:14px;right:14px;bottom:calc(10px + env(safe-area-inset-bottom));padding:6px;gap:4px;border:0;background:var(--glass-bg);backdrop-filter:blur(24px) saturate(200%);-webkit-backdrop-filter:blur(24px) saturate(200%);box-shadow:0 14px 34px rgba(90,30,0,.32)}
+.bottom-nav-btn{border-radius:999px;box-shadow:none;backdrop-filter:none}
+.bottom-nav-btn.active{color:#fff;background:linear-gradient(180deg,#f97316,#c2410c);box-shadow:inset 0 1px 1px rgba(255,255,255,.6),0 4px 12px rgba(154,52,18,.45)}
+}
+.tabs-bar{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:6px;padding:8px;border-radius:26px;overflow:visible}
+.tab-btn{min-height:46px;border-radius:18px;background:rgba(255,255,255,.22)}
+.tab-btn.active{background:linear-gradient(180deg,#f97316,#c2410c);color:#fff;box-shadow:inset 0 1px 1px rgba(255,255,255,.6),0 6px 14px rgba(154,52,18,.4)}
+.ch-pager{display:flex;justify-content:space-between;gap:10px;margin-top:18px}
+.q-feedback div,.review div{margin-top:4px}
+.review{padding:14px;border-radius:18px;margin-bottom:12px}
+.dg-toggle{width:100%;margin-top:12px}
+.dg-list{display:none;margin-top:10px}
+.show-labels .dg-list{display:grid;gap:8px}
+.dg-item{padding:10px 14px;border-radius:18px;cursor:pointer}
+.dg-item.on{outline:3px solid var(--accent)}
+.dg-num{font:900 14px Cairo,sans-serif;fill:#431407;pointer-events:none;opacity:0}
+.show-labels .dg-num{opacity:1}
+.answer-box{width:100%;padding:10px 14px;border-radius:16px;border:1px solid var(--glass-border);background:var(--glass-bg-strong);color:var(--text-primary);font:inherit;margin-bottom:8px}
+.self{display:none}.revealed .self{display:grid}.revealed .show-model{display:none}.model{font-weight:700;margin:8px 0}
+</style><style>.bottom-nav .bottom-nav-btn.active,.tab-btn.active,.chapter-nav-item.active,.btn-primary{background:linear-gradient(180deg,var(--accent),var(--accent-2))!important;color:#fff!important}.sw{width:52px;height:52px;border-radius:50%;border:2px solid #fff;margin:6px;cursor:pointer;box-shadow:0 4px 12px #0004}</style></head><body>
+<div class="ambient-bg"><div class="blob blob-1"></div><div class="blob blob-2"></div><div class="blob blob-3"></div><div class="blob blob-4"></div></div>
+<header class="top-header glass-strong"><div class="brand" onclick="home()"><div class="brand-icon">🧬</div><div class="brand-text"><div class="brand-title">ملزمة لارا التفاعلية</div><div class="brand-subtitle">أحياء الثالث المتوسط • جميع الفصول</div></div></div><div class="header-actions"><button class="btn-glass btn-icon" onclick="colors()" aria-label="تعديل الألوان" title="تعديل الألوان">🎨</button><button class="btn-glass btn-icon" onclick="search()" aria-label="بحث">🔍</button><button class="btn-glass btn-icon" onclick="theme()" aria-label="ليلي أو نهاري">🌙</button></div></header>
+<div class="app-layout"><aside class="sidebar glass" id="side"></aside><main id="main"></main></div>
+<nav class="bottom-nav glass-strong"><button class="bottom-nav-btn" onclick="home()"><span class="ico">🏠</span><span>الرئيسية</span></button><button class="bottom-nav-btn" onclick="chapters()"><span class="ico">📚</span><span>الفصول</span></button><button class="bottom-nav-btn" onclick="exam()"><span class="ico">🏆</span><span>الوزاري الشامل</span></button></nav>
+<div class="modal-overlay" id="modal" onclick="if(event.target===this)closeModal()"><div class="modal-box glass-strong"><div class="modal-head"><button class="btn-glass btn-icon" onclick="closeModal()">✕</button></div><div class="modal-body" id="mb"></div></div></div>
+<script>
+// [العنوان، المعلومة، التبسيط]
+const L=[
+["مكونات الجهاز العصبي","<b>الخلية العصبية</b>: وحدة البناء والوظيفة، تتكون من جسم فيه النواة، ومحور، وتفرعات. التشجرات مناطق اتصالها بالخلايا الأخرى. قد تكون أحادية أو ثنائية أو متعددة الأقطاب، ولا تعوَّض إذا ماتت.<br><b>النسيج العصبي</b>: تجمع خلايا عصبية؛ سنجابي في قشرة الدماغ، وأبيض حول الحبل الشوكي.<br><b>العصب</b>: حزمة محاور يربطها نسيج ليفي. الحسي ينقل الحافز إلى المركز، والحركي ينقل الرد منه.","تخيلي سلك هاتف: الخلية قطعة صغيرة منه، والعصب حزمة أسلاك. الحسي «يُبلّغ» الدماغ، والحركي «ينفذ» أمره."],
+["الجهاز المركزي","<b>المخ</b>: أكبر جزء، نصفان وسطحه متعرج؛ يسيطر على الحواس والحركات الإرادية والفعاليات العضلية والانفعالات.<br><b>المخيخ</b>: أسفل القسم الخلفي للمخ، قسمان؛ ينظم حركة العضلات الإرادية.<br><b>النخاع المستطيل</b>: في القسم الخلفي من قاعدة الجمجمة، يصل الدماغ بالحبل الشوكي؛ فيه مراكز التنفس والقلب وبعض اللاإرادية.<br><b>الحبل الشوكي</b>: نحو 45 سم داخل القناة الشوكية، من نهاية النخاع المستطيل إلى آخر فقرة قطنية .","المخ = المدير، المخيخ = مدرب التوازن، النخاع المستطيل = حارس القلب والتنفس، الحبل الشوكي = الطريق السريع."],
+["الجهاز المحيطي","أعصاب منتشرة تستلم الحوافز من أعضاء الحس وتوصلها للمركز وتعيد الرد.<br>الأعصاب <b>الشوكية 31 زوجاً</b> من الحبل الشوكي، حسية وحركية. الأعصاب <b>القحفية 12 زوجاً</b>: حسية وحركية ومختلطة.","هي شبكة التوصيل بين الجسم والمدير. احفظي: قحفية 12، شوكية 31."],
+["الجهاز الذاتي","ينظم الوظائف اللاإرادية تلقائياً (القلب، التنفس، التعرق).<br><b>الودي</b>: من القسم الوسطي للحبل الشوكي؛ للخطر والخوف: يزيد ضربات القلب ويوسع البؤبؤ.<br><b>جار الودي</b>: من مناطق في الدماغ وأسفل الحبل الشوكي؛ عمله معاكس.","الودي دواسة البنزين، وجار الودي دواسة الفرامل."],
+["عمل الجهاز العصبي","<b>الإيعاز العصبي</b>: انتقال الحوافز ورد الفعل، يشبه التيار الكهربائي، سرعته 90 م/ثا. <b>الوارد</b> إلى المركز، و<b>الصادر</b> منه.<br><b>الوصلة العصبية</b>: التقاء تشجرات خلية بفروع محور خلية أخرى. <b>العصبية العضلية</b>: التقاء تفرعات خلية عصبية بخلية عضلية.<br><b>القوس الانعكاسي</b>: الأعصاب التي تنقل الإيعاز وترد عليه.","وخزتكِ إبرة: يسحب الحبل الشوكي يدكِ فوراً قبل أن «تفكري»."],
+["ذات السحايا","<b>المسبب</b>: بكتريا غالباً، أو نوع من الفيروسات. تنتقل بالرذاذ.<br><b>الأعراض</b>: حرارة، صداع، تصلب الرقبة، انزعاج من الضوء، نعاس.<br><b>العلاج</b>: مضاد حيوي من الطبيب إن كانت بكترية، سوائل، راحة.<br><b>الوقاية</b>: مناديل عند العطاس، تجنب ملامسة المصاب، تعقيم أدواته، اللقاح.","التهاب في الأغشية المغلفة للدماغ. علامتها المميزة: رقبة متيبسة."],
+["شلل الأطفال","<b>المسبب</b>: فيروس، عن طريق الجهاز الهضمي، يصيب الحبل الشوكي والنخاع المستطيل، حضانته 10 أيام.<br><b>الأعراض</b>: حرارة، تشنج الرقبة والظهر، تقيؤ، شلل الأطراف، صعوبة التنفس إن شُلّت عضلات الصدر.<br><b>العلاج</b>: المستشفى وعلاج طبيعي.<br><b>الوقاية</b>: اللقاح (3 جرعات أولية بالقطرات ثم المنشطة) وعزل المصاب.","فيروس يدخل من الفم ويهاجم أعصاب الحركة، واللقاح يمنعه."],
+["الكزاز","<b>المسبب</b>: بكتريا عصوية مقاومة للحرارة والمطهرات.<br><b>الأعراض</b>: حرارة، تشوش رؤية، صداع، تشنج الرقبة وصعوبة البلع، تصلب البطن والظهر، تسارع النبض، تعبير كالتكشير.<br><b>العلاج</b>: المستشفى فوراً.<br><b>الوقاية</b>: قفازات، تعقيم الجروح، اللقاح الثلاثي (كزاز، خناق، سعال ديكي)، مصل عند الجرح.","جرح ملوث بتراب أو صدأ قد يُدخل البكتريا، فتتشنج العضلات."],
+["الكآبة","حالة من الكسل الجسدي الشديد بسبب ظروف حياتية أو الإدمان أو أدوية غير موصوفة؛ مؤقتة أو دائمية.<br><b>الأعراض</b>: ميل للعزلة، صداع أو دوار، غضب.<br><b>العلاج والوقاية</b>: طبيب نفسي، التزام العلاج، نوم منتظم، رياضة وهوايات.","تعب وحزن مستمر يحتاج مراجعة الطبيب النفسي."],
+["انفصام الشخصية","وراثي غالباً؛ خلل في عمل الجهاز العصبي المركزي والناقلات العصبية.<br><b>الأعراض</b>: هلوسة، تناقض أفكار، اضطراب ذاكرة، أرق.<br><b>العلاج والوقاية</b>: أطباء مختصون وقد يلزم المستشفى، تجنب المخدرات والإجهاد.<br>توضيح علمي: لا يعني «شخصيتين».","اضطراب يختلط فيه الواقع بالأوهام."]];
+// اختيارات: [س، خيارات، رقم الصحيح]
+const Q=[
+["وحدة البناء والوظيفة في الجهاز العصبي",["النسيج","الخلية العصبية","العصب"],1],
+["لا يستطيع السيطرة على حركة يديه، الخلل في",["النخاع المستطيل","الحبل الشوكي","المخيخ"],2],
+["تزداد ضربات قلبك عند الركض بفعل الجهاز",["الودي","جار الودي","المحيطي"],0],
+["عدد أزواج الأعصاب الشوكية",["12","31","45"],1],
+["مركز الأفعال الانعكاسية",["المخ","النخاع المستطيل","النخاع الشوكي"],2],
+["يمتد الحبل الشوكي بين",["النخاع المستطيل وآخر فقرة قطنية","المخ وأول فقرة قطنية","المخيخ وآخر فقرة عجزية"],0]];
+// وزاري وفصل: [س، الجواب النموذجي]
+const W=[
+["ما أنواع الأفعال العصبية؟ مع المركز ومثال","الإرادية: المخ (المشي). اللاإرادية: النخاع المستطيل (نبض القلب). الانعكاسية: النخاع الشوكي (سحب اليد عند الوخز)."],
+["ما موقع ووظيفة المخيخ؟","أسفل القسم الخلفي للمخ، ينظم حركة العضلات الإرادية."],
+["ما موقع ووظيفة النخاع المستطيل؟","القسم الخلفي من قاعدة تجويف الجمجمة؛ فيه مراكز التنفس والدوران وبعض اللاإرادية."],
+["قارني بين العصب الحسي والحركي","الحسي ينقل الحافز إلى المركز، والحركي ينقل الإيعاز بالرد منه."],
+["عرّفي الوصلة العصبية","التقاء التشجرات لخلية عصبية بالفروع الدقيقة لمحور خلية أخرى، ونقطة انتقال الإيعاز بينهما."],
+["علّلي: حدوث الأمراض النفسية","بسبب خلل في عمل الدماغ والأعصاب."]];
+// الرسوم: [اسم، x، y، شرح]
+const D={
+"خلية عصبية":['<path d="M110 130L50 70M110 130L40 140M110 130L65 200M110 130L120 45" stroke="#8a5cc2" stroke-width="7" fill="none"/><path d="M110 130H330L370 90M330 130L375 135M330 130L365 185" stroke="#8a5cc2" stroke-width="9" fill="none"/><g stroke="#f2b134" stroke-width="24" stroke-dasharray="34 12"><path d="M170 130H310"/></g><circle cx="110" cy="130" r="42" fill="#b793e6"/><circle cx="110" cy="130" r="16" fill="#e0457b"/>',
+[["التشجرات",55,70,"تستقبل الإيعاز من خلايا أخرى."],["جسم الخلية",110,175,"مركز الخلية وفيه النواة."],["النواة",110,128,"تتحكم بنشاط الخلية."],["المحور",240,105,"ينقل الإيعاز بعيداً عن الجسم."],["الغمد الدهني",215,160,"يغلف المحور."],["التفرعات النهائية",355,200,"توصل الإيعاز للخلية التالية."]]],
+"الدماغ والحبل الشوكي":['<path d="M80 120C70 30 300 10 320 100C335 160 250 165 200 150C130 175 85 165 80 120Z" fill="#f29bb4"/><path d="M110 90q40-40 70 0t80-10M100 130q50-20 80 0t100-10" stroke="#c4587a" fill="none" stroke-width="4"/><ellipse cx="285" cy="175" rx="45" ry="28" fill="#c78be0"/><path d="M220 150L250 150L262 215L238 218Z" fill="#f2b134"/><path d="M250 215Q270 270 250 330" stroke="#5b8def" stroke-width="14" fill="none"/>',
+[["المخ",180,75,"الحواس والحركات الإرادية والانفعالات."],["المخيخ",325,190,"ينظم حركة العضلات الإرادية."],["النخاع المستطيل",175,200,"مراكز التنفس والقلب."],["الحبل الشوكي",320,285,"يوصل الإيعازات، ومركز الأفعال الانعكاسية."]]]};
+const N=[
+{t:"الجهاز الهيكلي",i:"🦴",L:[
+["وظيفته وتركيب العظم","يسند الجسم ويعطيه شكله، ترتكز عليه العضلات، ويحمي الدماغ والقلب والرئتين. خلايا عظمية نجمية على شكل حلقات حول <b>قناة هافرس</b> (فيها الأوعية المغذية) وتفرز صفائح عظمية صلبة. عضوي 35% (كولاجين وميوكول للمرونة)، غير عضوي 65% (أملاح الكالسيوم وغيرها). للعظم الطويل نهايتان إسفنجيتان وغضروف وسمحاق ونقي.","العظم مثل عمود بناء حي: أملاح تعطيه القوة وبروتينات تعطيه المرونة."],
+["الجمجمة والأسنان","206 عظام: محوري وطرفي. الجمجمة 29 عظماً: قحف 8 (مفاصل ثابتة)، وجه 14، وعظيمات الأذن. الثقب الأعظم يمر منه الحبل الشوكي، واليافوخات تسهل الولادة. الأسنان 32 دائمية و20 مؤقتة، ومناطق السن: تاج وعنق وجذر، وطبقاته مينا وعاج وسمنت.","الجمجمة خوذة الدماغ."],
+["العمود الفقري والقفص الصدري","33 فقرة (75 سم): عنقية 7، صدرية 12، قطنية 5، عجزية 5، عصعصية 4. الأولى الأطلس والثانية المحور. الأقراص الغضروفية تسهل الانحناء. الأضلاع 12 زوجاً: 7 حقيقية، 3 كاذبة، 2 سائبان، وتتصل أمامياً بعظم القص.","احفظي: 7 ثم 12 ثم 5 ثم 5 ثم 4."],
+["الأطراف","الكتف: لوح الكتف والترقوة، ويلتقيان في التجويف الأروح. العضد، ثم الساعد (الزند والكعبرة)، ثم الكف 27 عظماً. الزند: الأطول، يقع للخارج على امتداد الخنصر. الكعبرة: الأقصر، للداخل على امتداد الإبهام. (توضيح علمي: في الوضع التشريحي القياسي يكون الزند في الجهة الداخلية.) الحوض: حرقفة وورك وعانة. الفخذ أطول العظام، ثم القصبة والشظية، والرضفة أمام الركبة، والقدم 26 عظماً.","اليد للمسك والقدم للوقوف والمشي."],
+["المفاصل والأجزاء الساندة","الأربطة تربط عظماً بعظم، والأوتار تربط العضلة بالعظم، والغضاريف تغلف النهايات. المتحركة: كرة وتجويف (الكتف)، قفل ومفتاح (الركبة والمرفق)، محورية (الأطلس)، متزحلقة (الرسغ والكاحل). الكيس البروتيني يقلل الاحتكاك.","رباط: عظم مع عظم. وتر: عضلة مع عظم."],
+["أمراض الهيكل","<b>الكساح</b>: نقص فيتامين D وقلة الشمس، تقوس الساقين وتأخر المشي. <b>هشاشة العظام</b>: ضعف النسيج، كسور بسهولة، أكثر عند النساء بعد الخمسين. <b>التهاب المفاصل</b>: وراثة أو ارتفاع حامض اليوريك، تيبس وألم وتورم.","فيتامين D والكالسيوم مهمان لعظامكِ."]],
+Q:[["عدد عظام الإنسان",["206","260","106"]],["الفقرات الصدرية",["12","7","5"]],["يربط العضلة بالعظم",["الوتر","الرباط","الغضروف"]],["مفصل الركبة",["قفل ومفتاح","كرة وتجويف","محوري"]]],
+W:[["ما وظيفة قناة هافرس؟","تمر خلالها الأوعية الدموية المغذية لنسيج العظم."],["علّلي: وجود الثقب الأعظم","لمرور الحبل الشوكي."],["ما وظيفة اليافوخات؟","تسهيل عملية الولادة."],["علّلي: أقراص غضروفية بين الفقرات","لتسهل انحناء العمود الفقري إلى الجهات كافة."]]},
+{t:"الجهاز العضلي",i:"💪",L:[
+["أنواع العضلات","<b>هيكلية</b>: مخططة، إرادية، أسطوانية، متعددة النوى الجانبية. <b>ملساء</b>: غير مخططة، لاإرادية، مغزلية، نواة مركزية (المعدة والأوعية). <b>قلبية</b>: مخططة، لاإرادية، متفرعة، لها أقراص بينية.","الهيكلية تأمرينها، والملساء والقلبية تعمل وحدها."],
+["كيف تعمل","يصدر الدماغ إيعازاً عبر الوصلة العصبية العضلية فتتقلص أو تنبسط. الثنائية قابضة (أمام العضد)، الثلاثية باسطة (خلفه)، الرباعية في الفخذ تمد الساق وهي قابضة (توضيح علمي: وظيفتها مد الساق، أي باسطة للركبة)، الدالية مبعدة، الصدرية الكبيرة مقربة.","العضلة تسحب ولا تدفع، لذلك تعمل أزواجاً."],
+["أمراض العضلات","<b>الإعياء</b>: تراكم حامض اللبنيك فلا تستجيب العضلة. كلوكوز + أوكسجين = CO₂ + ماء + طاقة + حامض اللبنيك . <b>سرطان الثدي</b>: انقسام غير منظم في الغدد اللبنية، وراثة ومواد مشعة؛ الفحص الشهري والطبيب مهمان. <b>الضمور</b>: من قلة الحركة. <b>الصداع</b>: إجهاد وحمى وضغط وغيرها.","الراحة والغذاء والرياضة تمنع التعب الشديد."]],
+Q:[["العضلة التي تثني الساعد",["الثنائية","الثلاثية","الدالية"]],["عضلة غير مخططة",["الملساء","القلبية","الهيكلية"]],["سبب الإعياء تراكم",["حامض اللبنيك","الماء","الكالسيوم"]]],
+W:[["علّلي: يفرج الشخص قدميه عند رفع ثقل","لتوزيع القوى وإحداث التوازن."],["ما موقع ووظيفة الأقراص البينية؟","في عضلة القلب، وهي الغشاء الفاصل بين كل خليتين."],["عرّفي الإعياء العضلي","أقصى درجات التعب، لا تستجيب فيه العضلة بسبب تراكم حامض اللبنيك."]]},
+{t:"الجهاز الهضمي",i:"🍎",L:[
+["المسار","الفم ← البلعوم ← المريء (25 سم) ← المعدة ← الأمعاء الدقيقة ← الغليظة ← المستقيم ← المخرج. اللسان للتذوق والنطق والبلع. القواطع تقطع والأنياب تمزق والأضراس تطحن. لسان المزمار يمنع دخول الغذاء لمجرى التنفس.","أنبوب طويل يفكك الطعام محطة بعد محطة."],
+["المعدة والأمعاء","المعدة: الببسين للبروتين، وHCl مخفف 0.2%، وفتحتا الفؤاد والبواب تمنعان الرجوع؛ الناتج <b>الكيموس</b>. الدقيقة 6-7 م (اثنا عشري، صائم، لفائفي) فيها الزغابات والناتج <b>الكيلوس</b>. الغليظة 1.5 م (أعور وقولون) تمتص الماء، والزائدة تتصل بالأعور.","المعدة خلاط، والدقيقة تمتص الغذاء، والغليظة تمتص الماء."],
+["الغدد الملحقة","اللعابية 3 أزواج (التايلين: نشا إلى سكر). البنكرياس: إنزيمات هاضمة، وجزر لانكرهانز تفرز الأنسولين. الكبد: الصفراء للدهون، خزن الكلايكوجين، صنع اليوريا والهيبارين ومواد التخثر. الدم ينقل السكريات والبروتينات البسيطة، واللمف ينقل الأحماض الدهنية والكليسرين.","الكبد مصنع ومخزن."],
+["مكونات الغذاء","كاربوهيدرات، دهون، بروتينات (نحو 100 غم يومياً)، فيتامينات، أملاح، ماء (60%). تذوب في الماء: B وC (نقصه الإسقربوط). تذوب في الدهون: A (العشو الليلي)، D (العظام)، E، K (التخثر). النشويات تهضمها العصارات اللعابية والمعوية بإنزيمي الأميليز واللايبيز (توضيح علمي: اللايبيز يهضم الدهون).","A للعين، D للعظم، C للثة، K للدم."],
+["أمراض الهضم","<b>الكوليرا</b>: ضمات الكوليرا بالماء والغذاء، إسهال كماء الرز وجفاف. <b>التيفوئيد</b>: بكتريا Salmonella typhi، حرارة وصداع وضعف. <b>القرحة</b>: بكتريا وتدخين وشد نفسي، حرقة وألم.","الماء النظيف وغسل اليدين يقيان."]],
+Q:[["إنزيم اللعاب",["التايلين","الببسين","الهيبارين"]],["امتصاص الغذاء يتم في",["الأمعاء الدقيقة","المريء","الغليظة"]],["نقص فيتامين A يسبب",["العشو الليلي","الكساح","الإسقربوط"]],["إسهال كماء الرز",["الكوليرا","التيفوئيد","القرحة"]]],
+W:[["قارني بين الكيموس والكيلوس","الكيموس: كتلة مهضومة جزئياً في المعدة. الكيلوس: سائل أبيض كثيف في الدقيقة جاهز للامتصاص."],["علّلي: تسمية الصائم","لأنه يكون خالياً من الطعام عند الوفاة."],["عددي وظائف الكبد","الصفراء، خزن الكلايكوجين، تحويل البروتين الزائد إلى يوريا، صنع الهيبارين ومواد التخثر."]]},
+{t:"جهاز الدوران",i:"❤️",L:[
+["الدم","جهاز مغلق. الدم 4-6 لتر: بلازما 55% (ماؤها 90%). <b>الحمر</b>: هيموكلوبين ينقل O₂ وCO₂، تعيش 4 أشهر، 5 ملايين للذكور و4.5 للإناث بالملم³. <b>البيض</b>: دفاعية، 6000-8000. <b>الصفيحات</b>: 250 ألف، للتخثر.","الحمر توصل، والبيض تحرس، والصفيحات ترقّع."],
+["القلب والأوعية","أذينان وبطينان وتامور، نحو 70 نبضة بالدقيقة. الصمام الأيمن ثلاثي الشرف والأيسر ثنائي. الشرايين تأخذ الدم من القلب والأوردة تعيده، والشعيرات للتبادل. الرئوي من البطين الأيمن، والأبهر من الأيسر، والتاجية تغذي القلب.","مضخة بأربع غرف."],
+["الفصائل والتخثر","A وB وAB وO؛ O واهب عام وAB مستلم عام، مع العامل Rh. التخثر: صفيحات ← ثرمبوبلاستين + Ca ← بروثرومبين إلى ثرومبين ← فايبرينوجين إلى فايبرين. المتبرع 17-55 سنة وسليم، لا حامل ولا مرضع.","شبكة فايبرين تمسك الكريات فيتوقف النزف."],
+["اللمف والطحال","اللمف بلازما وكريات بيض، يتحرك بتقلص العضلات. العقد تنقي اللمف (الإبط وتحت الفك وأسفل البطن). القناتان تصبان في الأجوف الأعلى. الطحال يخزن الدم ويحلل الحمر الميتة.","العقد مصافي الجسم."],
+["أمراض الدوران","<b>ضغط الدم</b>: يتأثر بالعمر والجنس والراحة والعمل والغذاء. <b>النوبة القلبية</b>: قلة تدفق الدم، ألم صدر يمتد للذراع الأيسر؛ للمستشفى فوراً. <b>الثلاسيميا</b>: وراثية غير معدية تقلل الهيموكلوبين؛ الفحص قبل الزواج ونقل الدم.","قلّلي الملح والدهن وتحركي."]],
+Q:[["الواهب العام",["O","AB","A"]],["ينقل الأوكسجين",["الهيموكلوبين","الفايبرين","الأنسولين"]],["يتفرع من البطين الأيمن",["الشريان الرئوي","الأبهر","الأجوف"]],["يمنع تخثر الدم داخل الأوعية",["الهيبارين","الثرومبين","الكالسيوم"]]],
+W:[["علّلي: لا يتخثر الدم داخل الأوعية","لوجود الهيبارين المصنوع في الكبد."],["علّلي: دم الشرايين أحمر قانٍ","لكثرة الأوكسجين فيه."],["أحمد فصيلته A، من يتبرع له؟","صاحب A أو O."]]},
+{t:"الجهاز التنفسي",i:"🫁",L:[
+["الأنف والبلعوم","يوصل الأوكسجين للخلايا: كلوكوز + أوكسجين ← CO₂ + بخار ماء + طاقة. شعر الأنف والمخاط يمنعان الأتربة، والشعيرات الدموية تدفئ الهواء. البلعوم مشترك بين الهضم والتنفس.","الأنف مصفاة ومدفأة."],
+["الحنجرة والرغامى","الحنجرة 9 قطع غضروفية، أبرزها الدرقية (تفاحة آدم) ولسان المزمار، وفيها الحبال الصوتية. الرغامى 12 سم وقطرها 2.5 سم، حلقاتها الغضروفية ناقصة من الخلف لتسمح للمريء بالتوسع، ومبطنة بغشاء مهدب. تتفرع إلى قصبتين ثم قصيبات ثم حويصلات.","الحنجرة صندوق الصوت."],
+["الرئتان وآلية التنفس","اليمنى 3 فصوص واليسرى 2، يحيطهما غشاء الجنب وفيه سائل. <b>الشهيق</b>: ينخفض الحجاب الحاجز، ترتفع الأضلاع، يقل الضغط فيدخل الهواء. <b>الزفير</b>: العكس. الخارجي: تبادل بين الحويصلات والدم، الداخلي: بين الدم والخلايا.","الصدر منفاخ."],
+["أمراض التنفس","<b>السل</b>: بكتريا عصوية، تعب وضعف شهية ونقص وزن، حرارة وتعرق ليلاً، ثم سعال شديد مع قشع مصحوب بالدم. العلاج: عزل المريض والمضادات الحيوية وغذاء غني. الوقاية: لقاح BCG. <b>ذات الرئة</b>: التهاب الحويصلات وتكوّن القيح فيها، تسببه جراثيم منها Pneumonia sp؛ حرارة وصعوبة تنفس وسعال. العلاج: المضادات الحيوية بإشراف الطبيب. <b>الربو</b>: مزمن يضيّق ممرات الهواء فيصعب التنفس؛ نوبات سعال جاف وغثيان وألم في الصدر، ويصيب جميع الأعمار. الوقاية: الابتعاد عن الأماكن المزدحمة والمغبرة والتدخين.","لا تدخين، وتهوية جيدة."]],
+Q:[["عدد فصوص الرئة اليمنى",["3","2","4"]],["الحجاب الحاجز في الشهيق",["ينخفض","يرتفع","لا يتحرك"]],["لقاح السل",["BCG","الثلاثي","شلل الأطفال"]],["الحبال الصوتية في",["الحنجرة","الرغامى","البلعوم"]]],
+W:[["علّلي: حلقات الرغامى غير كاملة","لتسمح للمريء بالتوسع عند ابتلاع اللقمة."],["ما وظيفة لسان المزمار؟","منع دخول الطعام إلى المجاري التنفسية."],["قارني بين التنفس الخارجي والداخلي","الخارجي بين الحويصلات والدم، الداخلي بين الدم وخلايا الجسم."]]}];
+// رسوم متحركة: [الرسم، النقاط]
+const an=(a,v,d=2)=>`<animate attributeName="${a}" values="${v}" dur="${d}s" repeatCount="indefinite"/>`;
+const tf=(t,v,d=3)=>`<animateTransform attributeName="transform" type="${t}" values="${v}" dur="${d}s" repeatCount="indefinite"/>`;
+const mv=(p,c,d=4,r=9)=>`<circle r="${r}" fill="${c}"><animateMotion path="${p}" dur="${d}s" repeatCount="indefinite"/></circle>`;
+const ART=[
+["مفصل المرفق",`<path d="M70 60L200 190" stroke="#d9c7a3" stroke-width="30" stroke-linecap="round"/><g>${tf("rotate","0 200 190;-55 200 190;0 200 190")}<path d="M200 182H360M200 205H355" stroke="#c9a86a" stroke-width="13" stroke-linecap="round"/></g><circle cx="200" cy="190" r="20" fill="#7cc4ff"/>`,[["العضد",120,110,"عظم طويل من الكتف إلى المرفق."],["المرفق",200,225,"مفصل قفل ومفتاح."],["الساعد",290,190,"الزند والكعبرة."]]],
+["الثنائية والثلاثية",`<path d="M60 170H220" stroke="#d9c7a3" stroke-width="22"/><g>${tf("rotate","0 220 170;-70 220 170;0 220 170")}<path d="M220 170H360" stroke="#c9a86a" stroke-width="18"/></g><ellipse cx="140" cy="140" rx="65" ry="18" fill="#e0457b">${an("rx","65;48;65",3)}${an("ry","18;34;18",3)}</ellipse><ellipse cx="140" cy="198" rx="55" ry="17" fill="#8a5cc2">${an("rx","55;68;55",3)}${an("ry","20;12;20",3)}</ellipse>`,[["العضلة الثنائية",140,110,"قابضة: تقرب الساعد من العضد."],["العضلة الثلاثية",140,235,"باسطة: تبعد الساعد."],["المرفق",220,170,"محور الحركة."]]],
+["رحلة اللقمة",`<g fill="none" stroke="#e9a3a3" stroke-width="18" stroke-linecap="round"><path d="M200 25V130"/><path d="M200 130Q280 140 250 190Q220 215 190 195"/><path d="M190 195Q130 215 180 235H250Q280 260 220 265H160Q140 290 210 295V325" stroke-width="12"/></g>${mv("M200 25V130Q280 140 250 190Q220 215 190 195Q130 215 180 235H250Q280 260 220 265H160Q140 290 210 295V325","#f2b134",7)}`,[["الفم",200,35,"تقطيع ومضغ والتايلين."],["المريء",200,90,"يدفع الغذاء."],["المعدة",265,165,"الببسين وHCl."],["الأمعاء",215,250,"هضم وامتصاص."]]],
+["القلب النابض",`<g>${tf("translate","0 0;0 -4;0 0",.85)}<path d="M210 290C90 210 80 110 150 90Q195 80 210 125Q225 80 270 90C340 110 330 210 210 290Z" fill="#d94a5c">${an("opacity","1;.7;1",.85)}</path><path d="M210 125V285M115 175H305" stroke="#fff" stroke-width="4" fill="none"/></g>${mv("M110 30Q130 120 165 150T180 230Q150 100 80 60","#5b8def",3)}${mv("M340 80Q300 130 260 150T240 230Q230 90 200 30","#ff3b30",3)}`,[["أذين أيمن",160,150,"يستلم الدم من الأجوفين."],["أذين أيسر",260,150,"يستلم من الأوردة الرئوية."],["بطين أيمن",165,215,"يضخ إلى الرئتين."],["بطين أيسر",255,215,"يضخ إلى الجسم."]]],
+["الشهيق والزفير",`<path d="M210 20V110L170 150M210 110L250 150" stroke="#7cc4ff" stroke-width="14" fill="none"/><g fill="#f29bb4"><ellipse cx="140" cy="180" rx="55" ry="85">${an("rx","55;70;55",4)}${an("ry","85;100;85",4)}</ellipse><ellipse cx="280" cy="180" rx="55" ry="85">${an("rx","55;70;55",4)}${an("ry","85;100;85",4)}</ellipse></g><path fill="none" stroke="#c2410c" stroke-width="12" d="M60 285Q210 230 360 285">${an("d","M60 285Q210 230 360 285;M60 300Q210 300 360 300;M60 285Q210 230 360 285",4)}</path>${mv("M210 20V110L150 190","#10b981",4,7)}`,[["الرغامى",210,60,"مجرى الهواء."],["الرئة اليمنى",135,170,"ثلاثة فصوص."],["الرئة اليسرى",285,170,"فصّان."],["الحجاب الحاجز",210,305,"ينخفض في الشهيق ويرتفع في الزفير."]]]];
+const $=s=>document.querySelector(s);
+const CH=[{t:"الجهاز العصبي",i:"🧠",L,Q:Q.map(q=>[q[0],[q[1][q[2]],...q[1].filter((_,i)=>i!=q[2])]]),W,D},...N.map((c,i)=>({...c,D:{[ART[i][0]]:[ART[i][1],ART[i][2]]}}))];
+D["خلية عصبية"][0]+=mv("M55 70L110 130H330L370 90","#ff3b30",3,7);
+D["الدماغ والحبل الشوكي"][0]+=mv("M180 100L245 180Q270 270 250 330","#ffe56b",3,7);
+
+const add=(i,L,W)=>{CH[i].L.push(...L);CH[i].W.push(...W)};
+add(0,[["الأمراض النفسية","منشؤها خلل في عمل الدماغ والأعصاب. للتدخين والكحول والمخدرات والكسل دور في الإصابة، إضافة إلى العوامل الوراثية.","نمط الحياة الصحي يساعد الجهاز العصبي."]],[["ما مكونات الجهاز العصبي؟","الخلية العصبية، النسيج العصبي، الأعصاب."],["ما أهمية المخ؟","السيطرة على مراكز الحواس والحركات الإرادية والفعاليات العضلية والانفعالات النفسية."]]);
+add(1,[["الفقرة","تتكون من جسم الفقرة (قرصي مسطح)، والقوس الشوكي (ظهري، فيه الفراغ الشوكي)، والنتوءات: الشوكي، والمستعرضان (تتصل بهما الأربطة والعضلات)، والتمفصلية (زوج علوي وزوج سفلي تربط الفقرات).","كل فقرة حلقة يمر منها الحبل الشوكي."],["حوض الإناث والذكور","حوض الإناث: أخف، أعرض، أقل عمقاً، يسهل الحمل. حوض الذكور: أثقل، أضيق، أعمق.","حوض المرأة أوسع."],["مزايا الهيكل في الإنسان","موازنة الجمجمة على العمود الفقري فيبقى الرأس مرفوعاً؛ العمود رفيع من الأعلى متسع من الأسفل؛ سعة الحوض للاتزان؛ الأطراف السفلى أطول؛ تقوس أخمص القدم لمشي مريح.","جسم مصمم للوقوف منتصباً."]],[["عرّفي اليافوخات","فراغات غضروفية ليفية بين عظام جمجمة الطفل لتسهيل الولادة."],["ما وظيفة الرضفة؟","تحافظ على مفصل الركبة."]]);
+add(2,[["توازن الجسم","تعمل العضلات مع الهيكل وفق مبدأ العتلات. العداء يمد قدمه اليمنى ويده اليسرى للأمام لتوزيع القوة على محور الجسم.","اليد والرجل المتعاكستان تحفظان التوازن."]],[["أنواع العضلات حسب عملها","باسطة، قابضة، مقربة، مبعدة."]]);
+add(3,[["الأسنان والبلعوم","البلعوم عضلي مخاطي، على جانبيه اللوزتان، وتفتح فيه قناتا أوستاكي.","البلعوم مفترق طرق."],["الهضم والتمثيل","الهضم: تحويل المواد المعقدة إلى بسيطة يسهل امتصاصها، في الفم والمعدة والأمعاء الدقيقة. التمثيل الغذائي: تحويل المواد الممتصة إلى مواد حية للبناء وتعويض التالف.","هضم ثم امتصاص ثم بناء."]],[["علّلي: تفرز المعدة HCl","لجعل محيط المعدة حامضياً ملائماً لعمل الإنزيمات."]]);
+add(4,[["مصارف الدم","مراكز لحفظ الدم في أوعية خاصة مع الهيبارين وبدرجة حرارة واطئة.","بنك للدم."]],[["علّلي: لا يمكن تصنيع الدم مختبرياً","لأنه يتكون من خلايا حية."],["عرّفي اللمف","بلازما مع بعض كريات الدم البيض المترشحة من الشعيرات، يحيط بالخلايا ويسهل التبادل."]]);
+add(5,[["أغشية الرئة والحجاب الحاجز","غشاء الجنب الحشوي يغطي الرئتين، والجداري يغشي القفص الصدري، وبينهما سائل يسهل حركة الرئتين. الحجاب الحاجز عضلي محدب للأعلى يفصل الصدر عن البطن.","سائل يمنع الاحتكاك."]],[["علّلي: وجود شعر داخل الأنف","ليعمل مع المواد المخاطية على منع دخول الأتربة."],["ما وظيفة الحويصلات الرئوية؟","التبادل الغازي بين الدم والهواء."]]);
+let c=0,tab="l",S={};try{S=JSON.parse(localStorage.lara2||"{}")}catch(e){}
+const save=()=>{try{localStorage.lara2=JSON.stringify(S)}catch(e){}};
+const TABS={l:"📖 الشرح",d:"🎯 الرسم المتحرك",t:"📝 اختبار الفصل",w:"🏆 الوزاري",f:"🗂️ بطاقات",x:"🔁 أخطائي"};
+const btn=(t,f,cl="btn-glass")=>`<button class="${cl}" onclick="${f}">${t}</button>`;
+function side(){$("#side").innerHTML=btn("🏠 الرئيسية","home()","chapter-nav-item")+btn("🏆 الوزاري الشامل","exam()","chapter-nav-item")+CH.map((h,i)=>btn(`${h.i} ${h.t}`,`open_(${i})`,"chapter-nav-item")).join("")}
+function home(){$("#main").innerHTML=`<section class="hero-card glass"><div class="hero-badge">✨ النسخة التفاعلية الشاملة • منهج العراق</div><h1 class="hero-title"><span>ملزمة لارا</span> لمادة أحياء الثالث المتوسط</h1><p class="hero-desc">الفصول الستة في مكان واحد، مع «اشرح لي ببساطة» ورسومات متحركة واختبارات وأسئلة وزارية.</p></section><div class="chapters-grid">${CH.map((h,i)=>`<div class="ch-card glass" onclick="open_(${i})"><div class="ch-card-top"><div class="ch-card-icon">${h.i}</div><span class="ch-card-tag">الفصل ${i+1}</span></div><h3>${h.t}</h3><div class="ch-card-footer"><span>${h.L.length} مواضيع</span><span>${S["s"+i]!=null?"آخر نتيجة "+S["s"+i]+"%":"ابدئي"}</span></div></div>`).join("")}</div>`;scrollTo(0,0)}
+function open_(i,t="l"){c=i;tab=t;closeModal();const h=CH[c];$("#main").innerHTML=`<div class="ch-header glass"><div class="ch-header-info"><div class="ch-header-icon">${h.i}</div><h2>${h.t}</h2></div>${btn("🏠 كل الفصول","home()")}</div><div class="tabs-bar glass-subtle">${Object.entries(TABS).map(([k,v])=>btn(v,`open_(${c},'${k}')`,"tab-btn"+(k==t?" active":""))).join("")}</div><div id="body"></div>`;
+const b=$("#body"),card=(x,extra="")=>`<div class="info-card glass"><h3>${x}</h3>${extra}</div>`;
+if(t=="l")b.innerHTML=h.L.map(l=>card(l[0],`<p>${l[1]}</p>${btn("💡 اشرح لي ببساطة","this.nextElementSibling.classList.toggle('open')","btn-glass simple-btn")}<div class="simple-box">${l[2]}</div>`)).join("");
+else if(t=="d"){b.innerHTML=Object.keys(h.D).map(n=>btn(n,`draw('${n}')`)).join("")+'<div id="d"></div>';draw(Object.keys(h.D)[0])}
+else if(t=="f")b.innerHTML=h.W.map(w=>`<div class="info-card glass" onclick="this.lastChild.hidden^=1"><h3>${w[0]}</h3><p hidden>${w[1]}</p></div>`).join("");
+else{const all=[...h.Q.map((q,j)=>["Q",j]),...h.W.map((q,j)=>["W",j]),["O",0],["C",0]];const ids=t=="x"?all.filter(([k,j])=>S[c+k+j]):all.filter(([k])=>t=="t"?k!="W":k=="W");ids.length?quiz(ids):b.innerHTML=card("لا توجد أخطاء محفوظة")}}
+// ===== أنواع الأسئلة =====
+// لكل فصل: ترتيب [السؤال، الخطوات بالترتيب] وتصنيف [السؤال، {المجموعة:[العناصر]}]
+const OR=[
+["رتبي خطوات سحب اليد عند وخز الإبرة",["وخز اليد","العصب الحسي ينقل الحافز","الحبل الشوكي يستلم الإيعاز","العصب الحركي ينقل الرد","العضلة تسحب اليد"]],
+["رتبي فقرات العمود الفقري من الأعلى للأسفل",["العنقية","الصدرية","القطنية","العجزية","العصعصية"]],
+["رتبي خطوات حركة العضلة",["الدماغ يصدر الإيعاز","الإيعاز ينتقل بالأعصاب","يصل الوصلة العصبية العضلية","العضلة تتقلص"]],
+["رتبي مسار الطعام",["الفم","البلعوم","المريء","المعدة","الأمعاء الدقيقة","الأمعاء الغليظة","المستقيم"]],
+["رتبي خطوات تخثر الدم",["تجمع الصفيحات","تكوّن الثرمبوبلاستين","البروثرومبين يصير ثرومبين","الفايبرينوجين يصير فايبرين","الشبكة تمسك الكريات"]],
+["رتبي مسار هواء الشهيق",["الأنف","البلعوم","الحنجرة","الرغامى","القصبتان","القصيبات","الحويصلات"]]];
+const CL=[
+["صنّفي: ودي أم جار الودي؟",{"الودي":["يزيد ضربات القلب","يوسع البؤبؤ","يعمل عند الخوف"],"جار الودي":["يبطئ ضربات القلب","يضيق البؤبؤ","ينشأ من الدماغ وأسفل الحبل الشوكي"]}],
+["صنّفي العظام: محوري أم طرفي؟",{"محوري":["الجمجمة","العمود الفقري","عظم القص"],"طرفي":["العضد","الفخذ","الترقوة"]}],
+["صنّفي صفات العضلات",{"هيكلية":["إرادية","متعددة النوى"],"ملساء":["مغزلية","في المعدة والأوعية"],"قلبية":["متفرعة","لها أقراص بينية"]}],
+["صنّفي الفيتامينات",{"تذوب في الماء":["B","C"],"تذوب في الدهون":["A","D","E","K"]}],
+["صنّفي مكونات الدم حسب الوظيفة",{"الكريات الحمر":["تنقل الأوكسجين","فيها الهيموكلوبين"],"الكريات البيض":["تدافع عن الجسم"],"الصفيحات":["تساعد على التخثر"]}],
+["صنّفي: شهيق أم زفير؟",{"الشهيق":["الحجاب الحاجز ينخفض","الأضلاع ترتفع","الضغط يقل"],"الزفير":["الحجاب الحاجز يرتفع","الأضلاع تنخفض","الضغط يزداد"]}]];
+const KINDS={all:"🎲 متنوع",mc:"🔘 اختيارات",tf:"✔️ صح وخطأ",fill:"✏️ الفراغ",match:"🔗 توصيل",order:"🔢 ترتيب",cls:"🗃️ تصنيف",arr:"🧩 ركّبي الجواب",write:"📝 كتابي"};
+let kind="all";
+const mix=a=>a.map(v=>[Math.random(),v]).sort((p,q)=>p[0]-q[0]).map(p=>p[1]);
+const item=(i,k,j)=>k=="O"?OR[i]:k=="C"?CL[i]:CH[i][k][j];
+const answer=q=>q.k=="Q"?item(q.i,q.k,q.j)[1][0]:item(q.i,q.k,q.j)[1];
+const clean=w=>w.replace(/[.،؛:()]/g,"");
+const longWords=t=>t.split(/\s+/).map(clean).filter(w=>w.length>=5);
+function wrongs(q){const right=answer(q);if(q.k=="Q")return item(q.i,q.k,q.j)[1].slice(1);
+return mix(CH[q.i].W.map(w=>w[1]).filter(a=>a!=right)).slice(0,2)}
+function kindsFor(q){if(q.k=="O")return["order"];if(q.k=="C")return["cls"];
+const a=answer(q),k=["mc","tf","write"];
+if(q.k=="W"){if(longWords(a).length)k.push("fill");const n=a.split(/\s+/).length;if(n>=3&&n<=12&&!/[،؛:]|\.\s/.test(a))k.push("arr")}return k}
+// يبني قائمة أسئلة من العناصر حسب النوع المختار
+function build(items,want){
+const groups=list=>{const out=[];const by={};list.forEach(q=>(by[q.i+q.k]=by[q.i+q.k]||[]).push(q));
+Object.values(by).forEach(g=>{g=mix(g);while(g.length){const part=[],rest=[];g.forEach(q=>(part.length<4&&!part.some(p=>answer(p)==answer(q))?part:rest).push(q));g=rest;if(part.length>1)out.push({type:"match",i:part[0].i,parts:part})}});return out};
+const single=items.filter(q=>q.k=="Q"||q.k=="W");
+if(want=="match")return mix(groups(single));
+if(want!="all")return mix(items.filter(q=>kindsFor(q).includes(want)).map(q=>({...q,type:want})));
+const used={};
+const out=mix(items).map(q=>{const k=mix(kindsFor(q)).sort((a,b)=>(used[a]||0)-(used[b]||0))[0];used[k]=(used[k]||0)+1;return{...q,type:k}});
+const byCh={};groups(single).forEach(g=>byCh[g.i]=byCh[g.i]||g);
+return mix([...out,...Object.values(byCh)])}
+// يعرض سؤالاً واحداً ثم يستدعي finish(صحيح؟) و next
+function ask(box,q,head,finish,next){
+const el=(tag,cls,text)=>{const e=document.createElement(tag);e.className=cls;if(text!=null)e.textContent=text;return e};
+box.innerHTML=`<div class="question-card glass"><small>${head} • ${KINDS[q.type]}</small><p class="question-text"></p><div class="options-list"></div></div>`;
+const title=box.querySelector(".question-text"),a=box.querySelector(".options-list");
+const put=e=>(a.append(e),e);
+const button=(t,f,cls="option-btn")=>{const e=el("button",cls,t);e.onclick=()=>f(e);return put(e)};
+let over=false;
+const end=(ok,note,bad)=>{if(over)return;over=true;
+a.querySelectorAll("button,textarea").forEach(e=>e.disabled=true);
+const marks=q.parts||[q];marks.forEach(p=>{const key=p.i+p.k+p.j;(q.parts?!bad.has(p):ok)?delete S[key]:S[key]=1});save();finish(ok);
+put(el("div","q-feedback show "+(ok?"ok":"err"),(ok?"أحسنتِ! 🌟 ":"مو صحيح. ")+(note||"")));button("التالي ←",next,"btn-glass btn-primary")};
+const choices=(list,right,note)=>{const es=mix(list).map(o=>[o,button(o,e=>{if(over)return;const ok=o==right;e.classList.add(ok?"correct":"wrong");es.find(z=>z[0]==right)[1].classList.add("correct");end(ok,note)})])};
+if(q.type=="match"){title.textContent="وصّلي كل سؤال بجوابه (اضغطي السؤال ثم الجواب)";let sel,left=q.parts.length;const bad=new Set;
+const ls=mix(q.parts),rs=mix(q.parts);
+const lb=ls.map(p=>button("❓ "+item(p.i,p.k,p.j)[0],e=>{lb.forEach(b=>b.style.outline="");e.style.outline="3px solid var(--accent)";sel=[p,e]}));
+put(el("p","", "الأجوبة:"));
+rs.forEach(p=>button(answer(p),e=>{if(!sel)return;const[s,se]=sel;if(answer(s)==answer(p)){se.disabled=e.disabled=true;se.style.outline="";se.classList.add("correct");e.classList.add("correct");sel=null;if(!--left)end(!bad.size,bad.size?"وصّلتِ الكل بعد محاولات خاطئة.":"",bad)}else{bad.add(s);e.classList.add("wrong");setTimeout(()=>e.classList.remove("wrong"),600)}}));return}
+const x=item(q.i,q.k,q.j);
+if(q.type=="order"||q.type=="arr"){const right=q.type=="order"?x[1]:x[1].split(/\s+/);
+title.textContent=q.type=="order"?x[0]:"ركّبي الجواب من الكلمات: "+x[0];
+const line=put(el("div","answer-box")),pool=put(el("div",""));pool.style.cssText="display:flex;flex-wrap:wrap;gap:8px";const got=[];
+const draw_=()=>{line.textContent=got.length?got.map(g=>g.textContent).join(q.type=="order"?" ← ":" "):"اضغطي بالترتيب الصحيح"};
+let start=mix(right);if(start.join()==right.join())start.reverse();
+start.forEach(w=>{const b=el("button","btn-glass",w);b.onclick=()=>{got.push(b);b.disabled=true;draw_()};pool.append(b)});draw_();
+button("↩️ تراجع",()=>{const b=got.pop();if(b)b.disabled=false;draw_()},"btn-glass");
+button("تحقّقي",()=>{if(got.length<right.length){line.textContent="أكملي كل الأجزاء أولاً";setTimeout(draw_,900);return}end(got.map(g=>g.textContent).join("|")==right.join("|"),"الترتيب الصحيح: "+right.join(q.type=="order"?" ← ":" "))},"btn-glass btn-primary");return}
+if(q.type=="cls"){title.textContent=x[0];const names=Object.keys(x[1]),rows=[];
+mix(names.flatMap(n=>x[1][n].map(v=>[v,n]))).forEach(([v,n])=>{const row=put(el("div","info-card glass"));row.append(el("p","",v));const wrap=el("div","diagram-controls");row.append(wrap);const r={n,pick:null,row};rows.push(r);
+names.forEach(name=>{const b=el("button","btn-glass",name);b.onclick=()=>{r.pick=name;wrap.querySelectorAll("button").forEach(z=>z.classList.toggle("btn-primary",z==b))};wrap.append(b)})});
+button("تحقّقي",e=>{if(rows.some(r=>!r.pick)){e.textContent="صنّفي كل العناصر ثم اضغطي هنا";return}rows.forEach(r=>r.row.style.outline="3px solid var("+(r.pick==r.n?"--success":"--danger")+")");const miss=rows.filter(r=>r.pick!=r.n);end(!miss.length,miss.map(r=>r.row.firstChild.textContent+": "+r.n).join(" • "))},"btn-glass btn-primary");return}
+const right=answer(q),note="الجواب: "+right;
+if(q.type=="mc"){title.textContent=x[0];choices([right,...wrongs(q)],right)}
+else if(q.type=="tf"){const truth=Math.random()<.5,shown=truth?right:mix(wrongs(q))[0];title.textContent=x[0];put(el("p","answer-box","الجواب المقترح: "+shown));choices(["✔️ صح","❌ خطأ"],truth?"✔️ صح":"❌ خطأ",note)}
+else if(q.type=="fill"){const w=mix(longWords(right).sort((p,r)=>r.length-p.length).slice(0,3))[0];
+title.textContent="أكملي الفراغ: "+x[0];put(el("p","answer-box",right.replace(w,"ـــــــــ")));
+const others=mix([...new Set(CH.flatMap((h,i)=>i==q.i?h.W.flatMap(z=>longWords(z[1])):[]))].filter(o=>!right.includes(o))).slice(0,3);choices([w,...others],w,note)}
+else{title.textContent=x[0];const t=put(el("textarea","answer-box"));t.rows=3;t.placeholder="اكتبي جوابكِ هنا";
+button("قارني مع الجواب النموذجي",e=>{e.remove();put(el("p","answer-box",note));const y=button("✅ جوابي صحيح",()=>{y.remove();n.remove();end(true)}),n=button("❌ جوابي ناقص أو خطأ",()=>{y.remove();n.remove();end(false,note)})},"btn-glass btn-primary")}}
+function quiz(ids){const b=$("#body"),items=ids.map(([k,j])=>({i:c,k,j}));
+const usable=Object.keys(KINDS).filter(k=>k=="all"||build(items,k).length);if(!usable.includes(kind))kind="all";
+b.innerHTML='<div class="diagram-controls" id="kinds" style="margin-bottom:14px"></div><div id="qbox"></div>';
+usable.forEach(k=>{const e=document.createElement("button");e.className="btn-glass"+(k==kind?" btn-primary":"");e.textContent=KINDS[k];e.onclick=()=>{kind=k;quiz(ids)};$("#kinds").append(e)});
+const list=build(items,kind),box=$("#qbox");let n=0,score=0;
+(function next(){if(n==list.length){const p=Math.round(score/n*100);if(tab=="t"&&kind=="all"){S["s"+c]=p;save()}box.innerHTML=`<div class="score-banner glass"><h2>نتيجتك: ${score} من ${n} (${p}%)</h2>${btn("إعادة بأسئلة جديدة",`open_(${c},tab)`)}</div>`;return}
+ask(box,list[n],`سؤال ${n+1} من ${list.length}`,ok=>{if(ok)score++},()=>{n++;next()})})()}
+function draw(name){const[art,parts]=CH[c].D[name];let r=0,z=1,x=0,y=0,lab=1,play=1,hit,moved;const P=new Map;
+$("#d").innerHTML=`<div class="diagram-card glass"><div class="diagram-toolbar" id="bar"></div><svg viewBox="0 0 420 340" style="width:100%;height:360px;touch-action:none"><g id="g">${art}${parts.map((p,i)=>`<g class="pt" data-i="${i}"><circle cx="${p[1]}" cy="${p[2]}" r="7" fill="#fff" stroke="#e0457b" stroke-width="3"/><text x="${p[1]}" y="${p[2]-12}" text-anchor="middle" font-size="13" font-weight="800" fill="currentColor">${p[0]}</text></g>`).join("")}</g></svg><p id="info">اسحبي للتحريك، قرّبي بإصبعين، واضغطي أي نقطة.</p></div>`;
+const s=$("#d svg"),show=()=>{$("#g").setAttribute("transform",`translate(${x+210} ${y+170}) rotate(${r}) scale(${z}) translate(-210 -170)`);s.querySelectorAll(".pt").forEach(g=>{const p=parts[g.dataset.i],t=g.lastChild;t.setAttribute("transform",`rotate(${-r} ${p[1]} ${p[2]})`);t.style.display=lab?"":"none"})};
+[["⟳ تدوير",()=>r+=30],["＋",()=>z*=1.25],["－",()=>z/=1.25],["التأشير",()=>lab^=1],["⏯ حركة",()=>(play^=1)?s.unpauseAnimations():s.pauseAnimations()],["إعادة",()=>{r=x=y=0;z=1}]].forEach(([t,f])=>{const e=document.createElement("button");e.className="btn-glass";e.textContent=t;e.onclick=()=>{f();show()};$("#bar").append(e)});
+s.onpointerdown=e=>{P.set(e.pointerId,e);moved=0;hit=e.target.closest(".pt");s.setPointerCapture(e.pointerId)};
+s.onpointermove=e=>{const o=P.get(e.pointerId);if(!o)return;const k=420/s.clientWidth,dx=e.clientX-o.clientX,dy=e.clientY-o.clientY;moved+=Math.abs(dx)+Math.abs(dy);
+if(P.size==2){const q=[...P].find(p=>p[0]!=e.pointerId)[1],g=a=>Math.hypot(a.clientX-q.clientX,a.clientY-q.clientY);z*=g(e)/(g(o)||1)}else{x+=dx*k;y+=dy*k}P.set(e.pointerId,e);show()};
+s.onpointerup=s.onpointercancel=e=>{P.delete(e.pointerId);if(hit&&moved<8){const p=parts[hit.dataset.i];$("#info").innerHTML=`<b>${p[0]}</b>: ${p[3]}`}}}
+function modal(h){$("#mb").innerHTML=h;$("#modal").classList.add("open")}
+function closeModal(){$("#modal").classList.remove("open")}
+function chapters(){modal(CH.map((h,i)=>btn(`${h.i} ${h.t}`,`open_(${i})`,"option-btn")).join(""))}
+function search(){modal('<input class="search-input" placeholder="ابحثي عن كلمة" oninput="find(this.value)"><div id="res"></div>')}
+function find(q){q=q.trim();$("#res").innerHTML=q?CH.flatMap((h,i)=>[...h.L.filter(l=>(l[0]+l[1]).includes(q)).map(l=>btn(`${h.i} ${l[0]}`,`open_(${i})`,"option-btn")),...h.W.filter(w=>w.join(" ").includes(q)).map(w=>btn(`🏆 ${w[0]}`,`open_(${i},'f')`,"option-btn"))]).join("")||"لا توجد نتائج":""}
+function theme(){const d=document.documentElement;d.dataset.theme=d.dataset.theme=="dark"?"":"dark"}
+function exam(){closeModal();const items=CH.flatMap((h,i)=>[...h.W.map((w,j)=>({i,k:"W",j})),{i,k:"O",j:0},{i,k:"C",j:0}]);
+const all=build(items,"all"),total=CH.map((h,i)=>all.filter(q=>q.i==i).length),got=CH.map(()=>0),m=$("#main");let n=0,score=0;
+(function next(){scrollTo(0,0);if(n==all.length){m.innerHTML=`<div class="score-banner glass"><h2>نتيجتك: ${score} من ${n} (${Math.round(score/n*100)}%)</h2>${CH.map((h,i)=>`<p>${h.i} ${h.t}: ${got[i]} من ${total[i]}</p>`).join("")}${btn("إعادة الامتحان","exam()")}${btn("🏠 الرئيسية","home()")}</div>`;return}
+const q=all[n];ask(m,q,`🏆 الوزاري الشامل • ${CH[q.i].t} • سؤال ${n+1} من ${all.length} • درجتك ${score}`,ok=>{if(ok){score++;got[q.i]++}},()=>{n++;next()})})()}
+const PAL=[["أزرق","#0284c7","#6366f1"],["وردي","#db2777","#f472b6"],["بنفسجي","#7c3aed","#a855f7"],["أخضر","#059669","#14b8a6"],["برتقالي","#ea580c","#f59e0b"],["أحمر","#dc2626","#fb7185"]];
+function paint(a,b){const r=document.documentElement.style;r.setProperty("--accent",a);r.setProperty("--accent-2",b);[a,b,a,b].forEach((v,i)=>r.setProperty("--bg-blob-"+(i+1),v+"66"));try{localStorage.laraColor=JSON.stringify([a,b])}catch(e){}}
+function colors(){modal('<h3>🎨 اختاري اللون</h3>'+PAL.map(([n,a,b])=>`<button class="sw" title="${n}" aria-label="${n}" style="background:linear-gradient(135deg,${a},${b})" onclick="paint('${a}','${b}')"></button>`).join("")+'<p>أو لونك الخاص: <input type="color" value="#db2777" oninput="paint(this.value,this.value)"></p>')}
+try{const k=JSON.parse(localStorage.laraColor||"null");if(k)paint(...k)}catch(e){}
+side();home();
+</script></body></html>
