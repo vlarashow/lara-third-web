@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>ملزمة الإنكليزي التفاعلية لارا - ثالث متوسط</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #eef2f7;
+      --text: #0f172a;
+      --muted: #475569;
+      --surface: rgba(255, 255, 255, 0.72);
+      --surface-2: rgba(255, 255, 255, 0.52);
+      --glass-border: rgba(255, 255, 255, 0.65);
+      --shadow: 0 12px 32px rgba(15, 23, 42, 0.08);
+      --shine: inset 0 1px 0 rgba(255, 255, 255, 0.85);
+      --primary: #0f766e;
+      --primary-dark: #115e59;
+      --ok: #15803d;
+      --ok-bg: rgba(34, 197, 94, 0.14);
+      --err: #b91c1c;
+      --err-bg: rgba(239, 68, 68, 0.14);
+    }
+
+    body.dark {
+      --bg: #0b1120;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --surface: rgba(15, 23, 42, 0.72);
+      --surface-2: rgba(30, 41, 59, 0.55);
+      --glass-border: rgba(255, 255, 255, 0.14);
+      --shadow: 0 16px 38px rgba(0, 0, 0, 0.45);
+      --shine: inset 0 1px 0 rgba(255, 255, 255, 0.18);
+      --ok: #4ade80;
+      --ok-bg: rgba(74, 222, 128, 0.14);
+      --err: #f87171;
+      --err-bg: rgba(248, 113, 113, 0.16);
+    }
+
+    @supports not (backdrop-filter: blur(1px)) {
+      :root { --surface: rgba(255, 255, 255, 0.96); --surface-2: rgba(241, 245, 249, 0.96); }
+      body.dark { --surface: rgba(15, 23, 42, 0.96); --surface-2: rgba(30, 41, 59, 0.96); }
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    html, body { overflow-x: clip; }
+
+    body {
+      margin: 0;
+      min-height: 100dvh;
+      font-family: "Cairo", system-ui, -apple-system, sans-serif;
+      color: var(--text);
+      line-height: 1.75;
+      background:
+        radial-gradient(circle at 12% 10%, color-mix(in srgb, var(--primary) 26%, transparent), transparent 45%),
+        radial-gradient(circle at 88% 18%, rgba(56, 189, 248, 0.22), transparent 45%),
+        radial-gradient(circle at 50% 95%, rgba(251, 146, 60, 0.16), transparent 50%),
+        var(--bg);
+    }
+
+    .glass {
+      background: var(--surface);
+      backdrop-filter: blur(20px) saturate(175%);
+      -webkit-backdrop-filter: blur(20px) saturate(175%);
+      border: 1px solid var(--glass-border);
+      box-shadow: var(--shadow), var(--shine);
+    }
+
+    header {
+      position: sticky;
+      top: max(8px, env(safe-area-inset-top));
+      z-index: 40;
+      max-width: 1120px;
+      margin: 10px auto 0;
+      padding: 10px 16px;
+      border-radius: 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .brand { display: flex; align-items: center; gap: 12px; min-width: 0; }
+    .brand-icon {
+      width: 40px; height: 40px; border-radius: 14px; flex: 0 0 auto;
+      display: grid; place-items: center; color: #fff; font-weight: 800;
+      background: linear-gradient(145deg, var(--primary), var(--primary-dark));
+      box-shadow: 0 8px 20px color-mix(in srgb, var(--primary) 35%, transparent);
+    }
+    .brand h1 { margin: 0; font-size: 1rem; font-weight: 800; }
+    .brand p { margin: 0; font-size: 0.76rem; color: var(--muted); }
+
+    .controls { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .swatches {
+      display: flex; gap: 6px; padding: 5px 8px; border-radius: 999px;
+      background: var(--surface-2); border: 1px solid var(--glass-border);
+    }
+    .swatch {
+      width: 18px; height: 18px; border-radius: 50%; border: 2px solid rgba(255,255,255,0.8);
+      cursor: pointer; padding: 0; transition: transform 0.15s ease;
+    }
+    .swatch.active { transform: scale(1.2); outline: 2px solid var(--text); outline-offset: 1px; }
+
+    .glass-btn {
+      appearance: none;
+      border: 1px solid var(--glass-border);
+      background: var(--surface);
+      backdrop-filter: blur(14px) saturate(160%);
+      -webkit-backdrop-filter: blur(14px) saturate(160%);
+      color: var(--text);
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 0.88rem;
+      padding: 8px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      box-shadow: var(--shine);
+      transition: transform 0.14s ease, background 0.2s ease, border-color 0.2s ease;
+    }
+    .glass-btn:hover { transform: translateY(-1px); }
+    .glass-btn:active { transform: scale(0.96); }
+    .glass-btn.active, .glass-btn.primary {
+      color: #fff;
+      border-color: rgba(255, 255, 255, 0.35);
+      background: linear-gradient(145deg, var(--primary), var(--primary-dark));
+    }
+
+    main { max-width: 1120px; margin: 16px auto 56px; padding: 0 14px; }
+
+    .unit-bar {
+      display: flex; gap: 8px; overflow-x: auto; padding: 4px 2px 12px;
+      scrollbar-width: none;
+    }
+    .unit-bar::-webkit-scrollbar { display: none; }
+    .unit-btn { flex: 0 0 auto; padding: 8px 16px; }
+
+    .hero {
+      border-radius: 26px;
+      padding: 20px 22px;
+      color: #fff;
+      background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+      box-shadow: var(--shadow), inset 0 1px 0 rgba(255,255,255,0.35);
+      display: flex; justify-content: space-between; align-items: center; gap: 14px; flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+    .badge {
+      display: inline-block; padding: 3px 10px; border-radius: 999px;
+      background: rgba(255,255,255,0.2); font-size: 0.78rem; font-weight: 700;
+    }
+    .hero h2 { margin: 6px 0 0; font-size: 1.35rem; }
+    .score-box {
+      padding: 10px 18px; border-radius: 18px; text-align: center; min-width: 135px;
+      background: rgba(255,255,255,0.16); border: 1px solid rgba(255,255,255,0.3);
+    }
+
+    .toolbar {
+      display: flex; gap: 8px; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      margin-bottom: 14px;
+    }
+    .tabs { display: flex; gap: 8px; flex-wrap: wrap; }
+    .search-input {
+      min-width: 220px; padding: 9px 14px; border-radius: 999px;
+      border: 1px solid var(--glass-border); background: var(--surface); color: var(--text);
+      font-family: inherit; outline: none;
+    }
+
+    .card { border-radius: 22px; padding: 18px 20px; margin-bottom: 14px; }
+    .card h3 { margin: 0 0 8px; color: var(--primary); font-size: 1.08rem; }
+    body.dark .card h3 { color: #5eead4; }
+
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 12px; }
+    .en { direction: ltr; unicode-bidi: isolate; text-align: left; font-weight: 700; color: var(--primary-dark); }
+    body.dark .en { color: #99f6e4; }
+
+    .q-item {
+      border-radius: 18px; padding: 15px; margin-bottom: 12px;
+      background: var(--surface-2); border: 1px solid var(--glass-border);
+    }
+    .opts { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 8px; margin-top: 10px; }
+    .opt-btn.correct { background: var(--ok-bg); border-color: var(--ok); color: var(--ok); }
+    .opt-btn.wrong { background: var(--err-bg); border-color: var(--err); color: var(--err); }
+
+    .fill-row { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
+    .fill-input {
+      flex: 1 1 220px; padding: 9px 12px; border-radius: 14px;
+      border: 1px solid var(--glass-border); background: var(--surface); color: var(--text);
+      font-family: inherit; direction: ltr;
+    }
+
+    .explain {
+      margin-top: 10px; padding: 10px 12px; border-radius: 14px;
+      background: var(--surface); border-inline-start: 4px solid var(--primary); font-size: 0.9rem;
+    }
+
+    .pill-row { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 12px; }
+    .actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px; }
+
+    footer { text-align: center; color: var(--muted); font-size: 0.85rem; margin: 28px 0 18px; }
+  </style>
+</head>
+<body>
+  <header class="glass">
+    <div class="brand">
+      <div class="brand-icon">L3</div>
+      <div>
+        <h1>ملزمة الإنكليزي التفاعلية — ثالث متوسط</h1>
+        <p>نسخة ويب مستقلة • واجهة زجاجية • بنك أسئلة شامل</p>
+      </div>
+    </div>
+    <div class="controls">
+      <div class="swatches" aria-label="الألوان">
+        <button class="swatch active" data-color="#0f766e" data-dark="#115e59" style="background:#0f766e" title="زمردي"></button>
+        <button class="swatch" data-color="#1d4ed8" data-dark="#1e40af" style="background:#1d4ed8" title="أزرق"></button>
+        <button class="swatch" data-color="#c05621" data-dark="#9c4221" style="background:#c05621" title="برتقالي"></button>
+        <button class="swatch" data-color="#6d28d9" data-dark="#5b21b6" style="background:#6d28d9" title="بنفسجي"></button>
+      </div>
+      <button class="glass-btn" id="themeToggle" type="button">الوضع الليلي</button>
+    </div>
+  </header>
+
+  <main>
+    <nav class="unit-bar" id="unitBar" aria-label="الوحدات"></nav>
+
+    <section class="hero">
+      <div>
+        <span class="badge" id="unitBadge">Unit 1</span>
+        <h2 id="unitTitle">جاري التحميل...</h2>
+      </div>
+      <div class="score-box">
+        <div style="font-size:0.78rem;opacity:0.9;">الدرجة التفاعلية</div>
+        <strong id="scoreText" style="font-size:1.25rem;">0 / 0</strong>
+      </div>
+    </section>
+
+    <div class="toolbar">
+      <div class="tabs" id="tabBar">
+        <button class="glass-btn active" data-tab="grammar">القواعد</button>
+        <button class="glass-btn" data-tab="reading">القطع والقصص</button>
+        <button class="glass-btn" data-tab="writing">الإنشاء</button>
+        <button class="glass-btn" data-tab="vocab">المفردات والإملاء</button>
+        <button class="glass-btn" data-tab="quiz">اختبار الفصل</button>
+      </div>
+      <input class="search-input" id="searchInput" type="search" placeholder="ابحث في قواعد أو مفردات أو أسئلة..." />
+    </div>
+
+    <section id="contentArea"></section>
+  </main>
+
+  <footer>موقع ويب تعليمي مستقل — بدون أي ارتباط بتطبيقات أو مستودعات أخرى</footer>
+
+  <script src="./data.js"></script>
+  <script>
+    const UNITS = Array.isArray(window.LARA_UNITS) ? window.LARA_UNITS : [];
+    const STORAGE_KEY = "lara_third_web_answers_v1";
+
+    let activeUnit = 0;
+    let activeTab = "grammar";
+    let quizFilter = "all";
+    let answers = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
+
+    const unitBar = document.getElementById("unitBar");
+    const contentArea = document.getElementById("contentArea");
+    const scoreText = document.getElementById("scoreText");
+    const searchInput = document.getElementById("searchInput");
+
+    function saveAnswers() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(answers));
+    }
+
+    function renderUnitBar() {
+      unitBar.innerHTML = UNITS.map((u, idx) =>
+        `<button class="glass-btn unit-btn ${idx === activeUnit ? "active" : ""}" data-u="${idx}">Unit ${u.id}</button>`
+      ).join("");
+      unitBar.querySelectorAll(".unit-btn").forEach(btn => {
+        btn.onclick = () => {
+          activeUnit = Number(btn.dataset.u);
+          quizFilter = "all";
+          renderAll();
+        };
+      });
+    }
+
+    function isCorrect(q, val) {
+      if (val === undefined || val === null || val === "") return false;
+      if (q.kind === "fill" || q.kind === "reorder") {
+        const norm = s => String(s).trim().toLowerCase().replace(/\s+/g, " ");
+        const accepted = Array.isArray(q.answer) ? q.answer : [q.answer];
+        return accepted.some(a => norm(a) === norm(val));
+      }
+      return Number(val) === Number(q.ans);
+    }
+
+    function updateScore(unit) {
+      if (!unit) return;
+      const list = unit.quiz || [];
+      let ok = 0;
+      list.forEach((q, i) => {
+        if (isCorrect(q, answers[`${activeUnit}-${i}`])) ok++;
+      });
+      scoreText.textContent = `${ok} / ${list.length}`;
+    }
+
+    function matchesSearch(text) {
+      const term = searchInput.value.trim().toLowerCase();
+      if (!term) return true;
+      return String(text || "").toLowerCase().includes(term);
+    }
+
+    function renderContent() {
+      const unit = UNITS[activeUnit];
+      if (!unit) {
+        contentArea.innerHTML = `<div class="card glass"><h3>تعذر تحميل data.js</h3><p>تأكد من رفع <b>data.js</b> في نفس المجلد مع <b>index.html</b>.</p></div>`;
+        return;
+      }
+
+      document.getElementById("unitBadge").textContent = unit.badge;
+      document.getElementById("unitTitle").textContent = unit.title;
+      updateScore(unit);
+
+      if (activeTab === "grammar") {
+        const items = (unit.grammar || []).filter(g => matchesSearch(`${g.title} ${g.en} ${g.ar} ${g.note || ""}`));
+        contentArea.innerHTML = `<div class="grid-2">` + items.map(g => `
+          <article class="card glass">
+            <h3>${g.title}</h3>
+            <div class="en">${g.en}</div>
+            <p style="margin:8px 0 0;">${g.ar}</p>
+            ${g.note ? `<div class="explain">ملاحظة وزارية: ${g.note}</div>` : ""}
+          </article>
+        `).join("") + `</div>`;
+      } else if (activeTab === "reading") {
+        const items = (unit.reading || []).filter(r => matchesSearch(`${r.q} ${r.a} ${r.passage || ""}`));
+        contentArea.innerHTML = items.map(r => `
+          <article class="card glass">
+            <h3>${r.q}</h3>
+            ${r.passage ? `<p class="en" style="font-weight:500;margin-bottom:10px;">${r.passage}</p>` : ""}
+            <div class="explain"><strong>الإجابة:</strong> ${r.a}</div>
+          </article>
+        `).join("");
+      } else if (activeTab === "writing") {
+        const w = unit.writing || {};
+        contentArea.innerHTML = `
+          <article class="card glass">
+            <h3>${w.title || "الإنشاء"}</h3>
+            <div class="en" style="font-size:1rem;line-height:1.8;">${w.en || ""}</div>
+            <p style="margin-top:10px;">${w.ar || ""}</p>
+            ${Array.isArray(w.tips) && w.tips.length ? `<div class="explain"><strong>كلمات ونقاط مساعدة:</strong> ${w.tips.join(" • ")}</div>` : ""}
+            <div class="actions">
+              <button class="glass-btn primary" id="copyBtn" type="button">نسخ الإنشاء</button>
+              <button class="glass-btn" id="speakBtn" type="button">استماع للنطق</button>
+            </div>
+          </article>
+        `;
+        document.getElementById("copyBtn").onclick = () => navigator.clipboard?.writeText(w.en || "");
+        document.getElementById("speakBtn").onclick = () => {
+          if ("speechSynthesis" in window && w.en) {
+            const u = new SpeechSynthesisUtterance(w.en);
+            u.lang = "en-US";
+            speechSynthesis.cancel();
+            speechSynthesis.speak(u);
+          }
+        };
+      } else if (activeTab === "vocab") {
+        const items = (unit.vocab || []).filter(v => matchesSearch(v));
+        contentArea.innerHTML = `
+          <article class="card glass">
+            <h3>المعاكسات والتوصيلات والإملاء</h3>
+            <div class="grid-2">
+              ${items.map(v => `<div class="q-item en" style="margin:0;">${v}</div>`).join("")}
+            </div>
+          </article>
+        `;
+      } else if (activeTab === "quiz") {
+        const all = (unit.quiz || []).map((q, idx) => ({ q, idx }));
+        const filtered = all.filter(({ q }) => {
+          if (quizFilter !== "all" && (q.kind || "mcq") !== quizFilter) return false;
+          return matchesSearch(`${q.type} ${q.q} ${q.why || ""}`);
+        });
+
+        contentArea.innerHTML = `
+          <div class="card glass">
+            <div class="pill-row">
+              ${[
+                ["all", "الكل"],
+                ["mcq", "اختيارات"],
+                ["tf", "صح / خطأ"],
+                ["fill", "إكمال فراغ"],
+                ["reorder", "إعادة ترتيب"]
+              ].map(([k, label]) => `<button class="glass-btn ${quizFilter === k ? "active" : ""}" data-qf="${k}">${label}</button>`).join("")}
+              <button class="glass-btn" id="resetQuizBtn" type="button">إعادة ضبط الوحدة</button>
+            </div>
+
+            ${filtered.map(({ q, idx }) => {
+              const kind = q.kind || "mcq";
+              const picked = answers[`${activeUnit}-${idx}`];
+              const answered = picked !== undefined && picked !== "";
+              const ok = answered && isCorrect(q, picked);
+
+              let body = "";
+              if (kind === "mcq" || kind === "tf") {
+                body = `<div class="opts">` + (q.opts || []).map((opt, oi) => {
+                  let cls = "glass-btn opt-btn";
+                  if (answered) {
+                    if (oi === q.ans) cls += " correct";
+                    else if (oi === picked) cls += " wrong";
+                  }
+                  return `<button class="${cls}" data-idx="${idx}" data-val="${oi}">${opt}</button>`;
+                }).join("") + `</div>`;
+              } else {
+                body = `
+                  <div class="fill-row">
+                    <input class="fill-input" data-idx="${idx}" value="${picked || ""}" placeholder="اكتب الإجابة هنا..." />
+                    <button class="glass-btn primary check-fill" data-idx="${idx}">تحقق</button>
+                  </div>
+                `;
+              }
+
+              return `
+                <div class="q-item">
+                  <div style="font-size:0.8rem;color:var(--muted);">${idx + 1}. ${q.type || kind}</div>
+                  <div class="en" style="margin-top:4px;">${q.q}</div>
+                  ${body}
+                  ${answered ? `<div class="explain" style="border-inline-start-color:${ok ? "var(--ok)" : "var(--err)"};">
+                    <strong>${ok ? "إجابة صحيحة" : "تحتاج مراجعة"}:</strong> ${q.why || ""}
+                  </div>` : ""}
+                </div>
+              `;
+            }).join("")}
+          </div>
+        `;
+
+        contentArea.querySelectorAll("[data-qf]").forEach(btn => {
+          btn.onclick = () => { quizFilter = btn.dataset.qf; renderContent(); };
+        });
+        document.getElementById("resetQuizBtn").onclick = () => {
+          Object.keys(answers).forEach(k => { if (k.startsWith(`${activeUnit}-`)) delete answers[k]; });
+          saveAnswers();
+          renderContent();
+        };
+        contentArea.querySelectorAll(".opt-btn").forEach(btn => {
+          btn.onclick = () => {
+            answers[`${activeUnit}-${btn.dataset.idx}`] = Number(btn.dataset.val);
+            saveAnswers();
+            renderContent();
+          };
+        });
+        contentArea.querySelectorAll(".check-fill").forEach(btn => {
+          btn.onclick = () => {
+            const input = contentArea.querySelector(`.fill-input[data-idx="${btn.dataset.idx}"]`);
+            answers[`${activeUnit}-${btn.dataset.idx}`] = input.value;
+            saveAnswers();
+            renderContent();
+          };
+        });
+      }
+    }
+
+    function renderAll() {
+      renderUnitBar();
+      document.querySelectorAll("#tabBar .glass-btn").forEach(b => b.classList.toggle("active", b.dataset.tab === activeTab));
+      renderContent();
+    }
+
+    document.querySelectorAll("#tabBar .glass-btn").forEach(btn => {
+      btn.onclick = () => { activeTab = btn.dataset.tab; renderAll(); };
+    });
+    searchInput.oninput = () => renderContent();
+
+    const themeToggle = document.getElementById("themeToggle");
+    if (localStorage.getItem("lara_web_theme") === "dark") {
+      document.body.classList.add("dark");
+      themeToggle.textContent = "الوضع النهاري";
+    }
+    themeToggle.onclick = () => {
+      document.body.classList.toggle("dark");
+      const isDark = document.body.classList.contains("dark");
+      localStorage.setItem("lara_web_theme", isDark ? "dark" : "light");
+      themeToggle.textContent = isDark ? "الوضع النهاري" : "الوضع الليلي";
+    };
+
+    document.querySelectorAll(".swatch").forEach(sw => {
+      sw.onclick = () => {
+        document.querySelectorAll(".swatch").forEach(s => s.classList.remove("active"));
+        sw.classList.add("active");
+        document.documentElement.style.setProperty("--primary", sw.dataset.color);
+        document.documentElement.style.setProperty("--primary-dark", sw.dataset.dark);
+      };
+    });
+
+    renderAll();
+  </script>
+</body>
+</html>
