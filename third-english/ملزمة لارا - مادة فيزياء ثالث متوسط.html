@@ -1,0 +1,2916 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>ملزمة لارا - مادة فيزياء ثالث متوسط</title>
+  <!-- Google Fonts: Cairo -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+
+  <style>
+    /* =====================================================================
+       ملزمة لارا - نظام التصميم الزجاجي (iOS Glassmorphism Design System)
+       ===================================================================== */
+    :root {
+      /* Light Glass Mode */
+      --bg-base: #eef2ff;
+      --bg-blob-1: rgba(56, 189, 248, 0.45);
+      --bg-blob-2: rgba(167, 139, 250, 0.45);
+      --bg-blob-3: rgba(244, 114, 182, 0.35);
+      --bg-blob-4: rgba(52, 211, 153, 0.35);
+
+      --glass-bg: rgba(255, 255, 255, 0.62);
+      --glass-bg-strong: rgba(255, 255, 255, 0.82);
+      --glass-bg-subtle: rgba(255, 255, 255, 0.38);
+      --glass-border: rgba(255, 255, 255, 0.78);
+      --glass-shadow: 0 12px 36px rgba(31, 38, 135, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+      --glass-shadow-sm: 0 6px 20px rgba(31, 38, 135, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.85);
+
+      --text-primary: #0f172a;
+      --text-secondary: #334155;
+      --text-muted: #64748b;
+
+      --accent: #0284c7;
+      --accent-2: #6366f1;
+      --accent-glow: rgba(14, 165, 233, 0.35);
+      --success: #059669;
+      --success-bg: rgba(16, 185, 129, 0.15);
+      --danger: #dc2626;
+      --danger-bg: rgba(239, 68, 68, 0.14);
+      --warning: #d97706;
+      --warning-bg: rgba(245, 158, 11, 0.16);
+
+      --radius-lg: 24px;
+      --radius-md: 18px;
+      --radius-sm: 12px;
+      --radius-pill: 999px;
+
+      --header-h: 72px;
+      --bottom-nav-h: 74px;
+      --transition: 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    [data-theme="dark"] {
+      --bg-base: #070b19;
+      --bg-blob-1: rgba(14, 165, 233, 0.25);
+      --bg-blob-2: rgba(139, 92, 246, 0.26);
+      --bg-blob-3: rgba(236, 72, 153, 0.2);
+      --bg-blob-4: rgba(16, 185, 129, 0.18);
+
+      --glass-bg: rgba(15, 23, 42, 0.58);
+      --glass-bg-strong: rgba(15, 23, 42, 0.86);
+      --glass-bg-subtle: rgba(30, 41, 59, 0.42);
+      --glass-border: rgba(255, 255, 255, 0.14);
+      --glass-shadow: 0 16px 42px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+      --glass-shadow-sm: 0 8px 24px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+
+      --text-primary: #f8fafc;
+      --text-secondary: #cbd5e1;
+      --text-muted: #94a3b8;
+
+      --accent: #38bdf8;
+      --accent-2: #818cf8;
+      --accent-glow: rgba(56, 189, 248, 0.32);
+      --success: #34d399;
+      --success-bg: rgba(16, 185, 129, 0.2);
+      --danger: #f87171;
+      --danger-bg: rgba(239, 68, 68, 0.2);
+      --warning: #fbbf24;
+      --warning-bg: rgba(245, 158, 11, 0.2);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-family: 'Cairo', system-ui, -apple-system, sans-serif;
+    }
+
+    body {
+      background-color: var(--bg-base);
+      color: var(--text-primary);
+      min-height: 100vh;
+      overflow-x: hidden;
+      transition: background-color 0.4s ease, color 0.4s ease;
+      line-height: 1.7;
+    }
+
+    /* Animated Ambient Background Blobs */
+    .ambient-bg {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      overflow: hidden;
+      pointer-events: none;
+    }
+    .blob {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(72px);
+      animation: floatBlob 18s infinite alternate ease-in-out;
+      will-change: transform;
+    }
+    .blob-1 { width: 42vw; height: 42vw; min-width: 280px; min-height: 280px; top: -10%; right: -8%; background: var(--bg-blob-1); }
+    .blob-2 { width: 38vw; height: 38vw; min-width: 260px; min-height: 260px; bottom: -10%; left: -6%; background: var(--bg-blob-2); animation-delay: -5s; }
+    .blob-3 { width: 30vw; height: 30vw; min-width: 220px; min-height: 220px; top: 38%; left: 32%; background: var(--bg-blob-3); animation-delay: -9s; }
+    .blob-4 { width: 28vw; height: 28vw; min-width: 200px; min-height: 200px; bottom: 20%; right: 15%; background: var(--bg-blob-4); animation-delay: -13s; }
+
+    @keyframes floatBlob {
+      0% { transform: translate(0, 0) scale(1); }
+      50% { transform: translate(28px, -24px) scale(1.08); }
+      100% { transform: translate(-22px, 26px) scale(0.95); }
+    }
+
+    /* Glass Utility Classes */
+    .glass {
+      background: var(--glass-bg);
+      backdrop-filter: blur(22px) saturate(165%);
+      -webkit-backdrop-filter: blur(22px) saturate(165%);
+      border: 1px solid var(--glass-border);
+      box-shadow: var(--glass-shadow);
+    }
+    .glass-strong {
+      background: var(--glass-bg-strong);
+      backdrop-filter: blur(28px) saturate(180%);
+      -webkit-backdrop-filter: blur(28px) saturate(180%);
+      border: 1px solid var(--glass-border);
+      box-shadow: var(--glass-shadow);
+    }
+    .glass-subtle {
+      background: var(--glass-bg-subtle);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid var(--glass-border);
+      box-shadow: var(--glass-shadow-sm);
+    }
+
+    /* iOS Style Glass Buttons */
+    .btn-glass {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 0.9rem;
+      color: var(--text-primary);
+      background: var(--glass-bg);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid var(--glass-border);
+      box-shadow: var(--glass-shadow-sm);
+      border-radius: var(--radius-pill);
+      padding: 9px 18px;
+      cursor: pointer;
+      transition: transform var(--transition), box-shadow var(--transition), background var(--transition), border-color var(--transition);
+      user-select: none;
+    }
+    .btn-glass:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 26px rgba(14, 165, 233, 0.2), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+      border-color: var(--accent);
+    }
+    .btn-glass:active { transform: scale(0.96); }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      box-shadow: 0 8px 24px var(--accent-glow), inset 0 1px 0 rgba(255, 255, 255, 0.4);
+    }
+    .btn-primary:hover {
+      color: #fff;
+      box-shadow: 0 12px 30px var(--accent-glow), inset 0 1px 0 rgba(255, 255, 255, 0.5);
+    }
+
+    .btn-icon {
+      width: 42px;
+      height: 42px;
+      padding: 0;
+      border-radius: 50%;
+    }
+
+    /* Floating Top Header */
+    .top-header {
+      position: fixed;
+      top: 12px;
+      left: 12px;
+      right: 12px;
+      height: var(--header-h);
+      border-radius: var(--radius-lg);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 18px;
+      z-index: 100;
+      gap: 12px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      cursor: pointer;
+      min-width: 0;
+    }
+    .brand-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      font-size: 1.35rem;
+      box-shadow: 0 6px 18px var(--accent-glow);
+      flex-shrink: 0;
+    }
+    .brand-text { min-width: 0; }
+    .brand-title {
+      font-size: 1.05rem;
+      font-weight: 800;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      line-height: 1.25;
+    }
+    .brand-subtitle {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      font-weight: 600;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+    .search-trigger-label { display: none; }
+    @media (min-width: 640px) {
+      .search-trigger-label { display: inline; }
+    }
+
+    /* Main Layout Container */
+    .app-layout {
+      padding: calc(var(--header-h) + 30px) 16px calc(var(--bottom-nav-h) + 34px);
+      max-width: 1280px;
+      margin: 0 auto;
+    }
+
+    @media (min-width: 1024px) {
+      .app-layout {
+        display: grid;
+        grid-template-columns: 290px minmax(0, 1fr);
+        gap: 24px;
+        padding-bottom: 40px;
+      }
+    }
+
+    /* Desktop Sidebar */
+    .sidebar {
+      display: none;
+    }
+    @media (min-width: 1024px) {
+      .sidebar {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+        position: sticky;
+        top: calc(var(--header-h) + 28px);
+        max-height: calc(100vh - var(--header-h) - 50px);
+        overflow-y: auto;
+        padding: 16px;
+        border-radius: var(--radius-lg);
+      }
+    }
+    .sidebar::-webkit-scrollbar { width: 5px; }
+    .sidebar::-webkit-scrollbar-thumb { background: var(--glass-border); border-radius: 10px; }
+
+    .sidebar-title {
+      font-size: 0.85rem;
+      font-weight: 800;
+      color: var(--text-muted);
+      padding: 0 8px 6px;
+      border-bottom: 1px solid var(--glass-border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .chapter-nav-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      width: 100%;
+      text-align: right;
+      padding: 11px 12px;
+      border-radius: var(--radius-md);
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--text-secondary);
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 0.88rem;
+      cursor: pointer;
+      transition: all var(--transition);
+    }
+    .chapter-nav-item:hover {
+      background: var(--glass-bg-subtle);
+      border-color: var(--glass-border);
+      color: var(--text-primary);
+    }
+    .chapter-nav-item.active {
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #fff;
+      box-shadow: 0 8px 20px var(--accent-glow);
+    }
+    .ch-num-badge {
+      width: 28px;
+      height: 28px;
+      border-radius: 10px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(255, 255, 255, 0.25);
+      font-size: 0.8rem;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+    .chapter-nav-item:not(.active) .ch-num-badge {
+      background: var(--glass-bg-subtle);
+      border: 1px solid var(--glass-border);
+      color: var(--accent);
+    }
+    .nav-score-dot {
+      margin-right: auto;
+      font-size: 0.7rem;
+      padding: 2px 7px;
+      border-radius: var(--radius-pill);
+      background: var(--success-bg);
+      color: var(--success);
+      font-weight: 800;
+    }
+    .chapter-nav-item.active .nav-score-dot {
+      background: rgba(255, 255, 255, 0.25);
+      color: #fff;
+    }
+
+    /* Mobile Bottom Glass Nav */
+    .bottom-nav {
+      position: fixed;
+      bottom: 12px;
+      left: 12px;
+      right: 12px;
+      height: var(--bottom-nav-h);
+      border-radius: var(--radius-lg);
+      display: flex;
+      align-items: center;
+      justify-content: space-around;
+      z-index: 100;
+      padding: 6px;
+    }
+    @media (min-width: 1024px) {
+      .bottom-nav { display: none; }
+    }
+    .bottom-nav-btn {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      height: 100%;
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-family: inherit;
+      font-size: 0.72rem;
+      font-weight: 700;
+      border-radius: var(--radius-md);
+      cursor: pointer;
+      transition: all var(--transition);
+    }
+    .bottom-nav-btn.active {
+      color: var(--accent);
+      background: var(--glass-bg-subtle);
+    }
+    .bottom-nav-btn span.ico { font-size: 1.25rem; line-height: 1; }
+
+    /* Hero / Home View */
+    .hero-card {
+      border-radius: var(--radius-lg);
+      padding: 28px 24px;
+      margin-bottom: 22px;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 14px;
+      border-radius: var(--radius-pill);
+      background: var(--glass-bg-subtle);
+      border: 1px solid var(--glass-border);
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--accent);
+      margin-bottom: 12px;
+    }
+    .hero-title {
+      font-size: clamp(1.45rem, 3.2vw, 2.2rem);
+      font-weight: 900;
+      line-height: 1.3;
+      margin-bottom: 10px;
+    }
+    .hero-title span {
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .hero-desc {
+      color: var(--text-secondary);
+      font-size: 0.96rem;
+      max-width: 720px;
+      margin-bottom: 18px;
+    }
+    .hero-stats {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .stat-pill {
+      padding: 8px 16px;
+      border-radius: var(--radius-pill);
+      font-size: 0.82rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    /* Chapters Grid */
+    .chapters-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 16px;
+    }
+    .ch-card {
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      cursor: pointer;
+      transition: transform var(--transition), box-shadow var(--transition), border-color var(--transition);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      position: relative;
+      overflow: hidden;
+    }
+    .ch-card:hover {
+      transform: translateY(-5px);
+      border-color: var(--accent);
+      box-shadow: 0 18px 40px rgba(14, 165, 233, 0.2);
+    }
+    .ch-card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .ch-card-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+      background: linear-gradient(135deg, rgba(14,165,233,0.18), rgba(99,102,241,0.18));
+      border: 1px solid var(--glass-border);
+    }
+    .ch-card-tag {
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: var(--radius-pill);
+      background: var(--glass-bg-subtle);
+      border: 1px solid var(--glass-border);
+      color: var(--text-muted);
+    }
+    .ch-card-tag.done {
+      background: var(--success-bg);
+      color: var(--success);
+      border-color: transparent;
+    }
+    .ch-card h3 {
+      font-size: 1.08rem;
+      font-weight: 800;
+    }
+    .ch-card p {
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+      flex: 1;
+    }
+    .ch-card-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      font-weight: 700;
+      padding-top: 8px;
+      border-top: 1px solid var(--glass-border);
+    }
+
+    /* Chapter Detail View */
+    .ch-header {
+      border-radius: var(--radius-lg);
+      padding: 22px;
+      margin-bottom: 18px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+    .ch-header-info {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .ch-header-icon {
+      width: 56px;
+      height: 56px;
+      border-radius: 18px;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #fff;
+      font-size: 1.8rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 8px 22px var(--accent-glow);
+      flex-shrink: 0;
+    }
+    .ch-header h2 {
+      font-size: 1.35rem;
+      font-weight: 900;
+      line-height: 1.3;
+    }
+    .ch-header p {
+      font-size: 0.86rem;
+      color: var(--text-secondary);
+    }
+
+    /* Chapter Tabs (iOS Segmented Glass Control) */
+    .tabs-bar {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding: 8px;
+      border-radius: var(--radius-pill);
+      margin-bottom: 20px;
+      scrollbar-width: none;
+    }
+    .tabs-bar::-webkit-scrollbar { display: none; }
+    .tab-btn {
+      flex-shrink: 0;
+      padding: 9px 18px;
+      border-radius: var(--radius-pill);
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--text-secondary);
+      font-family: inherit;
+      font-size: 0.86rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all var(--transition);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .tab-btn:hover { color: var(--text-primary); }
+    .tab-btn.active {
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #fff;
+      box-shadow: 0 6px 18px var(--accent-glow);
+    }
+
+    /* Content Cards */
+    .section-title {
+      font-size: 1.1rem;
+      font-weight: 800;
+      margin: 18px 0 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .cards-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .info-card {
+      border-radius: var(--radius-md);
+      padding: 18px;
+      transition: transform var(--transition), border-color var(--transition);
+    }
+    .info-card.highlight-pulse {
+      animation: highlightPulse 2s ease;
+    }
+    @keyframes highlightPulse {
+      0%, 100% { border-color: var(--glass-border); box-shadow: var(--glass-shadow); }
+      50% { border-color: var(--accent); box-shadow: 0 0 0 4px var(--accent-glow); }
+    }
+    .info-card-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 8px;
+      flex-wrap: wrap;
+    }
+    .card-badge {
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 3px 10px;
+      border-radius: var(--radius-pill);
+      background: rgba(14, 165, 233, 0.14);
+      color: var(--accent);
+    }
+    .card-badge.purple { background: rgba(99, 102, 241, 0.14); color: var(--accent-2); }
+    .card-badge.amber { background: var(--warning-bg); color: var(--warning); }
+    .card-badge.green { background: var(--success-bg); color: var(--success); }
+
+    .info-card h4 {
+      font-size: 1.02rem;
+      font-weight: 800;
+      color: var(--text-primary);
+    }
+    .info-card .card-body {
+      font-size: 0.94rem;
+      color: var(--text-secondary);
+      line-height: 1.8;
+    }
+    .formula-box {
+      direction: ltr;
+      text-align: center;
+      font-family: 'Cairo', monospace;
+      font-size: 1.2rem;
+      font-weight: 800;
+      padding: 14px;
+      margin: 10px 0;
+      border-radius: var(--radius-sm);
+      background: var(--glass-bg-subtle);
+      border: 1px dashed var(--accent);
+      color: var(--accent);
+      letter-spacing: 0.5px;
+    }
+
+    /* Simple Explanation Expandable Box */
+    .simple-btn {
+      margin-top: 12px;
+      font-size: 0.82rem;
+      padding: 6px 14px;
+    }
+    .simple-box {
+      display: none;
+      margin-top: 12px;
+      padding: 14px;
+      border-radius: var(--radius-sm);
+      background: rgba(16, 185, 129, 0.1);
+      border: 1px solid rgba(16, 185, 129, 0.3);
+      font-size: 0.9rem;
+      color: var(--text-primary);
+      animation: fadeSlide 0.3s ease;
+    }
+    .simple-box.open { display: block; }
+    .simple-box strong { color: var(--success); }
+
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(-6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Comparison Table */
+    .table-wrap {
+      overflow-x: auto;
+      border-radius: var(--radius-md);
+    }
+    table.glass-table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 460px;
+      font-size: 0.9rem;
+    }
+    table.glass-table th, table.glass-table td {
+      padding: 12px 14px;
+      text-align: right;
+      border-bottom: 1px solid var(--glass-border);
+    }
+    table.glass-table th {
+      background: rgba(14, 165, 233, 0.12);
+      color: var(--accent);
+      font-weight: 800;
+    }
+    table.glass-table tr:last-child td { border-bottom: none; }
+
+    /* Interactive SVG Diagram Engine */
+    .diagram-card {
+      border-radius: var(--radius-lg);
+      padding: 18px;
+      margin-bottom: 18px;
+    }
+    .diagram-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    .diagram-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .diagram-controls .btn-glass {
+      padding: 6px 12px;
+      font-size: 0.82rem;
+    }
+    .diagram-stage {
+      position: relative;
+      width: 100%;
+      height: 360px;
+      border-radius: var(--radius-md);
+      background: var(--glass-bg-subtle);
+      border: 1px solid var(--glass-border);
+      overflow: hidden;
+      cursor: grab;
+      touch-action: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .diagram-stage:active { cursor: grabbing; }
+    .diagram-viewport {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transform-origin: center center;
+      transition: transform 0.12s ease-out;
+    }
+    .diagram-viewport svg {
+      width: 100%;
+      height: 100%;
+      max-width: 560px;
+      max-height: 340px;
+      overflow: visible;
+    }
+    .hotspot {
+      cursor: pointer;
+    }
+    .hotspot-pulse {
+      animation: pulseRing 2s infinite;
+      transform-origin: center;
+    }
+    @keyframes pulseRing {
+      0% { opacity: 0.8; }
+      50% { opacity: 0.25; }
+      100% { opacity: 0.8; }
+    }
+    .diagram-popover {
+      position: absolute;
+      bottom: 12px;
+      left: 12px;
+      right: 12px;
+      padding: 12px 16px;
+      border-radius: var(--radius-md);
+      display: none;
+      z-index: 10;
+      animation: fadeSlide 0.25s ease;
+    }
+    .diagram-popover.open { display: block; }
+    .diagram-popover-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 4px;
+    }
+    .diagram-popover-head strong { color: var(--accent); font-size: 0.96rem; }
+    .diagram-popover p { font-size: 0.86rem; color: var(--text-secondary); }
+
+    /* Quiz & Ministerial Questions UI */
+    .quiz-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 14px 18px;
+      border-radius: var(--radius-md);
+      margin-bottom: 16px;
+    }
+    .timer-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 14px;
+      border-radius: var(--radius-pill);
+      background: var(--warning-bg);
+      color: var(--warning);
+      font-weight: 800;
+      font-size: 0.9rem;
+      direction: ltr;
+    }
+    .timer-pill.danger { background: var(--danger-bg); color: var(--danger); }
+    .progress-bar-wrap {
+      width: 100%;
+      height: 8px;
+      background: var(--glass-bg-subtle);
+      border-radius: var(--radius-pill);
+      overflow: hidden;
+      margin-bottom: 16px;
+    }
+    .progress-bar-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--accent), var(--accent-2));
+      border-radius: var(--radius-pill);
+      transition: width 0.35s ease;
+    }
+    .question-card {
+      border-radius: var(--radius-md);
+      padding: 20px;
+      margin-bottom: 16px;
+    }
+    .question-text {
+      font-size: 1.02rem;
+      font-weight: 800;
+      margin-bottom: 14px;
+    }
+    .options-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .option-btn {
+      width: 100%;
+      text-align: right;
+      padding: 12px 16px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--glass-border);
+      background: var(--glass-bg-subtle);
+      color: var(--text-primary);
+      font-family: inherit;
+      font-size: 0.92rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all var(--transition);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .option-btn:hover:not(:disabled) {
+      border-color: var(--accent);
+      background: rgba(14, 165, 233, 0.1);
+    }
+    .option-btn.correct {
+      background: var(--success-bg);
+      border-color: var(--success);
+      color: var(--success);
+    }
+    .option-btn.wrong {
+      background: var(--danger-bg);
+      border-color: var(--danger);
+      color: var(--danger);
+    }
+    .q-feedback {
+      margin-top: 12px;
+      padding: 10px 14px;
+      border-radius: var(--radius-sm);
+      font-size: 0.88rem;
+      font-weight: 600;
+      display: none;
+    }
+    .q-feedback.show { display: block; }
+    .q-feedback.ok { background: var(--success-bg); color: var(--success); }
+    .q-feedback.err { background: var(--danger-bg); color: var(--danger); }
+
+    /* Modals (Search, Calculator, Mobile Chapters Drawer) */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(7, 11, 25, 0.55);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      z-index: 200;
+      display: none;
+      align-items: flex-start;
+      justify-content: center;
+      padding: 24px 14px;
+      overflow-y: auto;
+    }
+    .modal-overlay.open { display: flex; }
+    .modal-box {
+      width: 100%;
+      max-width: 720px;
+      border-radius: var(--radius-lg);
+      padding: 22px;
+      margin-top: 20px;
+      animation: fadeSlide 0.25s ease;
+      max-height: calc(100vh - 70px);
+      display: flex;
+      flex-direction: column;
+    }
+    .modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--glass-border);
+    }
+    .modal-head h3 { font-size: 1.15rem; font-weight: 900; display: flex; align-items: center; gap: 8px; }
+    .modal-body {
+      overflow-y: auto;
+      flex: 1;
+      padding-left: 4px;
+    }
+
+    /* Search Input */
+    .search-input-wrap {
+      position: relative;
+      margin-bottom: 14px;
+    }
+    .search-input {
+      width: 100%;
+      padding: 13px 44px 13px 16px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--glass-border);
+      background: var(--glass-bg-subtle);
+      color: var(--text-primary);
+      font-family: inherit;
+      font-size: 0.96rem;
+      font-weight: 600;
+      outline: none;
+      transition: border-color var(--transition), box-shadow var(--transition);
+    }
+    .search-input:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 4px var(--accent-glow);
+    }
+    .search-input-icon {
+      position: absolute;
+      right: 16px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 1.1rem;
+      pointer-events: none;
+    }
+    .search-result-item {
+      padding: 12px 14px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--glass-border);
+      background: var(--glass-bg-subtle);
+      margin-bottom: 10px;
+      cursor: pointer;
+      transition: all var(--transition);
+    }
+    .search-result-item:hover {
+      border-color: var(--accent);
+      transform: translateX(-3px);
+    }
+    .search-result-item mark {
+      background: rgba(250, 204, 21, 0.45);
+      color: inherit;
+      padding: 0 3px;
+      border-radius: 4px;
+    }
+
+    /* Calculator Form */
+    .calc-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 12px;
+      margin: 12px 0;
+    }
+    .field-group { display: flex; flex-direction: column; gap: 5px; }
+    .field-group label { font-size: 0.82rem; font-weight: 700; color: var(--text-secondary); }
+    .field-input, .field-select {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--glass-border);
+      background: var(--glass-bg-subtle);
+      color: var(--text-primary);
+      font-family: inherit;
+      font-size: 0.92rem;
+      font-weight: 700;
+      outline: none;
+    }
+    .field-input:focus, .field-select:focus { border-color: var(--accent); }
+    .calc-output {
+      margin-top: 14px;
+      padding: 16px;
+      border-radius: var(--radius-md);
+      background: rgba(14, 165, 233, 0.1);
+      border: 1px solid var(--accent);
+      display: none;
+    }
+    .calc-output.show { display: block; }
+    .calc-step {
+      font-size: 0.9rem;
+      margin: 6px 0;
+      padding: 6px 10px;
+      border-radius: 8px;
+      background: var(--glass-bg-subtle);
+    }
+    .calc-final {
+      font-size: 1.15rem;
+      font-weight: 900;
+      color: var(--accent);
+      margin-top: 10px;
+      text-align: center;
+      direction: ltr;
+    }
+
+    /* Floating Calculator Button */
+    .fab-calc {
+      position: fixed;
+      bottom: 94px;
+      left: 18px;
+      z-index: 95;
+      width: 54px;
+      height: 54px;
+      border-radius: 50%;
+      font-size: 1.4rem;
+      box-shadow: 0 10px 28px var(--accent-glow);
+    }
+    @media (min-width: 1024px) {
+      .fab-calc { bottom: 24px; left: 24px; }
+    }
+
+    /* Toast Message */
+    .toast {
+      position: fixed;
+      bottom: 100px;
+      right: 50%;
+      transform: translateX(50%) translateY(20px);
+      padding: 10px 20px;
+      border-radius: var(--radius-pill);
+      font-size: 0.86rem;
+      font-weight: 700;
+      z-index: 300;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.3s ease;
+    }
+    .toast.show { opacity: 1; transform: translateX(50%) translateY(0); }
+
+    /* Unit Conversions Grid */
+    .conv-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+      gap: 10px;
+      margin-top: 10px;
+    }
+    .conv-card {
+      padding: 12px;
+      border-radius: var(--radius-sm);
+      text-align: center;
+    }
+    .conv-card .sym { font-size: 1.1rem; font-weight: 900; color: var(--accent); direction: ltr; }
+    .conv-card .val { font-size: 0.85rem; color: var(--text-secondary); margin-top: 4px; direction: ltr; font-weight: 700; }
+
+    /* Score Banner */
+    .score-banner {
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      text-align: center;
+      margin-bottom: 18px;
+    }
+    .score-circle {
+      width: 110px;
+      height: 110px;
+      border-radius: 50%;
+      margin: 0 auto 12px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #fff;
+      font-size: 1.6rem;
+      font-weight: 900;
+      box-shadow: 0 10px 28px var(--accent-glow);
+    }
+    .score-circle small { font-size: 0.72rem; font-weight: 600; opacity: 0.9; }
+  </style>
+</head>
+<body>
+
+  <!-- Animated Gradient Background Blobs -->
+  <div class="ambient-bg" aria-hidden="true">
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+    <div class="blob blob-3"></div>
+    <div class="blob blob-4"></div>
+  </div>
+
+  <!-- Floating Top Header -->
+  <header class="top-header glass-strong">
+    <div class="brand" onclick="goHome()" title="العودة للرئيسية">
+      <div class="brand-icon">⚛️</div>
+      <div class="brand-text">
+        <div class="brand-title">ملزمة لارا التفاعلية</div>
+        <div class="brand-subtitle">فيزياء الثالث المتوسط • جميع الفصول</div>
+      </div>
+    </div>
+
+    <div class="header-actions">
+      <button class="btn-glass" onclick="openSearch()" aria-label="البحث في الملزمة">
+        <span>🔍</span>
+        <span class="search-trigger-label">بحث في الملزمة</span>
+      </button>
+      <button class="btn-glass btn-icon" onclick="openCalculator()" title="حاسبة القوانين الفيزيائية" aria-label="حاسبة القوانين">
+        🧮
+      </button>
+      <button class="btn-glass btn-icon" id="themeToggle" onclick="toggleTheme()" title="وضع الليل / النهار الزجاجي" aria-label="تبديل المظهر">
+        🌙
+      </button>
+    </div>
+  </header>
+
+  <!-- Main App Layout -->
+  <div class="app-layout">
+    <!-- Desktop Sidebar -->
+    <aside class="sidebar glass" id="desktopSidebar">
+      <div class="sidebar-title">
+        <span>📚 فصول المنهج (9)</span>
+        <span id="sidebarProgress">0/9</span>
+      </div>
+      <button class="chapter-nav-item" id="nav-home" onclick="goHome()">
+        <span class="ch-num-badge">🏠</span>
+        <span>الرئيسية ونظرة عامة</span>
+      </button>
+      <div id="sidebarChapters"></div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <main id="mainContent"></main>
+  </div>
+
+  <!-- Floating Calculator Quick Action -->
+  <button class="btn-glass btn-primary fab-calc" onclick="openCalculator()" title="حاسبة القوانين الفيزيائية" aria-label="حاسبة القوانين">
+    🧮
+  </button>
+
+  <!-- Mobile Bottom Glass Navigation -->
+  <nav class="bottom-nav glass-strong">
+    <button class="bottom-nav-btn active" id="bnav-home" onclick="goHome()">
+      <span class="ico">🏠</span>
+      <span>الرئيسية</span>
+    </button>
+    <button class="bottom-nav-btn" id="bnav-chapters" onclick="openChaptersModal()">
+      <span class="ico">📚</span>
+      <span>الفصول</span>
+    </button>
+    <button class="bottom-nav-btn" onclick="openSearch()">
+      <span class="ico">🔍</span>
+      <span>بحث</span>
+    </button>
+    <button class="bottom-nav-btn" onclick="openCalculator()">
+      <span class="ico">🧮</span>
+      <span>الحاسبة</span>
+    </button>
+  </nav>
+
+  <!-- Search Modal -->
+  <div class="modal-overlay" id="searchModal" onclick="if(event.target===this) closeModal('searchModal')">
+    <div class="modal-box glass-strong">
+      <div class="modal-head">
+        <h3>🔍 البحث الشامل في الملزمة</h3>
+        <button class="btn-glass btn-icon" onclick="closeModal('searchModal')">✕</button>
+      </div>
+      <div class="search-input-wrap">
+        <span class="search-input-icon">🔍</span>
+        <input type="text" id="searchInput" class="search-input" placeholder="ابحث عن تعريف، تعليل، قانون، مقارنة، أو سؤال وزاري..." oninput="performSearch(this.value)" />
+      </div>
+      <div class="modal-body" id="searchResults">
+        <p style="text-align:center;color:var(--text-muted);padding:24px 0;">ابدأ الكتابة للبحث في جميع الفصول التسعة فوراً...</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Interactive Physics Calculator Modal -->
+  <div class="modal-overlay" id="calcModal" onclick="if(event.target===this) closeModal('calcModal')">
+    <div class="modal-box glass-strong">
+      <div class="modal-head">
+        <h3>🧮 حاسبة القوانين الفيزيائية</h3>
+        <button class="btn-glass btn-icon" onclick="closeModal('calcModal')">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="field-group">
+          <label for="calcLawSelect">اختر القانون الفيزيائي:</label>
+          <select id="calcLawSelect" class="field-select" onchange="renderCalcFields()">
+            <option value="coulomb">قانون كولوم (القوة الكهربائية F)</option>
+            <option value="field">المجال الكهربائي (E = F / q')</option>
+            <option value="ohm">قانون أوم (R = V / I)</option>
+            <option value="series">المقاومة المكافئة - ربط التوالي</option>
+            <option value="parallel">المقاومة المكافئة - ربط التوازي</option>
+            <option value="emf">القوة الدافعة الكهربائية (emf = W / q)</option>
+            <option value="power">القدرة الكهربائية (P = I × V)</option>
+            <option value="cost">كلفة الطاقة الكهربائية المستثمرة</option>
+            <option value="transformer">المحولة الكهربائية (الجهد الثانوي والكفاءة)</option>
+          </select>
+        </div>
+        <div id="calcFields"></div>
+        <button class="btn-glass btn-primary" style="width:100%;margin-top:8px;" onclick="solvePhysicsCalc()">
+          احسب النتيجة مع خطوات الحل ✨
+        </button>
+        <div class="calc-output" id="calcOutput"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Mobile Chapters Drawer Modal -->
+  <div class="modal-overlay" id="chaptersModal" onclick="if(event.target===this) closeModal('chaptersModal')">
+    <div class="modal-box glass-strong">
+      <div class="modal-head">
+        <h3>📚 اختر الفصل الدراسي</h3>
+        <button class="btn-glass btn-icon" onclick="closeModal('chaptersModal')">✕</button>
+      </div>
+      <div class="modal-body" id="mobileChaptersList"></div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast glass-strong" id="toast"></div>
+
+  <script>
+    /* =====================================================================
+       بيانات المنهج الكاملة - الفصول التسعة لفيزياء الثالث المتوسط
+       ===================================================================== */
+    const UNIT_CONVERSIONS = [
+      { sym: "1 cm", val: "10⁻² m (÷ 100)", name: "سنتيمتر ← متر" },
+      { sym: "1 mm", val: "10⁻³ m (÷ 1000)", name: "مليمتر ← متر" },
+      { sym: "1 µC", val: "10⁻⁶ C", name: "مايكرو كولوم ← كولوم" },
+      { sym: "1 nC", val: "10⁻⁹ C", name: "نانو كولوم ← كولوم" },
+      { sym: "1 mC", val: "10⁻³ C", name: "ملي كولوم ← كولوم" },
+      { sym: "1 kW", val: "1000 W", name: "كيلوواط ← واط" }
+    ];
+
+    const DIAGRAMS = {
+      atom_electroscope: {
+        title: "تركيب الذرة والكشاف الكهربائي",
+        desc: "اسحب للتحريك، استخدم الأزرار للتكبير والتدوير، واضغط على النقاط المضيئة للتأشيرات.",
+        svg: `
+          <svg viewBox="0 0 560 320" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <radialGradient id="nucGrad" cx="50%" cy="50%" r="50%">
+                <stop offset="0%" stop-color="#fb7185"/>
+                <stop offset="100%" stop-color="#e11d48"/>
+              </radialGradient>
+              <linearGradient id="metalGrad" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0%" stop-color="#94a3b8"/>
+                <stop offset="50%" stop-color="#f1f5f9"/>
+                <stop offset="100%" stop-color="#64748b"/>
+              </linearGradient>
+            </defs>
+            <g transform="translate(155,160)">
+              <ellipse rx="115" ry="44" fill="none" stroke="#38bdf8" stroke-width="2.5" opacity="0.7" transform="rotate(28)"/>
+              <ellipse rx="115" ry="44" fill="none" stroke="#818cf8" stroke-width="2.5" opacity="0.7" transform="rotate(-28)"/>
+              <ellipse rx="115" ry="44" fill="none" stroke="#34d399" stroke-width="2.5" opacity="0.7" transform="rotate(90)"/>
+              <circle r="24" fill="url(#nucGrad)"/>
+              <text y="5" text-anchor="middle" fill="#fff" font-size="11" font-weight="800">p+ n0</text>
+              <circle cx="96" cy="48" r="8" fill="#0ea5e9"/>
+              <text x="96" y="52" text-anchor="middle" fill="#fff" font-size="10" font-weight="800">-</text>
+              <circle cx="-96" cy="-48" r="8" fill="#0ea5e9"/>
+              <text x="-96" y="-44" text-anchor="middle" fill="#fff" font-size="10" font-weight="800">-</text>
+              <text y="142" text-anchor="middle" fill="currentColor" font-size="14" font-weight="800">تركيب الذرة المتعادلة</text>
+            </g>
+            <g transform="translate(415,155)">
+              <rect x="-70" y="-45" width="140" height="145" rx="18" fill="rgba(56,189,248,0.08)" stroke="#64748b" stroke-width="3"/>
+              <rect x="-26" y="-62" width="52" height="22" rx="6" fill="#475569"/>
+              <rect x="-6" y="-105" width="12" height="140" fill="url(#metalGrad)"/>
+              <ellipse cx="0" cy="-105" rx="44" ry="13" fill="url(#metalGrad)" stroke="#475569" stroke-width="2"/>
+              <line x1="0" y1="32" x2="-24" y2="78" stroke="#f59e0b" stroke-width="4" stroke-linecap="round"/>
+              <line x1="0" y1="32" x2="24" y2="78" stroke="#f59e0b" stroke-width="4" stroke-linecap="round"/>
+              <text y="146" text-anchor="middle" fill="currentColor" font-size="14" font-weight="800">الكشاف الكهربائي</text>
+            </g>
+            <g class="hotspot" onclick="showHotspot('النواة (Nucleus)','تقع في مركز الذرة وتحتوي على البروتونات الموجبة (p+) والنيوترونات المتعادلة (n0)، وتتركز فيها معظم كتلة الذرة.')">
+              <circle class="hotspot-pulse" cx="155" cy="160" r="14" fill="#ef4444" opacity="0.45"/>
+              <circle cx="155" cy="160" r="7" fill="#fff" stroke="#ef4444" stroke-width="3"/>
+            </g>
+            <g class="hotspot" onclick="showHotspot('الإلكترون (Electron)','جسيم سالب الشحنة (e-) يدور حول النواة في مدارات محددة، وعند فقده أو اكتسابه يصبح الجسم مشحوناً.')">
+              <circle class="hotspot-pulse" cx="251" cy="208" r="14" fill="#0ea5e9" opacity="0.45"/>
+              <circle cx="251" cy="208" r="7" fill="#fff" stroke="#0ea5e9" stroke-width="3"/>
+            </g>
+            <g class="hotspot" onclick="showHotspot('القرص المعدني','الجزء العلوي من الكشاف، يتصل به الساق المعدني وتُنقل عبره الشحنات الكهربائية من الجسم المراد فحصه.')">
+              <circle class="hotspot-pulse" cx="415" cy="50" r="14" fill="#6366f1" opacity="0.45"/>
+              <circle cx="415" cy="50" r="7" fill="#fff" stroke="#6366f1" stroke-width="3"/>
+            </g>
+            <g class="hotspot" onclick="showHotspot('السدادة العازلة','تمنع تسرب الشحنات الكهربائية من الساق المعدني إلى جسم الصندوق وتثبت الساق في مكانها.')">
+              <circle class="hotspot-pulse" cx="415" cy="103" r="14" fill="#10b981" opacity="0.45"/>
+              <circle cx="415" cy="103" r="7" fill="#fff" stroke="#10b981" stroke-width="3"/>
+            </g>
+            <g class="hotspot" onclick="showHotspot('الورقتان الذهبيتان','ورقتان رقيقتان من الذهب أو الألمنيوم تنفرجان عند شحن الكشاف بسبب قوة التنافر بين الشحنات المتشابهة.')">
+              <circle class="hotspot-pulse" cx="436" cy="228" r="14" fill="#f59e0b" opacity="0.45"/>
+              <circle cx="436" cy="228" r="7" fill="#fff" stroke="#f59e0b" stroke-width="3"/>
+            </g>
+          </svg>
+        `
+      },
+      magnetic_field: {
+        title: "خطوط المجال المغناطيسي",
+        desc: "لاحظ اتجاه خطوط القوة المغناطيسية من القطب الشمالي (N) إلى الجنوبي (S) خارج المغناطيس.",
+        svg: `
+          <svg viewBox="0 0 560 320" xmlns="http://www.w3.org/2000/svg">
+            <g stroke="#38bdf8" stroke-width="2.5" fill="none" opacity="0.85">
+              <path d="M 190 140 C 120 20, 440 20, 370 140"/>
+              <path d="M 190 180 C 120 300, 440 300, 370 180"/>
+              <path d="M 190 150 C 60 50, 500 50, 370 150"/>
+              <path d="M 190 170 C 60 270, 500 270, 370 170"/>
+              <path d="M 190 160 L 110 160" stroke-dasharray="6,5"/>
+              <path d="M 370 160 L 450 160" stroke-dasharray="6,5"/>
+            </g>
+            <rect x="190" y="132" width="90" height="56" rx="8" fill="#ef4444"/>
+            <rect x="280" y="132" width="90" height="56" rx="8" fill="#2563eb"/>
+            <text x="235" y="168" text-anchor="middle" fill="#fff" font-size="24" font-weight="900">N</text>
+            <text x="325" y="168" text-anchor="middle" fill="#fff" font-size="24" font-weight="900">S</text>
+            <text x="280" y="295" text-anchor="middle" fill="currentColor" font-size="14" font-weight="800">خطوط المجال المغناطيسي (تتجه من N إلى S خارجياً)</text>
+            <polygon points="285,55 273,48 273,62" fill="#0ea5e9"/>
+            <polygon points="285,265 273,258 273,272" fill="#0ea5e9"/>
+            <g class="hotspot" onclick="showHotspot('القطب الشمالي (N)','هو القطب الذي تتجه منه خطوط المجال المغناطيسي إلى الخارج، وباحث عن الشمال الجغرافي للأرض.')">
+              <circle class="hotspot-pulse" cx="205" cy="145" r="14" fill="#fff" opacity="0.45"/>
+              <circle cx="205" cy="145" r="7" fill="#fff" stroke="#ef4444" stroke-width="3"/>
+            </g>
+            <g class="hotspot" onclick="showHotspot('القطب الجنوبي (S)','تدخل إليه خطوط المجال المغناطيسي القادمة من القطب الشمالي لتُكمل دورتها المغلقة داخل المغناطيس.')">
+              <circle class="hotspot-pulse" cx="355" cy="145" r="14" fill="#fff" opacity="0.45"/>
+              <circle cx="355" cy="145" r="7" fill="#fff" stroke="#2563eb" stroke-width="3"/>
+            </g>
+            <g class="hotspot" onclick="showHotspot('خطوط القوة المغناطيسية','خطوط وهمية مقفلة لا تتقاطع أبداً، تتزاحم عند القطبين حيث تكون شدة المجال المغناطيسي أكبر ما يمكن.')">
+              <circle class="hotspot-pulse" cx="280" cy="55" r="14" fill="#0ea5e9" opacity="0.45"/>
+              <circle cx="280" cy="55" r="7" fill="#fff" stroke="#0ea5e9" stroke-width="3"/>
+            </g>
+          </svg>
+        `
+      },
+      circuit_series_parallel: {
+        title: "ربط المقاومات على التوالي والتوازي",
+        desc: "مقارنة بصرية بين مسار التيار الواحد في التوالي وتفرعه في التوازي.",
+        svg: `
+          <svg viewBox="0 0 560 320" xmlns="http://www.w3.org/2000/svg">
+            <g transform="translate(30,25)">
+              <rect x="0" y="0" width="230" height="260" rx="18" fill="rgba(14,165,233,0.06)" stroke="#38bdf8" stroke-width="2"/>
+              <text x="115" y="28" text-anchor="middle" fill="#0ea5e9" font-size="14" font-weight="800">ربط التوالي (Series)</text>
+              <path d="M 35 190 L 35 90 L 65 90 M 105 90 L 125 90 M 165 90 L 195 90 L 195 190 L 130 190 M 100 190 L 35 190" stroke="currentColor" stroke-width="3" fill="none"/>
+              <rect x="65" y="76" width="40" height="28" rx="6" fill="#6366f1"/>
+              <text x="85" y="95" text-anchor="middle" fill="#fff" font-size="11" font-weight="800">R1</text>
+              <rect x="125" y="76" width="40" height="28" rx="6" fill="#8b5cf6"/>
+              <text x="145" y="95" text-anchor="middle" fill="#fff" font-size="11" font-weight="800">R2</text>
+              <line x1="100" y1="176" x2="100" y2="204" stroke="#ef4444" stroke-width="4"/>
+              <line x1="130" y1="168" x2="130" y2="212" stroke="#10b981" stroke-width="4"/>
+              <text x="115" y="236" text-anchor="middle" fill="currentColor" font-size="12" font-weight="700">I ثابت • V يتوزع</text>
+            </g>
+            <g transform="translate(300,25)">
+              <rect x="0" y="0" width="230" height="260" rx="18" fill="rgba(16,185,129,0.06)" stroke="#34d399" stroke-width="2"/>
+              <text x="115" y="28" text-anchor="middle" fill="#10b981" font-size="14" font-weight="800">ربط التوازي (Parallel)</text>
+              <path d="M 40 190 L 40 75 L 95 75 M 135 75 L 190 75 L 190 190 L 130 190 M 100 190 L 40 190" stroke="currentColor" stroke-width="3" fill="none"/>
+              <path d="M 40 125 L 95 125 M 135 125 L 190 125" stroke="currentColor" stroke-width="3" fill="none"/>
+              <rect x="95" y="61" width="40" height="28" rx="6" fill="#0ea5e9"/>
+              <text x="115" y="80" text-anchor="middle" fill="#fff" font-size="11" font-weight="800">R1</text>
+              <rect x="95" y="111" width="40" height="28" rx="6" fill="#10b981"/>
+              <text x="115" y="130" text-anchor="middle" fill="#fff" font-size="11" font-weight="800">R2</text>
+              <line x1="100" y1="176" x2="100" y2="204" stroke="#ef4444" stroke-width="4"/>
+              <line x1="130" y1="168" x2="130" y2="212" stroke="#10b981" stroke-width="4"/>
+              <text x="115" y="236" text-anchor="middle" fill="currentColor" font-size="12" font-weight="700">V ثابت • I يتوزع</text>
+            </g>
+            <g class="hotspot" onclick="showHotspot('مقاومات على التوالي','يكون التيار متساوياً في جميع المقاومات، وتكون المقاومة المكافئة أكبر من أكبر مقاومة: Req = R1 + R2.')">
+              <circle class="hotspot-pulse" cx="145" cy="115" r="14" fill="#6366f1" opacity="0.45"/>
+              <circle cx="145" cy="115" r="7" fill="#fff" stroke="#6366f1" stroke-width="3"/>
+            </g>
+            <g class="hotspot" onclick="showHotspot('مقاومات على التوازي','يكون فرق الجهد ثابتاً على طرفي كل مقاومة، والمقاومة المكافئة أصغر من أصغر مقاومة: 1/Req = 1/R1 + 1/R2.')">
+              <circle class="hotspot-pulse" cx="415" cy="150" r="14" fill="#10b981" opacity="0.45"/>
+              <circle cx="415" cy="150" r="7" fill="#fff" stroke="#10b981" stroke-width="3"/>
+            </g>
+            <g class="hotspot" onclick="showHotspot('مصدر الفولتية (البطارية)','تُجهز الدائرة بالقوة الدافعة الكهربائية اللازمة لدفع الشحنات عبر المقاومات.')">
+              <circle class="hotspot-pulse" cx="145" cy="215" r="14" fill="#ef4444" opacity="0.45"/>
+              <circle cx="145" cy="215" r="7" fill="#fff" stroke="#ef4444" stroke-width="3"/>
+            </g>
+          </svg>
+        `
+      },
+      simple_cell: {
+        title: "الخلية الكهربائية البسيطة",
+        desc: "تُحوّل الطاقة الكيميائية إلى طاقة كهربائية باستخدام لوحين مختلفين داخل محلول حامض الكبريتيك.",
+        svg: `
+          <svg viewBox="0 0 560 320" xmlns="http://www.w3.org/2000/svg">
+            <rect x="160" y="90" width="240" height="175" rx="20" fill="rgba(56,189,248,0.12)" stroke="#64748b" stroke-width="3"/>
+            <rect x="165" y="135" width="230" height="125" rx="14" fill="rgba(56,189,248,0.32)"/>
+            <rect x="200" y="65" width="34" height="165" rx="6" fill="#d97706"/>
+            <text x="217" y="55" text-anchor="middle" fill="#d97706" font-size="13" font-weight="800">نحاس (+)</text>
+            <rect x="326" y="65" width="34" height="165" rx="6" fill="#94a3b8"/>
+            <text x="343" y="55" text-anchor="middle" fill="currentColor" font-size="13" font-weight="800">خارصين (-)</text>
+            <path d="M 217 65 L 217 28 L 343 28 L 343 65" stroke="currentColor" stroke-width="3" fill="none"/>
+            <circle cx="280" cy="28" r="14" fill="#fef08a" stroke="#eab308" stroke-width="2.5"/>
+            <text x="280" y="33" text-anchor="middle" fill="#854d0e" font-size="11" font-weight="900">V</text>
+            <text x="280" y="295" text-anchor="middle" fill="currentColor" font-size="14" font-weight="800">محلول حامض الكبريتيك المخفف (H₂SO₄)</text>
+            <g class="hotspot" onclick="showHotspot('لوح النحاس (القطب الموجب)','يمثل القطب الموجب (+) في الخلية البسيطة، ويكون جهده الكهربائي أعلى من لوح الخارصين.')">
+              <circle class="hotspot-pulse" cx="217" cy="145" r="14" fill="#d97706" opacity="0.45"/>
+              <circle cx="217" cy="145" r="7" fill="#fff" stroke="#d97706" stroke-width="3"/>
+            </g>
+            <g class="hotspot" onclick="showHotspot('لوح الخارصين (القطب السالب)','يمثل القطب السالب (-) وتتراكم عليه الإلكترونات الناتجة عن التفاعل الكيميائي مع الحامض.')">
+              <circle class="hotspot-pulse" cx="343" cy="145" r="14" fill="#64748b" opacity="0.45"/>
+              <circle cx="343" cy="145" r="7" fill="#fff" stroke="#64748b" stroke-width="3"/>
+            </g>
+            <g class="hotspot" onclick="showHotspot('المحلول الإلكتروني','حامض الكبريتيك المخفف الذي يتفاعل مع المعدنين لإنتاج فرق جهد كهربائي مستمر بين اللوحين.')">
+              <circle class="hotspot-pulse" cx="280" cy="205" r="14" fill="#0ea5e9" opacity="0.45"/>
+              <circle cx="280" cy="205" r="7" fill="#fff" stroke="#0ea5e9" stroke-width="3"/>
+            </g>
+          </svg>
+        `
+      },
+      plug_safety: {
+        title: "القابس ذو الفاصم (Plug with Fuse)",
+        desc: "وسيلة أمان كهربائية أساسية في المنازل تضم السلك الحي، المتعادل، المؤرض، والفاصم.",
+        svg: `
+          <svg viewBox="0 0 560 320" xmlns="http://www.w3.org/2000/svg">
+            <rect x="130" y="50" width="300" height="210" rx="34" fill="rgba(148,163,184,0.16)" stroke="#64748b" stroke-width="3"/>
+            <!-- Earth Pin Top -->
+            <rect x="262" y="80" width="36" height="44" rx="8" fill="#10b981"/>
+            <text x="280" y="72" text-anchor="middle" fill="#10b981" font-size="12" font-weight="800">المؤرض (E)</text>
+            <!-- Neutral Pin Left -->
+            <rect x="175" y="165" width="44" height="32" rx="6" fill="#0ea5e9"/>
+            <text x="197" y="218" text-anchor="middle" fill="#0ea5e9" font-size="12" font-weight="800">المتعادل (N)</text>
+            <!-- Live Pin Right -->
+            <rect x="341" y="165" width="44" height="32" rx="6" fill="#ef4444"/>
+            <text x="363" y="218" text-anchor="middle" fill="#ef4444" font-size="12" font-weight="800">الحي (L)</text>
+            <!-- Fuse -->
+            <rect x="320" y="128" width="84" height="20" rx="10" fill="#f59e0b"/>
+            <text x="362" y="142" text-anchor="middle" fill="#fff" font-size="10" font-weight="900">FUSE</text>
+            <text x="280" y="292" text-anchor="middle" fill="currentColor" font-size="14" font-weight="800">مكونات القابس ذي الفاصم لحماية الأجهزة من التلف</text>
+            <g class="hotspot" onclick="showHotspot('السلك الحي (L)','جهده 220V وهو السلك الذي يحمل التيار الخطير، ويُربط معه الفاصم على التوالي.')">
+              <circle class="hotspot-pulse" cx="363" cy="181" r="13" fill="#ef4444" opacity="0.45"/>
+              <circle cx="363" cy="181" r="6" fill="#fff" stroke="#ef4444" stroke-width="3"/>
+            </g>
+            <g class="hotspot" onclick="showHotspot('الفاصم (Fuse)','سلك معدني رفيع ينصهر ويقطع الدائرة عند مرور تيار أعلى من الحد المسموح به.')">
+              <circle class="hotspot-pulse" cx="362" cy="138" r="13" fill="#f59e0b" opacity="0.45"/>
+              <circle cx="362" cy="138" r="6" fill="#fff" stroke="#f59e0b" stroke-width="3"/>
+            </g>
+            <g class="hotspot" onclick="showHotspot('السلك المؤرض (E)','يتصل بالأرض لحماية الإنسان من الصعقة الكهربائية عند تماس السلك الحي بغلاف الجهاز المعدني.')">
+              <circle class="hotspot-pulse" cx="280" cy="102" r="13" fill="#10b981" opacity="0.45"/>
+              <circle cx="280" cy="102" r="6" fill="#fff" stroke="#10b981" stroke-width="3"/>
+            </g>
+          </svg>
+        `
+      },
+      solenoid: {
+        title: "المغناطيس الكهربائي والملف الحلزوني",
+        desc: "ينشأ مجال مغناطيسي يشبه مغناطيس الساق عند مرور تيار كهربائي في ملف محلزن حول قلب حديد مطاوع.",
+        svg: `
+          <svg viewBox="0 0 560 320" xmlns="http://www.w3.org/2000/svg">
+            <!-- Iron Core -->
+            <rect x="130" y="135" width="300" height="44" rx="10" fill="#64748b"/>
+            <!-- Coils -->
+            <g stroke="#f59e0b" stroke-width="7" fill="none" stroke-linecap="round">
+              <path d="M 160 120 Q 175 157 160 194"/>
+              <path d="M 200 120 Q 215 157 200 194"/>
+              <path d="M 240 120 Q 255 157 240 194"/>
+              <path d="M 280 120 Q 295 157 280 194"/>
+              <path d="M 320 120 Q 335 157 320 194"/>
+              <path d="M 360 120 Q 375 157 360 194"/>
+              <path d="M 400 120 Q 415 157 400 194"/>
+            </g>
+            <!-- Field lines -->
+            <path d="M 130 140 C 70 40, 490 40, 430 140" stroke="#38bdf8" stroke-width="2" fill="none" stroke-dasharray="6,4"/>
+            <path d="M 130 174 C 70 274, 490 274, 430 174" stroke="#38bdf8" stroke-width="2" fill="none" stroke-dasharray="6,4"/>
+            <text x="105" y="162" text-anchor="middle" fill="#ef4444" font-size="22" font-weight="900">N</text>
+            <text x="455" y="162" text-anchor="middle" fill="#2563eb" font-size="22" font-weight="900">S</text>
+            <text x="280" y="290" text-anchor="middle" fill="currentColor" font-size="14" font-weight="800">المغناطيس الكهربائي (تزداد قوته بزيادة التيار أو عدد اللفات)</text>
+            <g class="hotspot" onclick="showHotspot('قلب الحديد المطاوع','يوضع داخل الملف لزيادة كثافة الفيض المغناطيسي لأن نفوذيته المغناطيسية عالية، ويفقد مغناطيسيته فور انقطاع التيار.')">
+              <circle class="hotspot-pulse" cx="280" cy="157" r="14" fill="#10b981" opacity="0.45"/>
+              <circle cx="280" cy="157" r="7" fill="#fff" stroke="#10b981" stroke-width="3"/>
+            </g>
+            <g class="hotspot" onclick="showHotspot('لفات السلك المعزول','يمر فيها التيار الكهربائي المستمر فتتولد حولها حلقات مغناطيسية تتجمع لتكوّن مجالاً منتظماً.')">
+              <circle class="hotspot-pulse" cx="200" cy="126" r="13" fill="#f59e0b" opacity="0.45"/>
+              <circle cx="200" cy="126" r="6" fill="#fff" stroke="#f59e0b" stroke-width="3"/>
+            </g>
+          </svg>
+        `
+      },
+      transformer: {
+        title: "المحولة الكهربائية (Transformer)",
+        desc: "تعمل بالتيار المتناوب فقط، وتنقل الطاقة بين الملفين عبر الفيض المغناطيسي في القلب الحديدي.",
+        svg: `
+          <svg viewBox="0 0 560 320" xmlns="http://www.w3.org/2000/svg">
+            <path d="M 160 65 H 400 V 255 H 160 Z M 215 110 V 210 H 345 V 110 Z" fill="#64748b" fill-rule="evenodd" stroke="#334155" stroke-width="2.5"/>
+            <g stroke="#ef4444" stroke-width="6" fill="none" stroke-linecap="round">
+              <path d="M 135 115 H 215"/><path d="M 135 140 H 215"/><path d="M 135 165 H 215"/><path d="M 135 190 H 215"/><path d="M 135 215 H 215"/>
+            </g>
+            <g stroke="#0ea5e9" stroke-width="6" fill="none" stroke-linecap="round">
+              <path d="M 345 125 H 425"/><path d="M 345 160 H 425"/><path d="M 345 195 H 425"/>
+            </g>
+            <text x="115" y="170" text-anchor="end" fill="#ef4444" font-size="14" font-weight="800">الملف الابتدائي (N₁, V₁)</text>
+            <text x="445" y="170" text-anchor="start" fill="#0ea5e9" font-size="14" font-weight="800">الملف الثانوي (N₂, V₂)</text>
+            <text x="280" y="292" text-anchor="middle" fill="currentColor" font-size="14" font-weight="800">القلب الحديدي المصفّح (لتقليل التيارات الدوامة)</text>
+            <g class="hotspot" onclick="showHotspot('الملف الابتدائي','يُربط بمصدر الفولتية المتناوبة (V1)، وعدد لفاته (N1)، وهو الذي يولد الفيض المغناطيسي المتغير.')">
+              <circle class="hotspot-pulse" cx="175" cy="140" r="14" fill="#ef4444" opacity="0.45"/>
+              <circle cx="175" cy="140" r="7" fill="#fff" stroke="#ef4444" stroke-width="3"/>
+            </g>
+            <g class="hotspot" onclick="showHotspot('الملف الثانوي','يُربط بالحمل (الجهاز المراد تشغيله)، وعدد لفاته (N2)، وتتولد فيه قوة دافعة كهربائية محتثة (V2).')">
+              <circle class="hotspot-pulse" cx="385" cy="160" r="14" fill="#0ea5e9" opacity="0.45"/>
+              <circle cx="385" cy="160" r="7" fill="#fff" stroke="#0ea5e9" stroke-width="3"/>
+            </g>
+            <g class="hotspot" onclick="showHotspot('القلب الحديدي المغلق','يُصنع من صفائح حديد مطاوع رقيقة معزولة عن بعضها لتقليل خسائر التيارات الدوامة ونقل الفيض المغناطيسي بكفاءة.')">
+              <circle class="hotspot-pulse" cx="280" cy="88" r="14" fill="#10b981" opacity="0.45"/>
+              <circle cx="280" cy="88" r="7" fill="#fff" stroke="#10b981" stroke-width="3"/>
+            </g>
+          </svg>
+        `
+      },
+      solar_cell: {
+        title: "الخلية الشمسية (Solar Cell)",
+        desc: "تحوّل الطاقة الضوئية إلى كهربائية مباشرة باستخدام رقائق السليكون شبه الموصلة.",
+        svg: `
+          <svg viewBox="0 0 560 320" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="110" cy="70" r="32" fill="#fbbf24"/>
+            <g stroke="#fbbf24" stroke-width="4" stroke-linecap="round">
+              <line x1="145" y1="90" x2="215" y2="140"/>
+              <line x1="130" y1="108" x2="185" y2="160"/>
+              <line x1="160" y1="70" x2="235" y2="115"/>
+            </g>
+            <rect x="190" y="130" width="240" height="36" rx="6" fill="#0ea5e9"/>
+            <text x="310" y="153" text-anchor="middle" fill="#fff" font-size="13" font-weight="800">طبقة السليكون السالبة (n-type)</text>
+            <rect x="190" y="166" width="240" height="36" rx="6" fill="#6366f1"/>
+            <text x="310" y="189" text-anchor="middle" fill="#fff" font-size="13" font-weight="800">طبقة السليكون الموجبة (p-type)</text>
+            <rect x="190" y="202" width="240" height="18" rx="4" fill="#94a3b8"/>
+            <text x="280" y="268" text-anchor="middle" fill="currentColor" font-size="14" font-weight="800">آلية عمل الخلية الشمسية (تحويل الفوتونات إلى تيار مستمر)</text>
+            <g class="hotspot" onclick="showHotspot('أشعة الشمس (الفوتونات)','تسقط على الطبقة العلوية فتمتصها ذرات السليكون وتتحرر الإلكترونات لإنتاج تيار كهربائي.')">
+              <circle class="hotspot-pulse" cx="110" cy="70" r="16" fill="#f59e0b" opacity="0.45"/>
+              <circle cx="110" cy="70" r="7" fill="#fff" stroke="#f59e0b" stroke-width="3"/>
+            </g>
+            <g class="hotspot" onclick="showHotspot('رقاقة السليكون (n-p)','تتكون من طبقتين رقيقتين تُحدثان فرق جهد عند سقوط الضوء عليهما.')">
+              <circle class="hotspot-pulse" cx="400" cy="166" r="14" fill="#0ea5e9" opacity="0.45"/>
+              <circle cx="400" cy="166" r="7" fill="#fff" stroke="#0ea5e9" stroke-width="3"/>
+            </g>
+          </svg>
+        `
+      },
+      atmosphere_layers: {
+        title: "طبقات الغلاف الجوي الخمس",
+        desc: "اضغط على أي طبقة لمعرفة ارتفاعها وأهم خصائصها الفيزيائية.",
+        svg: `
+          <svg viewBox="0 0 560 320" xmlns="http://www.w3.org/2000/svg">
+            <rect x="60" y="220" width="440" height="44" rx="10" fill="#0ea5e9" opacity="0.88"/>
+            <text x="280" y="247" text-anchor="middle" fill="#fff" font-size="14" font-weight="800">1. التروبوسفير (Troposphere)</text>
+            <rect x="60" y="172" width="440" height="44" rx="10" fill="#6366f1" opacity="0.86"/>
+            <text x="280" y="199" text-anchor="middle" fill="#fff" font-size="14" font-weight="800">2. الستراتوسفير (Stratosphere - الأوزون)</text>
+            <rect x="60" y="124" width="440" height="44" rx="10" fill="#8b5cf6" opacity="0.84"/>
+            <text x="280" y="151" text-anchor="middle" fill="#fff" font-size="14" font-weight="800">3. الميزوسفير (Mesosphere)</text>
+            <rect x="60" y="76" width="440" height="44" rx="10" fill="#ec4899" opacity="0.82"/>
+            <text x="280" y="103" text-anchor="middle" fill="#fff" font-size="14" font-weight="800">4. الثيرموسفير (Thermosphere - الأيونوسفير)</text>
+            <rect x="60" y="28" width="440" height="44" rx="10" fill="#334155" opacity="0.9"/>
+            <text x="280" y="55" text-anchor="middle" fill="#fff" font-size="14" font-weight="800">5. الإكسوسفير (Exosphere - الفضاء الخارجي)</text>
+            <text x="280" y="294" text-anchor="middle" fill="currentColor" font-size="13" font-weight="800">سطح الأرض</text>
+            <g class="hotspot" onclick="showHotspot('التروبوسفير','الطبقة الأولى (0-14 كم)، تحتوي على 80% من الغلاف الجوي وتحدث فيها جميع الظواهر الجوية والمناخية.')">
+              <circle class="hotspot-pulse" cx="465" cy="242" r="12" fill="#fff" opacity="0.45"/>
+              <circle cx="465" cy="242" r="5" fill="#fff"/>
+            </g>
+            <g class="hotspot" onclick="showHotspot('الستراتوسفير','الطبقة الثانية (14-50 كم)، تحتوي على طبقة الأوزون التي تمتص الأشعة فوق البنفسجية الضارة (UV).')">
+              <circle class="hotspot-pulse" cx="465" cy="194" r="12" fill="#fff" opacity="0.45"/>
+              <circle cx="465" cy="194" r="5" fill="#fff"/>
+            </g>
+            <g class="hotspot" onclick="showHotspot('الثيرموسفير','تحتوي على إلكترونات حرة وأيونات، لذا تعكس الموجات الراديوية وتُستخدم في الاتصالات اللاسلكية.')">
+              <circle class="hotspot-pulse" cx="465" cy="98" r="12" fill="#fff" opacity="0.45"/>
+              <circle cx="465" cy="98" r="5" fill="#fff"/>
+            </g>
+          </svg>
+        `
+      }
+    };
+
+    const CHAPTERS = [
+      {
+        id: 1,
+        icon: "⚡",
+        title: "الفصل الأول: الكهربائية الساكنة",
+        short: "الكهربائية الساكنة",
+        desc: "الذرة، طرق شحن الأجسام، الكشاف الكهربائي، قانون كولوم، المجال الكهربائي، الموصلات والعوازل، والتطبيقات العملية.",
+        diagram: "atom_electroscope",
+        definitions: [
+          {
+            title: "الكهربائية الساكنة (Electrostatics)",
+            body: "هي ظاهرة تجمع الشحنات الكهربائية على أسطح الأجسام لفترة مؤقتة نتيجة انتقال الإلكترونات من جسم إلى آخر.",
+            simple: "مثل الشرارة الصغيرة التي تشعر بها عند ملامسة مقبض الباب بعد المشي على السجادة!"
+          },
+          {
+            title: "الذرة المتعادلة كهربائياً",
+            body: "هي الذرة التي يكون فيها عدد الإلكترونات السالبة (التي تدور حول النواة) مساوياً لعدد البروتونات الموجبة (داخل النواة)، فتكون شحنتها الصافية صفراً.",
+            simple: "تخيل ميزاناً كفتاه متساويتان: موجب = سالب، فتكون الذرة متزنة وهادئة."
+          },
+          {
+            title: "الكشاف الكهربائي (Electroscope)",
+            body: "جهاز يُستعمل في تجارب الكهربائية الساكنة لغرضين: (1) الكشف عن وجود شحنة كهربائية على جسم ما، (2) معرفة نوع الشحنة الكهربائية على الجسم المشحون.",
+            simple: "رادار صغير للشحنات؛ إذا انفجرت ورقتاه تعرف أن الجسم مشحون."
+          },
+          {
+            title: "قانون كولوم (Coulomb's Law)",
+            body: "القوة الكهربائية المتبادلة بين شحنتين كهربائيتين نقطيتين تتناسب طردياً مع حاصل ضرب مقداريهما وعكسياً مع مربع البعد بينهما.",
+            formula: "F = k × (q₁ × q₂) / r²   (k = 9 × 10⁹ N.m²/C²)",
+            simple: "كلما كبرت الشحنات زادت القوة، وكلما ابتعدتا ضعفت القوة بسرعة."
+          },
+          {
+            title: "المجال الكهربائي (Electric Field)",
+            body: "الحيز الذي يحيط بالشحنة الكهربائية ويُظهر فيه تأثير القوة الكهربائية على شحنة اختبارية موجبة موضوعة فيه.",
+            formula: "E = F / q'",
+            simple: "هالة غير مرئية تحيط بالشحنة؛ أي شحنة أخرى تدخلها تشعر بدفع أو جذب."
+          },
+          {
+            title: "الموصلات والعوازل وأشباه الموصلات",
+            body: "الموصلات مواد تحتوي على إلكترونات حرة تسمح بانتقال الشحنات (النحاس، الفضة). العوازل مواد إلكتروناتها مقيدة لا تسمح بانتقال الشحنات (الزجاج، المطاط). أشباه الموصلات مواد تتوسط بينهما (السليكون، الجرمانيوم).",
+            simple: "الموصل شارع سريع مفتوح، العازل جدار مسدود، وشبه الموصل طريق يُفتح بشروط."
+          },
+          {
+            title: "المرذاذ (جهاز صبغ السيارات)",
+            body: "من أهم التطبيقات العملية للكهربائية الساكنة؛ حيث تُشحن قطرات الصبغ بشحنة معينة ويوصل جسم السيارة بالأرض أو بشحنة مخالفة فتنجذب القطرات وتغطي السطح بانتظام.",
+            simple: "قطرات الصبغ تتنافر مع بعضها فتنتشر بالتساوي، وتنجذب للسيارة فلا يضيع الصبغ!"
+          }
+        ],
+        explanations: [
+          {
+            title: "تنجذب قصاصات الورق الصغيرة إلى بالون مدلوك بالصوف.",
+            body: "لأن البالون يصبح مشحوناً بشحنة كهربائية ساكنة (سالبة) عند دلكه بالصوف، فيؤثر في قصاصات الورق المتعادلة ويجذبها.",
+            simple: "الدلك ينقل إلكترونات من الصوف للبالون فيتحول لما يشبه المغناطيس الكهربائي."
+          },
+          {
+            title: "تُجهز سيارات نقل الوقود بسلاسل معدنية في مؤخرتها تلامس الأرض.",
+            body: "لتفريغ الشحنات الكهربائية الساكنة المتولدة من احتكاك الوقود بجدران الخزان إلى الأرض، منعاً لحدوث شرارة كهربائية قد تسبب حريقاً.",
+            simple: "السلسلة ممر أمان يسحب الشحنات الخطرة للأرض أولاً بأول."
+          },
+          {
+            title: "يتعادل الجسم المشحون بشحنة موجبة أو سالبة عند إيصاله بالأرض.",
+            body: "لأن الأرض مستودع كبير جداً للشحنات الكهربائية، فتنتقل الإلكترونات من الأرض للجسم الموجب أو من الجسم السالب للأرض حتى يتعادل.",
+            simple: "الأرض بحر عملاق يوازن أي جسم يتصل به."
+          }
+        ],
+        experiments: [
+          {
+            title: "نشاط: شحن الكشاف الكهربائي بطريقة التماس",
+            tools: "كشاف كهربائي، مشط من البلاستيك، قطعة صوف.",
+            steps: "ندلك المشط بالصوف ليُشحن بشحنة سالبة، ثم نلامس به قرص الكشاف الكهربائي المتعادل.",
+            result: "نلاحظ انفراج ورقتي الكشاف لاكتسابهما شحنة سالبة مماثلة لشحنة المشط (طريقة التماس)."
+          },
+          {
+            title: "نشاط: الشحنات المتشابهة تتنافر والمختلفة تتجاذب",
+            tools: "ساقان من المطاط، ساقان من الزجاج، قطعة صوف، قطعة حرير، خيط وحامل.",
+            steps: "نعلق ساق مطاط مدلوك بالصوف ونقرب منه ساق مطاط آخر مدلوك بالصوف، ثم نقرب ساق زجاج مدلوك بالحرير.",
+            result: "يتنافر ساقا المطاط (شحنات متشابهة) ويتجاذب ساق المطاط مع الزجاج (شحنات مختلفة)."
+          }
+        ],
+        comparisons: [
+          {
+            title: "مقارنة بين طرق شحن الأجسام (الدلك، التماس، الحث)",
+            headers: ["وجه المقارنة", "الدلك", "التماس", "الحث"],
+            rows: [
+              ["ملامسة الأجسام", "يحدث احتكاك وتلامس", "تلامس مباشر", "عن بُعد (دون تلامس)"],
+              ["نوع الشحنة المكتسبة", "مخالفة للجسم الدالك", "مماثلة للجسم الملامس", "مخالفة للجسم المؤثر"]
+            ]
+          },
+          {
+            title: "مقارنة بين الموصلات والعوازل",
+            headers: ["الصفة", "الموصلات", "العوازل"],
+            rows: [
+              ["حركة الإلكترونات", "حرة وضعيفة الارتباط", "مقيدة وشديدة الارتباط"],
+              ["أمثلة", "النحاس، الألمنيوم، الفضة", "الزجاج، المطاط، البلاستيك"]
+            ]
+          }
+        ],
+        quiz: [
+          { q: "الذرة المتعادلة كهربائياً هي ذرة:", opts: ["عدد إلكتروناتها يساوي عدد بروتوناتها", "لا تحتوي على نيوترونات", "عدد بروتوناتها أكبر من إلكتروناتها", "تفقد إلكتروناتها باستمرار"], ans: 0, exp: "التعادل الكهربائي يعني تساوي الشحنات السالبة مع الموجبة." },
+          { q: "وحدة قياس الشحنة الكهربائية في النظام الدولي هي:", opts: ["النيوتن (N)", "الكولوم (C)", "الأمبير (A)", "الفولت (V)"], ans: 1, exp: "تُقاس الشحنة الكهربائية بوحدة الكولوم (C)." },
+          { q: "عند شحن جسم بطريقة الحث، تكون الشحنة المكتسبة:", opts: ["مماثلة لشحنة المؤثر", "مخالفة لشحنة المؤثر", "متعادلة دائماً", "صفرية"], ans: 1, exp: "في الشحن بالحث تكتسب المادة شحنة مقيدة مخالفة لنوع شحنة الجسم المؤثر." }
+        ],
+        ministerial: [
+          { q: "(وزاري) ما الفائدة العملية من الكشاف الكهربائي؟", opts: ["توليد تيار مستمر", "الكشف عن وجود شحنة ومعرفة نوعها", "قياس فرق الجهد الكهربائي", "تخزين الطاقة الكهربائية"], ans: 1, exp: "يُستعمل الكشاف الكهربائي للكشف عن وجود شحنة ومعرفة نوعها." },
+          { q: "(وزاري) شحنتان نقطيتان متماثلتان قيمة كل منهما 1 µC والبعد بينهما 1 m، فإن القوة بينهما:", opts: ["قوة تجاذب", "قوة تنافر مقدارها 9 × 10⁻³ N", "صفر", "9 × 10⁹ N"], ans: 1, exp: "F = 9×10⁹ × (10⁻⁶ × 10⁻⁶) / 1² = 9×10⁻³ N (تنافر)." },
+          { q: "(وزاري) يُعد المرذاذ من التطبيقات العملية لـ:", opts: ["المغناطيسية", "الكهربائية الساكنة", "المحولة الكهربائية", "الأقمار الصناعية"], ans: 1, exp: "المرذاذ (صبغ السيارات) من أشهر تطبيقات الكهربائية الساكنة." }
+        ]
+      },
+      {
+        id: 2,
+        icon: "🧲",
+        title: "الفصل الثاني: المغناطيسية",
+        short: "المغناطيسية",
+        desc: "الأقطاب المغناطيسية، خطوط المجال المغناطيسي، المغانط المؤقتة والدائمة، طرق التمغنط، والمواد المغناطيسية.",
+        diagram: "magnetic_field",
+        definitions: [
+          {
+            title: "المجال المغناطيسي",
+            body: "هو الحيز الذي يحيط بالمغناطيس والذي يظهر فيه تأثير القوى المغناطيسية.",
+            simple: "منطقة نفوذ المغناطيس حوله؛ أي مسمار حديدي يدخلها ينجذب فوراً."
+          },
+          {
+            title: "الأقطاب المغناطيسية",
+            body: "مناطق في المغناطيس يكون عندها مقدار القوة المغناطيسية بأعظم ما يمكن، وتوجد دائماً بشكل أزواج (شمالي N وجنوبي S).",
+            simple: "طرفا المغناطيس هما الأقوى دائماً، ولا يمكن فصل القطب الشمالي عن الجنوبي."
+          },
+          {
+            title: "خطوط القوة المغناطيسية",
+            body: "خطوط وهمية مقفلة لا تتقاطع، تتجه من القطب الشمالي إلى القطب الجنوبي خارج المغناطيس ومكملة دورتها داخله.",
+            simple: "مسارات مرور منظمة حول المغناطيس؛ لا تتقاطع أبداً وتزدحم عند القطبين."
+          },
+          {
+            title: "الحافظة المغناطيسية",
+            body: "مادة فيرومغناطيسية تُستعمل لحماية الأجهزة (مثل الساعات) من التأثيرات المغناطيسية الخارجية ولحفظ المغانط الدائمة من زوال مغناطيسيتها.",
+            simple: "غطاء واقٍ يحفظ قوة المغناطيس ويمنع تسرب خطوط مجاله."
+          }
+        ],
+        explanations: [
+          {
+            title: "تستعمل الحافظات المغناطيسية لحفظ المغانط الدائمة.",
+            body: "لحمايتها من زوال مغناطيسيتها بمرور الوقت ومنع تأثرها بالمجالات المغناطيسية الخارجية.",
+            simple: "تحبس الطاقة المغناطيسية بالداخل حتى لا تضعف."
+          },
+          {
+            title: "يفقد المغناطيس مغناطيسيته عند طرقه بقوة أو تسخينه بشدة.",
+            body: "لأن الطاقة الميكانيكية أو الحرارية تبعثر ترتيب الجزيئات المغناطيسية داخل المادة فتصبح عشوائية.",
+            simple: "مثل طابور منتظم يتفرق عند هزه بقوة."
+          }
+        ],
+        experiments: [
+          {
+            title: "نشاط: الكشف عن خطوط المجال المغناطيسي باستعمال برادة الحديد",
+            tools: "ساق مغناطيسية، لوح من الزجاج، برادة حديد.",
+            steps: "نضع لوح الزجاج فوق الساق المغناطيسية، ثم ننثر برادة الحديد بلطف وننقر على اللوح نقراً خفيفاً.",
+            result: "تترتب برادة الحديد بشكل خطوط منحنية مقفلة تتزاحم عند القطبين وتمثل خطوط المجال المغناطيسي."
+          }
+        ],
+        comparisons: [
+          {
+            title: "مقارنة بين المواد الدايا مغناطيسية والبارا والفيرو",
+            headers: ["المادة", "التأثر بالمغناطيس", "أمثلة"],
+            rows: [
+              ["دايا مغناطيسية", "تتنافر تنافراً ضعيفاً", "النحاس، الفضة، البزموث"],
+              ["بارا مغناطيسية", "تنجذب انجذاباً ضعيفاً", "الألمنيوم، الأوكسجين"],
+              ["فيرو مغناطيسية", "تنجذب بقوة عالية", "الحديد، الفولاذ، النيكل"]
+            ]
+          }
+        ],
+        quiz: [
+          { q: "عند تقطيع مغناطيس إلى قطع صغيرة، فإن كل قطعة تمتلك:", opts: ["قطباً شمالياً فقط", "قطباً جنوبياً فقط", "قطبين شمالي وجنوبي", "لا تمتلك أي أقطاب"], ans: 2, exp: "الأقطاب المغناطيسية لا توجد منفردة أبداً." },
+          { q: "تُصنع المغانط الدائمة عادةً من مادة:", opts: ["النحاس", "الفولاذ", "الزجاج", "الألمنيوم"], ans: 1, exp: "الفولاذ يحتفظ بمغناطيسيته لفترة طويلة." }
+        ],
+        ministerial: [
+          { q: "(وزاري) تتجه خطوط المجال المغناطيسي خارج المغناطيس من:", opts: ["الجنوبي إلى الشمالي", "الشمالي إلى الجنوبي", "الوسط إلى الأطراف", "بشكل عشوائي"], ans: 1, exp: "خارج المغناطيس تخرج من الشمالي (N) وتدخل للجنوبي (S)." },
+          { q: "(وزاري) يُسمى المغناطيس الناتج من لف سلك يمر فيه تيار مستمر حول الحديد المطاوع:", opts: ["المغناطيس الطبيعي", "المغناطيس الكهربائي", "الدايا مغناطيسي", "المغناطيس الدائم"], ans: 1, exp: "يُسمى المغناطيس الكهربائي ويفقد مغناطيسيته عند انقطاع التيار." }
+        ]
+      },
+      {
+        id: 3,
+        icon: "🔌",
+        title: "الفصل الثالث: التيار الكهربائي",
+        short: "التيار الكهربائي",
+        desc: "التيار الاصطلاحي والإلكتروني، الأميتر والفولتميتر، المقاومة، قانون أوم، ربط التوالي والتوازي، والدائرة القصيرة.",
+        diagram: "circuit_series_parallel",
+        definitions: [
+          {
+            title: "التيار الكهربائي (I)",
+            body: "مقدار الشحنات الكهربائية الكلية التي تعبر مقطعاً عرضياً من موصل خلال وحدة الزمن، ويُقاس بوحدة الأمبير (A).",
+            formula: "I = q / t",
+            simple: "مثل كمية الماء التي تمر عبر أنبوب خلال ثانية واحدة."
+          },
+          {
+            title: "التيار الإلكتروني والاصطلاحي",
+            body: "التيار الإلكتروني حركة الإلكترونات من القطب السالب للموجب، بينما التيار الاصطلاحي اتجاهه من القطب الموجب للسالب وهو المعتمد في الدوائر.",
+            simple: "كلاهما يصف نفس التيار، لكن الاصطلاحي يُرسم من (+) إلى (-)."
+          },
+          {
+            title: "قانون أوم (Ohm's Law)",
+            body: "حاصل قسمة فرق الجهد الكهربائي بين طرفي مقاوم على مقدار التيار المنساب فيه يساوي مقداراً ثابتاً يُسمى المقاومة (R).",
+            formula: "R = V / I",
+            simple: "الجهد (V) دافع، التيار (I) حركة، والمقاومة (R) عائق."
+          },
+          {
+            title: "العوامل التي تعتمد عليها المقاومة الكهربائية",
+            body: "تعتمد على: (1) درجة الحرارة، (2) طول الموصل (طردياً)، (3) مساحة المقطع العرضي (عكسياً)، (4) نوع المادة.",
+            simple: "السلك الطويل والرفيع مقاومته أكبر من السلك القصير والسميك."
+          },
+          {
+            title: "الدائرة القصيرة (Short Circuit)",
+            body: "اتصال مباشر بين طرفي مصدر الفولتية بسلك مهمل المقاومة، يؤدي لمرور تيار عالٍ جداً قد يتلف البطارية أو يسبب حريقاً.",
+            simple: "تخطي المقاومة يؤدي لتدفق تيار ضخم خطير فجأة."
+          }
+        ],
+        explanations: [
+          {
+            title: "تُربط الأجهزة الكهربائية في المنازل على التوازي.",
+            body: "لأن فرق الجهد يبقى ثابتاً لكل جهاز (220V)، وعند عطل أي جهاز لا تنطفئ بقية الأجهزة في المنزل.",
+            simple: "لو رُبطت على التوالي لانطفأ البيت كله بمجرد احتراق مصباح واحد!"
+          },
+          {
+            title: "يُربط الأميتر على التوالي والفولتميتر على التوازي.",
+            body: "الأميتر مقاومته صغيرة جداً فيُربط على التوالي لقياس التيار الكلي، والفولتميتر مقاومته كبيرة جداً فيُربط على التوازي لقياس فرق الجهد بين نقطتين.",
+            simple: "الأميتر يمر عبره التيار كله، أما الفولتميتر فيراقب الجهد بين طرفين."
+          }
+        ],
+        experiments: [
+          {
+            title: "نشاط: قياس مقاومة كهربائية صغيرة باستعمال الأميتر والفولتميتر",
+            tools: "بطارية، أميتر، فولتميتر، مقاومة مجهولة، مفتاح، أسلاك توصيل.",
+            steps: "نربط الأميتر على التوالي مع المقاومة، والفولتميتر على التوازي معها، ثم نغلق المفتاح ونسجل قراءة (I) و(V).",
+            result: "نحسب المقاومة من قانون أوم: R = V / I."
+          }
+        ],
+        comparisons: [
+          {
+            title: "مقارنة بين ربط التوالي وربط التوازي",
+            headers: ["الخاصية", "ربط التوالي", "ربط التوازي"],
+            rows: [
+              ["التيار (I)", "متساوٍ في جميع المقاومات", "يتوزع (I = I₁ + I₂)"],
+              ["فرق الجهد (V)", "يتوزع (V = V₁ + V₂)", "ثابت في جميع الفروع"],
+              ["المقاومة المكافئة", "أكبر من أكبر مقاومة", "أصغر من أصغر مقاومة"]
+            ]
+          }
+        ],
+        quiz: [
+          { q: "وحدة قياس المقاومة الكهربائية هي:", opts: ["الفولت", "الأوم (Ω)", "الأمبير", "الكولوم"], ans: 1, exp: "تُقاس المقاومة بوحدة الأوم (Ω)." },
+          { q: "يُربط جهاز الأميتر في الدائرة الكهربائية على:", opts: ["التوازي", "التوالي", "خارج الدائرة", "التوالي والتوازي معاً"], ans: 1, exp: "الأميتر يُربط على التوالي." }
+        ],
+        ministerial: [
+          { q: "(وزاري) مقاومتان (4Ω, 4Ω) ربطتا على التوازي، فما مقدار مقاومتهما المكافئة؟", opts: ["8Ω", "4Ω", "2Ω", "1Ω"], ans: 2, exp: "1/Req = 1/4 + 1/4 = 2/4 ⇒ Req = 2Ω." },
+          { q: "(وزاري) ما الجهاز المستعمل لقياس فرق الجهد الكهربائي؟", opts: ["الأميتر", "الفولتميتر", "الأوميتر", "الكشاف"], ans: 1, exp: "الفولتميتر يقيس فرق الجهد الكهربائي." }
+        ]
+      },
+      {
+        id: 4,
+        icon: "🔋",
+        title: "الفصل الرابع: البطارية والقوة الدافعة",
+        short: "البطارية و emf",
+        desc: "الخلية البسيطة، القوة الدافعة الكهربائية (emf)، البطاريات الأولية والثانوية والوقود، والمقاومة الداخلية.",
+        diagram: "simple_cell",
+        definitions: [
+          {
+            title: "القوة الدافعة الكهربائية (emf)",
+            body: "مقدار الطاقة التي تزودها البطارية لوحدة الشحنة الكهربائية (الكولوم الواحد)، وتُقاس بوحدة الفولت (V).",
+            formula: "emf = W / q",
+            simple: "مضخة تعطي كل شحنة طاقة لتدور في الدائرة وتعود."
+          },
+          {
+            title: "المقاومة الداخلية للبطارية (r)",
+            body: "الإعاقة التي يبديها وسط البطارية (المركبات الكيميائية) لحركة الشحنات الكهربائية داخلها.",
+            simple: "احتكاك داخلي صغير يضيع جزءاً بسيطاً من الطاقة كحرارة."
+          },
+          {
+            title: "بطارية الوقود (Fuel Cell)",
+            body: "خلية قادرة على توليد الكهرباء بتزويدها بالوقود (مثل الهيدروجين) والأوكسجين باستمرار دون الحاجة لإعادة شحنها أو تلفها.",
+            simple: "تعمل ما دمت تزودها بالوقود، وناتجها الوحيد هو الماء النقي!"
+          }
+        ],
+        explanations: [
+          {
+            title: "تُفضل بطارية السيارة (الرصاص الحامضية) للاستخدام في السيارات.",
+            body: "لأنها بطارية ثانوية قابلة لإعادة الشحن وتعطي تياراً كهربائياً عالياً لحظة تشغيل المحرك.",
+            simple: "تُشحن مئات المرات أثناء عمل السيارة."
+          }
+        ],
+        experiments: [
+          {
+            title: "نشاط: صنع بطارية الليمون البسيطة",
+            tools: "حبة ليمون، صفيحة نحاس، مسمار خارصين، أسلاك، ملي أميتر.",
+            steps: "نغرس النحاس والخارصين داخل الليمونة ونوصلهما بالملي أميتر.",
+            result: "نلاحظ انحراف مؤشر الجهاز دلالة على تولد تيار كهربائي من التفاعل الكيميائي."
+          }
+        ],
+        comparisons: [
+          {
+            title: "البطارية الأولية مقابل البطارية الثانوية",
+            headers: ["المقارنة", "البطارية الأولية", "البطارية الثانوية"],
+            rows: [
+              ["إعادة الشحن", "غير قابلة لإعادة الشحن", "قابلة لإعادة الشحن"],
+              ["أمثلة", "الخلية الجافة (الريموت)", "بطارية السيارة وبطارية الليثيوم"]
+            ]
+          }
+        ],
+        quiz: [
+          { q: "وحدة قياس القوة الدافعة الكهربائية (emf) هي:", opts: ["الجول (J)", "الفولت (V)", "الأمبير (A)", "الواط (W)"], ans: 1, exp: "emf تُقاس بـ (J/C) أي الفولت (V)." }
+        ],
+        ministerial: [
+          { q: "(وزاري) انسابت كمية من الشحنات (10 C) خلال بطارية فاكتسبت طاقة مقدارها (20 J)، فما مقدار emf؟", opts: ["0.5 V", "2 V", "30 V", "200 V"], ans: 1, exp: "emf = W / q = 20 / 10 = 2 V." }
+        ]
+      },
+      {
+        id: 5,
+        icon: "💡",
+        title: "الفصل الخامس: الطاقة والقدرة الكهربائية",
+        short: "الطاقة والقدرة",
+        desc: "القدرة الكهربائية، كلفة الطاقة المستثمرة، القابس ذو الفاصم، قاطع الدورة، التأريض، وإجراءات السلامة.",
+        diagram: "plug_safety",
+        definitions: [
+          {
+            title: "القدرة الكهربائية (P)",
+            body: "مقدار الطاقة التي يستهلكها أو يستثمرها الجهاز الكهربائي في وحدة الزمن، وتُقاس بوحدة الواط (W).",
+            formula: "P = E / t  |  P = I × V  |  P = I² × R",
+            simple: "مقياس سرعة استهلاك الجهاز للطاقة كل ثانية."
+          },
+          {
+            title: "التأريض (Earthing)",
+            body: "إيصال الأجسام المعدنية للأجهزة الكهربائية بالأرض بوساطة سلك غليظ لحماية الإنسان من الصعقة الكهربائية.",
+            simple: "طريق هروب للتيار الزائد نحو الأرض بدلاً من جسم الإنسان."
+          },
+          {
+            title: "الفاصم الكهربائي وقاطع الدورة",
+            body: "الفاصم سلك معدني رفيع ينصهر عند ارتفاع التيار. قاطع الدورة جهاز أمان يقطع التيار آلياً عند حدوث عطل أو زيادة حمل.",
+            simple: "حارسان يمنعان احتراق الأجهزة وحدوث الحرائق."
+          }
+        ],
+        explanations: [
+          {
+            title: "يُربط الفاصم (Fuse) على التوالي مع السلك الحي.",
+            body: "لأنه ينصهر ويقطع الدائرة فوراً عندما يتجاوز التيار الحد المسموح به فيحمي الجهاز من التلف أو الحريق.",
+            simple: "يضحي بنفسه وينقطع ليحمي أجهزتك الغالية."
+          },
+          {
+            title: "تجنب ملامسة شخص مصاب بصعقة كهربائية قبل فصله عن المصدر.",
+            body: "لأن جسم الإنسان موصل جيد للكهرباء فيمر التيار عبرك أيضاً ويصيبك بصعقة مماثلة.",
+            simple: "افصل الكهرباء أولاً أو استخدم جسماً عازلاً جافاً."
+          }
+        ],
+        experiments: [
+          {
+            title: "نشاط: حساب القدرة الكهربائية لمصباح",
+            tools: "مصباح كهربائي، أميتر، فولتميتر، مصدر فولتية، مفتاح.",
+            steps: "نربط الدائرة ونقيس التيار المار (I) وفرق الجهد (V) بين طرفي المصباح.",
+            result: "نحسب القدرة المستهلكة في المصباح بضرب I × V."
+          }
+        ],
+        comparisons: [
+          {
+            title: "قوانين القدرة الكهربائية",
+            headers: ["القانون", "المعطيات المطلوبة"],
+            rows: [
+              ["P = I × V", "التيار وفرق الجهد"],
+              ["P = I² × R", "التيار والمقاومة"],
+              ["P = V² / R", "فرق الجهد والمقاومة"]
+            ]
+          }
+        ],
+        quiz: [
+          { q: "الكيلوواط ساعة (kW.h) هي وحدة قياس:", opts: ["القدرة الكهربائية", "الطاقة الكهربائية", "فرق الجهد", "المقاومة"], ans: 1, exp: "الوحدة التجارية للطاقة الكهربائية هي kW.h." }
+        ],
+        ministerial: [
+          { q: "(وزاري) مدفأة تعمل بقدرة (2000 W) لمدة (3 h) وبسعر (100 دينار/kW.h)، ما كلفة الطاقة؟", opts: ["200 دينار", "600 دينار", "6000 دينار", "300 دينار"], ans: 1, exp: "الكلفة = 2 × 3 × 100 = 600 دينار." }
+        ]
+      },
+      {
+        id: 6,
+        icon: "🌀",
+        title: "الفصل السادس: الكهربائية والمغناطيسية",
+        short: "الكهربائية والمغناطيسية",
+        desc: "تجربة أورستد، المجال حول سلك وملف، قاعدة الكف اليمنى، الحث الكهرومغناطيسي، المولد والمحرك.",
+        diagram: "solenoid",
+        definitions: [
+          {
+            title: "اكتشاف أورستد",
+            body: "إن انسياب تيار كهربائي في سلك موصل يولد حوله مجالاً مغناطيسياً.",
+            simple: "التيار الكهربائي يتحول إلى مغناطيس لحظياً حول السلك!"
+          },
+          {
+            title: "قاعدة الكف اليمنى",
+            body: "إذا أمسكنا السلك بالكف اليمنى بحيث يشير الإبهام لاتجاه التيار، فإن لفة الأصابع تشير لاتجاه المجال المغناطيسي.",
+            simple: "حيلة يد بسيطة لتحديد اتجاه المجال بسهولة."
+          },
+          {
+            title: "الحث الكهرومغناطيسي",
+            body: "ظاهرة توليد فولتية محتثة عبر طرفي موصل يقع في مجال مغناطيسي متغير.",
+            simple: "حركة المغناطيس داخل ملف تولّد تياراً كهربائياً!"
+          }
+        ],
+        explanations: [
+          {
+            title: "يزداد المجال المغناطيسي داخل ملف محلزن عند إدخال ساق من الحديد المطاوع.",
+            body: "لأن الحديد المطاوع يزيد من كثافة الفيض المغناطيسي (نفوذية مغناطيسية عالية).",
+            simple: "قلب الحديد يجمع خطوط المجال ويركزها معاً فتتضاعف القوة."
+          }
+        ],
+        experiments: [
+          {
+            title: "نشاط: تجربة أورستد",
+            tools: "إبرة مغناطيسية (بوصلة)، سلك غليظ، بطارية، مفتاح.",
+            steps: "نضع السلك موازياً للإبرة المغناطيسية ونغلق المفتاح ليمر التيار.",
+            result: "تنحرف الإبرة المغناطيسية ثم تعود لوضعها عند فتح الدائرة، مما يثبت تولد مجال مغناطيسي حول السلك."
+          }
+        ],
+        comparisons: [
+          {
+            title: "المولد الكهربائي مقابل المحرك الكهربائي",
+            headers: ["الجهاز", "تحويل الطاقة", "الاستخدام"],
+            rows: [
+              ["المولد الكهربائي", "ميكانيكية ← كهربائية", "إنتاج التيار الكهربائي"],
+              ["المحرك الكهربائي", "كهربائية ← ميكانيكية", "تشغيل المراوح والأجهزة"]
+            ]
+          }
+        ],
+        quiz: [
+          { q: "المبدأ الذي يعتمد عليه عمل المولد الكهربائي هو:", opts: ["القانون الأول لكولوم", "الحث الكهرومغناطيسي", "التوصيل الحراري", "التأريض"], ans: 1, exp: "المولد الكهربائي يعتمد على الحث الكهرومغناطيسي." }
+        ],
+        ministerial: [
+          { q: "(وزاري) ما الجهاز الذي يحوّل الطاقة الكهربائية إلى طاقة ميكانيكية؟", opts: ["المولد", "المحرك الكهربائي", "المحولة", "البطارية"], ans: 1, exp: "المحرك الكهربائي يحوّل الكهرباء إلى حركة." }
+        ]
+      },
+      {
+        id: 7,
+        icon: "🔄",
+        title: "الفصل السابع: المحولة الكهربائية",
+        short: "المحولة الكهربائية",
+        desc: "التركيب، المحولة الرافعة والخافضة، نسبة التحويل، كفاءة المحولة، وخسائر القدرة الكهربائية.",
+        diagram: "transformer",
+        definitions: [
+          {
+            title: "المحولة الكهربائية (Transformer)",
+            body: "جهاز يعمل على التيار المتناوب فقط، يُستعمل لرفع أو خفض الفولتية المتناوبة وتغيير مقدار التيار.",
+            formula: "V₂ / V₁ = N₂ / N₁  |  η = (P₂ / P₁) × 100%",
+            simple: "جسر ذكي يضبط الفولتية لتناسب جهازك أو لنقل الكهرباء لمسافات بعيدة."
+          },
+          {
+            title: "خسائر القدرة في المحولة",
+            body: "(1) خسائر ناتجة عن مقاومة أسلاك الملفين (تظهر كحرارة)، (2) خسائر التيارات الدوامة في القلب الحديدي.",
+            simple: "لتقليلها نستخدم أسلاك نحاس غليظة وقلباً من صفائح حديد معزولة."
+          }
+        ],
+        explanations: [
+          {
+            title: "لا تعمل المحولة الكهربائية على التيار المستمر (DC).",
+            body: "لأن التيار المستمر لا يولد فيضاً مغناطيسياً متغيراً في القلب الحديدي، فلا تتولد فولتية محتثة في الملف الثانوي.",
+            simple: "المحولة تحتاج إلى (تغيّر) مستمر في المجال، والتيار المستمر ثابت."
+          }
+        ],
+        experiments: [
+          {
+            title: "نشاط: توليد تيار محتث في ملف (مبدأ المحولة)",
+            tools: "ملف ابتدائي، ملف ثانوي، قلب حديدي، مصدر تيار متناوب، مصباح.",
+            steps: "ندخل الملفين حول القلب الحديدي ونربط الابتدائي بالمصدر المتناوب والثانوي بالمصباح.",
+            result: "يتوهج المصباح دون أي اتصال سلكي مباشر بفضل الحث المتبادل."
+          }
+        ],
+        comparisons: [
+          {
+            title: "المحولة الرافعة مقابل الخافضة",
+            headers: ["النوع", "عدد اللفات", "الفولتية والتيار"],
+            rows: [
+              ["الرافعة", "N₂ > N₁", "V₂ > V₁ و I₂ < I₁"],
+              ["الخافضة", "N₂ < N₁", "V₂ < V₁ و I₂ > I₁"]
+            ]
+          }
+        ],
+        quiz: [
+          { q: "تكون المحولة خافضة للفولتية إذا كان:", opts: ["N₂ > N₁", "N₂ < N₁", "N₂ = N₁", "V₂ > V₁"], ans: 1, exp: "عندما يقل عدد لفات الثانوي تنخفض الفولتية الخارجة." }
+        ],
+        ministerial: [
+          { q: "(وزاري) محولة مثالية عدد لفات الابتدائي (100) والثانوي (500)، فهي محولة:", opts: ["خافضة للفولتية", "رافعة للفولتية", "ثابتة الفولتية", "تعمل بالتيار المستمر"], ans: 1, exp: "بما أن N₂ > N₁ فهي محولة رافعة للفولتية." }
+        ]
+      },
+      {
+        id: 8,
+        icon: "☀️",
+        title: "الفصل الثامن: تكنولوجيا مصادر الطاقة",
+        short: "مصادر الطاقة",
+        desc: "الطاقة الأحفورية والمتجددة، الخلايا الشمسية، طاقة الرياح، الوقود الحيوي، المد والجزر، والطاقة النووية.",
+        diagram: "solar_cell",
+        definitions: [
+          {
+            title: "الطاقة المتجددة",
+            body: "مصادر طاقة طبيعية لا تنضب ولا تلوث البيئة، مثل الطاقة الشمسية وطاقة الرياح والطاقة المائية والمد والجزر.",
+            simple: "طاقة نظيفة ودائمة تهديها لنا الطبيعة مجاناً."
+          },
+          {
+            title: "الخلية الشمسية",
+            body: "أداة تصنع من مواد شبه موصلة (مثل السليكون) تحوّل طاقة ضوء الشمس مباشرة إلى طاقة كهربائية.",
+            simple: "تمتص ضوء الشمس وتحوله فوراً إلى كهرباء لتشغيل المنازل والأجهزة."
+          },
+          {
+            title: "الوقود الحيوي وطاقة المد والجزر",
+            body: "الوقود الحيوي طاقة مستثمرة من الكائنات الحية كالنباتات. طاقة المد والجزر تستثمر فرق ارتفاع الماء بين المد والجزر لتدوير التوربينات.",
+            simple: "استغلال ذكي لموارد الطبيعة والأمواج لإنتاج الكهرباء."
+          }
+        ],
+        explanations: [
+          {
+            title: "تُفضل الطاقة المتجددة على الطاقة الأحفورية.",
+            body: "لأنها متوافرة محلياً، ولا تستنفد، وقليلة التكاليف في الإنتاج المستمر، ولا تسبب تلوثاً بيئياً.",
+            simple: "الوقود الأحفوري يلوث الهواء وسينفد، بينما الشمس والرياح باقية ونظيفة."
+          }
+        ],
+        experiments: [
+          {
+            title: "نشاط: توليد كهرباء من خلية شمسية",
+            tools: "لوح خلية شمسية، محرك مروحة صغيرة، مصباح قوي أو ضوء شمس.",
+            steps: "نوصل طرفي الخلية الشمسية بالمروحة ونعرضها لضوء الشمس المباشر.",
+            result: "تدور المروحة فوراً، وكلما زادت شدة الضوء زادت سرعة الدوران."
+          }
+        ],
+        comparisons: [
+          {
+            title: "مصادر الطاقة الأحفورية مقابل المتجددة",
+            headers: ["المقارنة", "الأحفورية", "المتجددة"],
+            rows: [
+              ["القابلية للنضوب", "غير متجددة (قابلة للنضوب)", "دائمة لا تنضب"],
+              ["التأثير البيئي", "تلوث البيئة بغاز CO₂", "نظيفة صديقة للبيئة"]
+            ]
+          }
+        ],
+        quiz: [
+          { q: "المادة الأساسية المستخدمة في صناعة الخلايا الشمسية هي:", opts: ["الحديد", "السليكون", "النحاس", "الزئبق"], ans: 1, exp: "السليكون مادة شبه موصلة مثالية للخلايا الشمسية." }
+        ],
+        ministerial: [
+          { q: "(وزاري) من مصادر الطاقة الأحفورية:", opts: ["الشمس", "النفط والغاز الطبيعي", "الرياح", "المد والجزر"], ans: 1, exp: "النفط والفحم والغاز الطبيعي من الطاقة الأحفورية." }
+        ]
+      },
+      {
+        id: 9,
+        icon: "🛰️",
+        title: "الفصل التاسع: فيزياء الجو والاتصالات",
+        short: "الجو والاتصالات",
+        desc: "طبقات الغلاف الجوي الخمس، طبقة الأوزون، الموجات اللاسلكية، الأقمار الصناعية، الألياف البصرية، والهاتف النقال.",
+        diagram: "atmosphere_layers",
+        definitions: [
+          {
+            title: "الغلاف الجوي وطبقاته الخمس",
+            body: "غلاف غازي يحيط بالأرض ويتألف من: التروبوسفير، الستراتوسفير، الميزوسفير، الثيرموسفير، والإكسوسفير.",
+            simple: "لحاف متعدد الطبقات يحمي الأرض من الإشعاعات والنيازك ويحفظ الحرارة."
+          },
+          {
+            title: "الأقمار الصناعية",
+            body: "تابعة للأرض تدور في مدارات محددة وتُستعمل في الاتصالات والأبحاث العلمية والملاحة والتنبؤ الجوي.",
+            simple: "محطات طائرة في الفضاء تنقل الإنترنت والقنوات والطقس لكل العالم."
+          },
+          {
+            title: "الألياف البصرية (Optical Fibers)",
+            body: "شعيرات رفيعة من الزجاج تنقل المعلومات (البيانات) على شكل نبضات ضوئية بسرعة فائقة ولمسافات طويلة دون فقدان يُذكر.",
+            simple: "أنبوب من الضوء ينقل الإنترنت والمكالمات بسرعة مذهلة!"
+          }
+        ],
+        explanations: [
+          {
+            title: "تُعد طبقة الأوزون مظلة واقية لكل كائن حي على سطح الأرض.",
+            body: "لأنها تمتص الأشعة فوق البنفسجية الضارة (UV) القادمة من الشمس وتمنع وصولها إلى الأرض.",
+            simple: "نظارة شمسية عملاقة تحمي الأرض من الأشعة الحارقة."
+          }
+        ],
+        experiments: [
+          {
+            title: "نموذج توضيحي: انتقال الموجات اللاسلكية السماوية",
+            tools: "رسم تخطيطي لمحطة إرسال، طبقة الأيونوسفير، ومحطة استقبال.",
+            steps: "نوجه الموجات بزاوية نحو طبقة الأيونوسفير (الثيرموسفير).",
+            result: "تنعكس الموجات عن الأيونوسفير لتصل إلى محطات بعيدة جداً حول الأرض."
+          }
+        ],
+        comparisons: [
+          {
+            title: "أهم طبقات الغلاف الجوي",
+            headers: ["الطبقة", "أبرز ميزة"],
+            rows: [
+              ["التروبوسفير", "تحدث فيها الظواهر الجوية (الأمطار والرياح)"],
+              ["الستراتوسفير", "تحتوي على طبقة الأوزون الواقية"],
+              ["الميزوسفير", "تحترق فيها النيازك والشهب"],
+              ["الثيرموسفير", "تعكس موجات الراديو في الاتصالات"]
+            ]
+          }
+        ],
+        quiz: [
+          { q: "توجد طبقة الأوزون ضمن طبقة:", opts: ["التروبوسفير", "الستراتوسفير", "الميزوسفير", "الإكسوسفير"], ans: 1, exp: "طبقة الأوزون تقع في الستراتوسفير." }
+        ],
+        ministerial: [
+          { q: "(وزاري) الطبقة التي تحدث فيها جميع الظواهر المناخية والتغيرات الجوية هي:", opts: ["الستراتوسفير", "التروبوسفير", "الميزوسفير", "الثرموسفير"], ans: 1, exp: "التروبوسفير هي الطبقة الأولى وفيها الغيوم والأمطار." }
+        ]
+      }
+    ];
+
+    /* =====================================================================
+       إدارة الحالة والتخزين المحلي (State & LocalStorage)
+       ===================================================================== */
+    const STORAGE_KEY = "lara_physics_3rd_v1";
+    let state = {
+      theme: "light",
+      lastChapter: null,
+      scores: {},       // { "ch1_quiz": { best: 3, total: 3 }, "ch1_min": ... }
+      currentView: "home",
+      currentChapterId: 1,
+      currentTab: "lessons"
+    };
+
+    let diagramTransform = { x: 0, y: 0, scale: 1, rotate: 0 };
+    let isDraggingDiagram = false;
+    let dragStart = { x: 0, y: 0 };
+    let timerInterval = null;
+    let timerSeconds = 0;
+    let timerActive = false;
+
+    function loadState() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved) {
+          state = { ...state, ...JSON.parse(saved) };
+        }
+      } catch (e) {}
+      applyTheme(state.theme);
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({
+          theme: state.theme,
+          lastChapter: state.lastChapter,
+          scores: state.scores
+        }));
+      } catch (e) {}
+    }
+
+    function applyTheme(theme) {
+      state.theme = theme;
+      document.documentElement.setAttribute("data-theme", theme);
+      const btn = document.getElementById("themeToggle");
+      if (btn) btn.textContent = theme === "dark" ? "☀️" : "🌙";
+      saveState();
+    }
+
+    function toggleTheme() {
+      applyTheme(state.theme === "dark" ? "light" : "dark");
+      showToast(state.theme === "dark" ? "تم تفعيل وضع الليل الزجاجي 🌙" : "تم تفعيل وضع النهار الزجاجي ☀️");
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById("toast");
+      t.textContent = msg;
+      t.classList.add("show");
+      setTimeout(() => t.classList.remove("show"), 2600);
+    }
+
+    /* =====================================================================
+       التنقل وبناء القوائم (Navigation & Rendering)
+       ===================================================================== */
+    function renderSidebarAndMobileChapters() {
+      const sidebar = document.getElementById("sidebarChapters");
+      const mobile = document.getElementById("mobileChaptersList");
+      let completedCount = 0;
+
+      const html = CHAPTERS.map(ch => {
+        const qKey = `ch${ch.id}_quiz`;
+        const done = state.scores[qKey] && state.scores[qKey].best > 0;
+        if (done) completedCount++;
+        const isActive = state.currentView === "chapter" && state.currentChapterId === ch.id;
+        return `
+          <button class="chapter-nav-item ${isActive ? 'active' : ''}" onclick="openChapter(${ch.id})">
+            <span class="ch-num-badge">${ch.id}</span>
+            <span>${ch.short}</span>
+            ${done ? `<span class="nav-score-dot">${state.scores[qKey].best}/${state.scores[qKey].total}</span>` : ''}
+          </button>
+        `;
+      }).join("");
+
+      sidebar.innerHTML = html;
+      mobile.innerHTML = `<div class="cards-stack">${html}</div>`;
+      document.getElementById("sidebarProgress").textContent = `${completedCount}/9`;
+      document.getElementById("nav-home").classList.toggle("active", state.currentView === "home");
+      document.getElementById("bnav-home").classList.toggle("active", state.currentView === "home");
+      document.getElementById("bnav-chapters").classList.toggle("active", state.currentView === "chapter");
+    }
+
+    function goHome() {
+      stopExamTimer();
+      state.currentView = "home";
+      renderSidebarAndMobileChapters();
+      const main = document.getElementById("mainContent");
+      const lastCh = state.lastChapter ? CHAPTERS.find(c => c.id === state.lastChapter) : null;
+      const doneTotal = Object.keys(state.scores).length;
+
+      main.innerHTML = `
+        <section class="hero-card glass">
+          <div class="hero-badge">✨ النسخة التفاعلية الشاملة • منهج العراق</div>
+          <h1 class="hero-title"><span>ملزمة لارا</span> لمادة فيزياء الثالث المتوسط</h1>
+          <p class="hero-desc">
+            ملزمة ذكية وتفاعلية تجمع الفصول التسعة كاملة في مكان واحد، مع تبسيط لكل معلومة بزر <strong>«اشرح لي ببساطة»</strong>، رسومات علمية قابلة للتحريك والتكبير، حاسبة قوانين بالخطوات، واختبارات وزارية بمؤقت.
+          </p>
+          <div class="hero-stats">
+            <span class="stat-pill glass-subtle">📚 9 فصول كاملة</span>
+            <span class="stat-pill glass-subtle">🎯 رسومات تفاعلية</span>
+            <span class="stat-pill glass-subtle">🧮 حاسبة قوانين</span>
+            <span class="stat-pill glass-subtle">🏆 اختبارات منجزة: ${doneTotal}</span>
+            ${lastCh ? `<button class="btn-glass btn-primary" onclick="openChapter(${lastCh.id})">متابعة: ${lastCh.short} ←</button>` : ''}
+          </div>
+        </section>
+
+        <h2 class="section-title">📖 اختر الفصل للبدء بالمذاكرة</h2>
+        <div class="chapters-grid">
+          ${CHAPTERS.map(ch => {
+            const qScore = state.scores[`ch${ch.id}_quiz`];
+            const mScore = state.scores[`ch${ch.id}_min`];
+            return `
+              <article class="ch-card glass" onclick="openChapter(${ch.id})">
+                <div class="ch-card-top">
+                  <div class="ch-card-icon">${ch.icon}</div>
+                  <span class="ch-card-tag ${qScore ? 'done' : ''}">
+                    ${qScore ? `✓ ${qScore.best}/${qScore.total}` : `الفصل ${ch.id}`}
+                  </span>
+                </div>
+                <h3>${ch.title}</h3>
+                <p>${ch.desc}</p>
+                <div class="ch-card-footer">
+                  <span>${ch.definitions.length} مفاهيم • ${ch.quiz.length + ch.ministerial.length} أسئلة</span>
+                  <span>${mScore ? `وزاري: ${mScore.best}/${mScore.total}` : 'دخول ←'}</span>
+                </div>
+              </article>
+            `;
+          }).join("")}
+        </div>
+      `;
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function openChapter(id, tab = "lessons", highlightTitle = null) {
+      stopExamTimer();
+      closeModal("chaptersModal");
+      closeModal("searchModal");
+      state.currentView = "chapter";
+      state.currentChapterId = id;
+      state.currentTab = tab;
+      state.lastChapter = id;
+      saveState();
+      renderSidebarAndMobileChapters();
+      renderChapterView(highlightTitle);
+      if (!highlightTitle) window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function renderChapterView(highlightTitle = null) {
+      const ch = CHAPTERS.find(c => c.id === state.currentChapterId);
+      const main = document.getElementById("mainContent");
+
+      const tabs = [
+        { id: "lessons", label: "📖 الشرح والمفاهيم" },
+        ...(ch.diagram ? [{ id: "diagram", label: "🎯 الرسم التفاعلي" }] : []),
+        { id: "summary", label: "📊 القوانين والمقارنات" },
+        { id: "quiz", label: "📝 اختبار الفصل" },
+        { id: "ministerial", label: "🏆 الأسئلة الوزارية" }
+      ];
+
+      main.innerHTML = `
+        <div class="ch-header glass">
+          <div class="ch-header-info">
+            <div class="ch-header-icon">${ch.icon}</div>
+            <div>
+              <h2>${ch.title}</h2>
+              <p>${ch.desc}</p>
+            </div>
+          </div>
+          <button class="btn-glass" onclick="goHome()">🏠 كل الفصول</button>
+        </div>
+
+        <div class="tabs-bar glass-subtle">
+          ${tabs.map(t => `
+            <button class="tab-btn ${state.currentTab === t.id ? 'active' : ''}" onclick="switchTab('${t.id}')">
+              ${t.label}
+            </button>
+          `).join("")}
+        </div>
+
+        <div id="chapterTabBody"></div>
+      `;
+
+      const body = document.getElementById("chapterTabBody");
+      if (state.currentTab === "lessons") renderLessonsTab(ch, body, highlightTitle);
+      else if (state.currentTab === "diagram") renderDiagramTab(ch, body);
+      else if (state.currentTab === "summary") renderSummaryTab(ch, body);
+      else if (state.currentTab === "quiz") renderQuizTab(ch, body, "quiz");
+      else if (state.currentTab === "ministerial") renderQuizTab(ch, body, "ministerial");
+    }
+
+    function switchTab(tabId) {
+      stopExamTimer();
+      state.currentTab = tabId;
+      renderChapterView();
+    }
+
+    function renderLessonsTab(ch, container, highlightTitle) {
+      let html = `<h3 class="section-title">📌 التعاريف والقوانين الأساسية</h3><div class="cards-stack">`;
+      ch.definitions.forEach((d, idx) => {
+        const uid = `def_${ch.id}_${idx}`;
+        const isHl = highlightTitle && d.title.includes(highlightTitle);
+        html += `
+          <div class="info-card glass ${isHl ? 'highlight-pulse' : ''}" id="${uid}">
+            <div class="info-card-top">
+              <h4>${d.title}</h4>
+              <span class="card-badge">${d.formula ? 'تعريف + قانون' : 'تعريف مهم'}</span>
+            </div>
+            <div class="card-body">${d.body}</div>
+            ${d.formula ? `<div class="formula-box">${d.formula}</div>` : ''}
+            <button class="btn-glass simple-btn" onclick="toggleSimple('${uid}_s')">💡 اشرح لي ببساطة</button>
+            <div class="simple-box" id="${uid}_s"><strong>بالمختصر المفيد:</strong> ${d.simple}</div>
+          </div>
+        `;
+      });
+      html += `</div>`;
+
+      if (ch.explanations && ch.explanations.length) {
+        html += `<h3 class="section-title">❓ تعاليل مهمة (علل ما يأتي)</h3><div class="cards-stack">`;
+        ch.explanations.forEach((e, idx) => {
+          const uid = `exp_${ch.id}_${idx}`;
+          const isHl = highlightTitle && e.title.includes(highlightTitle);
+          html += `
+            <div class="info-card glass ${isHl ? 'highlight-pulse' : ''}" id="${uid}">
+              <div class="info-card-top">
+                <h4>علل: ${e.title}</h4>
+                <span class="card-badge purple">تعليل وزاري</span>
+              </div>
+              <div class="card-body"><strong>الجواب:</strong> ${e.body}</div>
+              <button class="btn-glass simple-btn" onclick="toggleSimple('${uid}_s')">💡 اشرح لي ببساطة</button>
+              <div class="simple-box" id="${uid}_s"><strong>الفكرة ببساطة:</strong> ${e.simple}</div>
+            </div>
+          `;
+        });
+        html += `</div>`;
+      }
+
+      if (ch.experiments && ch.experiments.length) {
+        html += `<h3 class="section-title">🧪 الأنشطة والتجارب العلمية</h3><div class="cards-stack">`;
+        ch.experiments.forEach(exp => {
+          html += `
+            <div class="info-card glass">
+              <div class="info-card-top">
+                <h4>${exp.title}</h4>
+                <span class="card-badge green">نشاط علمي</span>
+              </div>
+              <div class="card-body">
+                <p><strong>الأدوات:</strong> ${exp.tools}</p>
+                <p><strong>الخطوات:</strong> ${exp.steps}</p>
+                <p><strong>الاستنتاج:</strong> ${exp.result}</p>
+              </div>
+            </div>
+          `;
+        });
+        html += `</div>`;
+      }
+      container.innerHTML = html;
+
+      if (highlightTitle) {
+        setTimeout(() => {
+          const el = container.querySelector(".highlight-pulse");
+          if (el) el.scrollIntoView({ behavior: "smooth", block: "center" });
+        }, 120);
+      }
+    }
+
+    function toggleSimple(id) {
+      const box = document.getElementById(id);
+      if (box) box.classList.toggle("open");
+    }
+
+    function renderSummaryTab(ch, container) {
+      let html = `<h3 class="section-title">⚖️ المقارنات المهمة في الفصل</h3><div class="cards-stack">`;
+      ch.comparisons.forEach(comp => {
+        html += `
+          <div class="info-card glass">
+            <h4 style="margin-bottom:10px;">${comp.title}</h4>
+            <div class="table-wrap">
+              <table class="glass-table">
+                <thead><tr>${comp.headers.map(h => `<th>${h}</th>`).join("")}</tr></thead>
+                <tbody>
+                  ${comp.rows.map(r => `<tr>${r.map(c => `<td>${c}</td>`).join("")}</tr>`).join("")}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        `;
+      });
+      html += `</div>`;
+
+      html += `
+        <h3 class="section-title">🔁 التحويلات الرياضية الشائعة في المسائل</h3>
+        <div class="conv-grid">
+          ${UNIT_CONVERSIONS.map(u => `
+            <div class="conv-card glass-subtle">
+              <div class="sym">${u.sym}</div>
+              <div class="val">${u.val}</div>
+              <small style="color:var(--text-muted);font-weight:700;">${u.name}</small>
+            </div>
+          `).join("")}
+        </div>
+      `;
+      container.innerHTML = html;
+    }
+
+    /* =====================================================================
+       محرك الرسومات التفاعلية (Pan, Zoom, Rotate & Hotspots)
+       ===================================================================== */
+    function renderDiagramTab(ch, container) {
+      const d = DIAGRAMS[ch.diagram];
+      diagramTransform = { x: 0, y: 0, scale: 1, rotate: 0 };
+
+      container.innerHTML = `
+        <div class="diagram-card glass">
+          <div class="diagram-toolbar">
+            <div>
+              <h3 style="font-size:1.08rem;font-weight:800;">🎯 ${d.title}</h3>
+              <p style="font-size:0.84rem;color:var(--text-secondary);">${d.desc}</p>
+            </div>
+            <div class="diagram-controls">
+              <button class="btn-glass" onclick="zoomDiagram(0.2)">➕ تكبير</button>
+              <button class="btn-glass" onclick="zoomDiagram(-0.2)">➖ تصغير</button>
+              <button class="btn-glass" onclick="rotateDiagram(-15)">↺ تدوير</button>
+              <button class="btn-glass" onclick="rotateDiagram(15)">↻ تدوير</button>
+              <button class="btn-glass" onclick="resetDiagram()">⟲ إعادة</button>
+            </div>
+          </div>
+          <div class="diagram-stage" id="diagramStage">
+            <div class="diagram-viewport" id="diagramViewport">${d.svg}</div>
+            <div class="diagram-popover glass-strong" id="diagramPopover">
+              <div class="diagram-popover-head">
+                <strong id="popTitle"></strong>
+                <button class="btn-glass" style="padding:2px 10px;font-size:0.8rem;" onclick="hideHotspot()">✕</button>
+              </div>
+              <p id="popText"></p>
+            </div>
+          </div>
+        </div>
+      `;
+
+      const stage = document.getElementById("diagramStage");
+      stage.addEventListener("pointerdown", e => {
+        if (e.target.closest(".hotspot") || e.target.closest(".diagram-popover")) return;
+        isDraggingDiagram = true;
+        dragStart = { x: e.clientX - diagramTransform.x, y: e.clientY - diagramTransform.y };
+        stage.setPointerCapture(e.pointerId);
+      });
+      stage.addEventListener("pointermove", e => {
+        if (!isDraggingDiagram) return;
+        diagramTransform.x = e.clientX - dragStart.x;
+        diagramTransform.y = e.clientY - dragStart.y;
+        updateDiagramTransform();
+      });
+      stage.addEventListener("pointerup", () => { isDraggingDiagram = false; });
+      stage.addEventListener("pointercancel", () => { isDraggingDiagram = false; });
+    }
+
+    function updateDiagramTransform() {
+      const vp = document.getElementById("diagramViewport");
+      if (!vp) return;
+      vp.style.transform = `translate(${diagramTransform.x}px, ${diagramTransform.y}px) scale(${diagramTransform.scale}) rotate(${diagramTransform.rotate}deg)`;
+    }
+    function zoomDiagram(delta) {
+      diagramTransform.scale = Math.min(2.4, Math.max(0.55, +(diagramTransform.scale + delta).toFixed(2)));
+      updateDiagramTransform();
+    }
+    function rotateDiagram(deg) {
+      diagramTransform.rotate += deg;
+      updateDiagramTransform();
+    }
+    function resetDiagram() {
+      diagramTransform = { x: 0, y: 0, scale: 1, rotate: 0 };
+      updateDiagramTransform();
+    }
+    function showHotspot(title, text) {
+      document.getElementById("popTitle").textContent = "📍 " + title;
+      document.getElementById("popText").textContent = text;
+      document.getElementById("diagramPopover").classList.add("open");
+    }
+    function hideHotspot() {
+      const p = document.getElementById("diagramPopover");
+      if (p) p.classList.remove("open");
+    }
+
+    /* =====================================================================
+       نظام الاختبارات والأسئلة الوزارية + المؤقت (Quizzes & Timer)
+       ===================================================================== */
+    let activeQuiz = { chId: null, type: null, answers: {}, questions: [] };
+
+    function renderQuizTab(ch, container, type) {
+      const qs = type === "quiz" ? ch.quiz : ch.ministerial;
+      const key = `ch${ch.id}_${type === 'quiz' ? 'quiz' : 'min'}`;
+      const best = state.scores[key];
+      activeQuiz = { chId: ch.id, type, answers: {}, questions: qs };
+
+      container.innerHTML = `
+        <div class="quiz-meta glass">
+          <div>
+            <strong>${type === "quiz" ? "📝 اختبار الفصل السريع" : "🏆 بنك الأسئلة الوزارية"}</strong>
+            <div style="font-size:0.8rem;color:var(--text-muted);">
+              ${best ? `أعلى درجة سابقة: ${best.best} من ${best.total}` : 'لم يتم تسجيل درجة بعد'}
+            </div>
+          </div>
+          <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+            ${type === "ministerial" ? `
+              <button class="btn-glass" id="timerToggleBtn" onclick="toggleExamTimer(${qs.length * 45})">⏱️ تفعيل مؤقت الامتحان</button>
+              <span class="timer-pill" id="timerDisplay" style="display:none;">00:00</span>
+            ` : ''}
+            <button class="btn-glass" onclick="switchTab('${type}')">↺ إعادة الاختبار</button>
+          </div>
+        </div>
+
+        <div class="progress-bar-wrap"><div class="progress-bar-fill" id="quizProgressFill" style="width:0%"></div></div>
+        <div id="quizScoreBanner"></div>
+
+        ${qs.map((q, idx) => `
+          <div class="question-card glass" id="qcard_${idx}">
+            <div class="question-text">${idx + 1}. ${q.q}</div>
+            <div class="options-list">
+              ${q.opts.map((opt, oIdx) => `
+                <button class="option-btn" onclick="answerQuestion(${idx}, ${oIdx}, this)">
+                  <span style="opacity:0.65;">${['أ', 'ب', 'ج', 'د'][oIdx]}.</span>
+                  <span>${opt}</span>
+                </button>
+              `).join("")}
+            </div>
+            <div class="q-feedback" id="qfb_${idx}"></div>
+          </div>
+        `).join("")}
+      `;
+    }
+
+    function answerQuestion(qIdx, oIdx, btnEl) {
+      if (activeQuiz.answers[qIdx] !== undefined) return;
+      const q = activeQuiz.questions[qIdx];
+      const isCorrect = oIdx === q.ans;
+      activeQuiz.answers[qIdx] = isCorrect;
+
+      const card = document.getElementById(`qcard_${qIdx}`);
+      card.querySelectorAll(".option-btn").forEach((b, i) => {
+        b.disabled = true;
+        if (i === q.ans) b.classList.add("correct");
+        else if (i === oIdx && !isCorrect) b.classList.add("wrong");
+      });
+
+      const fb = document.getElementById(`qfb_${qIdx}`);
+      fb.className = `q-feedback show ${isCorrect ? 'ok' : 'err'}`;
+      fb.innerHTML = `${isCorrect ? '✓ إجابة صحيحة!' : '✕ إجابة خاطئة.'} ${q.exp}`;
+
+      const answered = Object.keys(activeQuiz.answers).length;
+      const total = activeQuiz.questions.length;
+      document.getElementById("quizProgressFill").style.width = `${(answered / total) * 100}%`;
+
+      if (answered === total) {
+        stopExamTimer();
+        const score = Object.values(activeQuiz.answers).filter(Boolean).length;
+        const key = `ch${activeQuiz.chId}_${activeQuiz.type === 'quiz' ? 'quiz' : 'min'}`;
+        const prev = state.scores[key]?.best || 0;
+        if (score >= prev) state.scores[key] = { best: score, total };
+        saveState();
+        renderSidebarAndMobileChapters();
+
+        const pct = Math.round((score / total) * 100);
+        document.getElementById("quizScoreBanner").innerHTML = `
+          <div class="score-banner glass">
+            <div class="score-circle">${score}/${total}<small>${pct}%</small></div>
+            <h3>${pct >= 80 ? 'أداء ممتاز يا بطل! 🎉' : 'محاولة جيدة، راجع الملاحظات وحاول مجدداً 💪'}</h3>
+            <p style="color:var(--text-secondary);font-size:0.9rem;margin-top:4px;">تم حفظ نتيجتك تلقائياً في سجل التقدم.</p>
+          </div>
+        `;
+        document.getElementById("quizScoreBanner").scrollIntoView({ behavior: "smooth", block: "center" });
+      }
+    }
+
+    function toggleExamTimer(seconds) {
+      if (timerActive) { stopExamTimer(); return; }
+      timerSeconds = seconds;
+      timerActive = true;
+      const disp = document.getElementById("timerDisplay");
+      const btn = document.getElementById("timerToggleBtn");
+      if (disp) disp.style.display = "inline-flex";
+      if (btn) btn.textContent = "⏹️ إيقاف المؤقت";
+      updateTimerText();
+      timerInterval = setInterval(() => {
+        timerSeconds--;
+        updateTimerText();
+        if (timerSeconds <= 0) {
+          stopExamTimer();
+          showToast("انتهى وقت الامتحان الوزاري! ⏰");
+        }
+      }, 1000);
+    }
+    function updateTimerText() {
+      const disp = document.getElementById("timerDisplay");
+      if (!disp) return;
+      const m = String(Math.floor(timerSeconds / 60)).padStart(2, "0");
+      const s = String(timerSeconds % 60).padStart(2, "0");
+      disp.textContent = `${m}:${s}`;
+      disp.classList.toggle("danger", timerSeconds <= 15);
+    }
+    function stopExamTimer() {
+      clearInterval(timerInterval);
+      timerInterval = null;
+      timerActive = false;
+      const btn = document.getElementById("timerToggleBtn");
+      if (btn) btn.textContent = "⏱️ تفعيل مؤقت الامتحان";
+    }
+
+    /* =====================================================================
+       البحث الشامل في الملزمة (Live Search Engine)
+       ===================================================================== */
+    function openSearch() {
+      document.getElementById("searchModal").classList.add("open");
+      setTimeout(() => document.getElementById("searchInput").focus(), 100);
+    }
+
+    function performSearch(query) {
+      const q = query.trim().toLowerCase();
+      const box = document.getElementById("searchResults");
+      if (!q) {
+        box.innerHTML = `<p style="text-align:center;color:var(--text-muted);padding:24px 0;">ابدأ الكتابة للبحث في جميع الفصول التسعة فوراً...</p>`;
+        return;
+      }
+
+      const hits = [];
+      CHAPTERS.forEach(ch => {
+        ch.definitions.forEach(d => {
+          if ((d.title + " " + d.body + " " + (d.formula || "")).toLowerCase().includes(q)) {
+            hits.push({ chId: ch.id, chName: ch.short, tab: "lessons", type: "تعريف / قانون", title: d.title, snippet: d.body });
+          }
+        });
+        (ch.explanations || []).forEach(e => {
+          if ((e.title + " " + e.body).toLowerCase().includes(q)) {
+            hits.push({ chId: ch.id, chName: ch.short, tab: "lessons", type: "تعليل", title: e.title, snippet: e.body });
+          }
+        });
+        (ch.comparisons || []).forEach(c => {
+          const text = c.title + " " + c.rows.flat().join(" ");
+          if (text.toLowerCase().includes(q)) {
+            hits.push({ chId: ch.id, chName: ch.short, tab: "summary", type: "مقارنة", title: c.title, snippet: c.rows[0].join(" • ") });
+          }
+        });
+        ch.ministerial.forEach(m => {
+          if ((m.q + " " + m.exp).toLowerCase().includes(q)) {
+            hits.push({ chId: ch.id, chName: ch.short, tab: "ministerial", type: "سؤال وزاري", title: m.q, snippet: m.exp });
+          }
+        });
+      });
+
+      if (!hits.length) {
+        box.innerHTML = `<p style="text-align:center;color:var(--text-muted);padding:24px 0;">لا توجد نتائج مطابقة لـ «${query}»</p>`;
+        return;
+      }
+
+      const hl = text => text.replace(new RegExp(q.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), "gi"), m => `<mark>${m}</mark>`);
+      box.innerHTML = hits.slice(0, 25).map(h => `
+        <div class="search-result-item" onclick="openChapter(${h.chId}, '${h.tab}', '${h.title.replace(/'/g, '')}')">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;font-size:0.76rem;">
+            <span class="card-badge">${h.type}</span>
+            <span style="color:var(--text-muted);font-weight:700;">ف${h.chId}: ${h.chName}</span>
+          </div>
+          <div style="font-weight:800;font-size:0.95rem;">${hl(h.title)}</div>
+          <div style="font-size:0.82rem;color:var(--text-secondary);margin-top:2px;">${hl(h.snippet.slice(0, 110))}${h.snippet.length > 110 ? '...' : ''}</div>
+        </div>
+      `).join("");
+    }
+
+    /* =====================================================================
+       حاسبة القوانين الفيزيائية بالخطوات (Physics Calculator)
+       ===================================================================== */
+    function openCalculator() {
+      document.getElementById("calcModal").classList.add("open");
+      renderCalcFields();
+    }
+
+    function renderCalcFields() {
+      const law = document.getElementById("calcLawSelect").value;
+      const box = document.getElementById("calcFields");
+      document.getElementById("calcOutput").classList.remove("show");
+
+      const templates = {
+        coulomb: `
+          <div class="calc-grid">
+            <div class="field-group"><label>الشحنة الأولى q₁</label><input id="c_q1" type="number" class="field-input" value="2"></div>
+            <div class="field-group"><label>وحدة q₁</label><select id="c_u1" class="field-select"><option value="1e-6">µC (مايكرو)</option><option value="1e-3">mC (ملي)</option><option value="1">C (كولوم)</option></select></div>
+            <div class="field-group"><label>الشحنة الثانية q₂</label><input id="c_q2" type="number" class="field-input" value="4"></div>
+            <div class="field-group"><label>وحدة q₂</label><select id="c_u2" class="field-select"><option value="1e-6">µC (مايكرو)</option><option value="1e-3">mC (ملي)</option><option value="1">C (كولوم)</option></select></div>
+            <div class="field-group"><label>البعد r</label><input id="c_r" type="number" class="field-input" value="2"></div>
+            <div class="field-group"><label>وحدة البعد</label><select id="c_ur" class="field-select"><option value="1">m (متر)</option><option value="0.01">cm (سنتيمتر)</option></select></div>
+          </div>`,
+        field: `
+          <div class="calc-grid">
+            <div class="field-group"><label>القوة الكهربائية F (N)</label><input id="f_F" type="number" class="field-input" value="12"></div>
+            <div class="field-group"><label>الشحنة الاختبارية q'</label><input id="f_q" type="number" class="field-input" value="3"></div>
+            <div class="field-group"><label>وحدة الشحنة</label><select id="f_uq" class="field-select"><option value="1e-6">µC (مايكرو)</option><option value="1">C (كولوم)</option></select></div>
+          </div>`,
+        ohm: `
+          <div class="calc-grid">
+            <div class="field-group"><label>فرق الجهد V (Volt)</label><input id="o_v" type="number" class="field-input" value="12"></div>
+            <div class="field-group"><label>التيار I (Ampere)</label><input id="o_i" type="number" class="field-input" value="3"></div>
+          </div>`,
+        series: `
+          <div class="calc-grid">
+            <div class="field-group"><label>المقاومة الأولى R₁ (Ω)</label><input id="s_r1" type="number" class="field-input" value="4"></div>
+            <div class="field-group"><label>المقاومة الثانية R₂ (Ω)</label><input id="s_r2" type="number" class="field-input" value="6"></div>
+          </div>`,
+        parallel: `
+          <div class="calc-grid">
+            <div class="field-group"><label>المقاومة الأولى R₁ (Ω)</label><input id="p_r1" type="number" class="field-input" value="6"></div>
+            <div class="field-group"><label>المقاومة الثانية R₂ (Ω)</label><input id="p_r2" type="number" class="field-input" value="3"></div>
+          </div>`,
+        emf: `
+          <div class="calc-grid">
+            <div class="field-group"><label>الشغل / الطاقة W (Joule)</label><input id="e_w" type="number" class="field-input" value="20"></div>
+            <div class="field-group"><label>الشحنة q (Coulomb)</label><input id="e_q" type="number" class="field-input" value="10"></div>
+          </div>`,
+        power: `
+          <div class="calc-grid">
+            <div class="field-group"><label>التيار I (Ampere)</label><input id="pw_i" type="number" class="field-input" value="5"></div>
+            <div class="field-group"><label>فرق الجهد V (Volt)</label><input id="pw_v" type="number" class="field-input" value="220"></div>
+          </div>`,
+        cost: `
+          <div class="calc-grid">
+            <div class="field-group"><label>قدرة الجهاز (Watt)</label><input id="co_p" type="number" class="field-input" value="2000"></div>
+            <div class="field-group"><label>الزمن (ساعة)</label><input id="co_t" type="number" class="field-input" value="3"></div>
+            <div class="field-group"><label>ثمن الوحدة (دينار/kW.h)</label><input id="co_price" type="number" class="field-input" value="100"></div>
+          </div>`,
+        transformer: `
+          <div class="calc-grid">
+            <div class="field-group"><label>الفولتية الداخلة V₁ (V)</label><input id="tr_v1" type="number" class="field-input" value="220"></div>
+            <div class="field-group"><label>لفات الابتدائي N₁</label><input id="tr_n1" type="number" class="field-input" value="100"></div>
+            <div class="field-group"><label>لفات الثانوي N₂</label><input id="tr_n2" type="number" class="field-input" value="50"></div>
+          </div>`
+      };
+      box.innerHTML = templates[law] || "";
+    }
+
+    function solvePhysicsCalc() {
+      const law = document.getElementById("calcLawSelect").value;
+      const out = document.getElementById("calcOutput");
+      let steps = [];
+      let finalRes = "";
+
+      if (law === "coulomb") {
+        const q1 = +c_q1.value * +c_u1.value, q2 = +c_q2.value * +c_u2.value, r = +c_r.value * +c_ur.value;
+        const F = (9e9 * q1 * q2) / (r * r);
+        steps = [
+          `القانون: F = k × (q₁ × q₂) / r²`,
+          `التعويض: F = (9×10⁹ × ${q1.toExponential(1)} × ${q2.toExponential(1)}) / (${r})²`
+        ];
+        finalRes = `F = ${F.toExponential(3)} N`;
+      } else if (law === "field") {
+        const F = +f_F.value, q = +f_q.value * +f_uq.value;
+        const E = F / q;
+        steps = [`القانون: E = F / q'`, `التعويض: E = ${F} / ${q.toExponential(1)}`];
+        finalRes = `E = ${E.toExponential(3)} N/C`;
+      } else if (law === "ohm") {
+        const V = +o_v.value, I = +o_i.value;
+        const R = V / I;
+        steps = [`القانون: R = V / I`, `التعويض: R = ${V} / ${I}`];
+        finalRes = `R = ${R.toFixed(2)} Ω`;
+      } else if (law === "series") {
+        const r1 = +s_r1.value, r2 = +s_r2.value;
+        steps = [`القانون: Req = R₁ + R₂`, `التعويض: Req = ${r1} + ${r2}`];
+        finalRes = `Req = ${r1 + r2} Ω`;
+      } else if (law === "parallel") {
+        const r1 = +p_r1.value, r2 = +p_r2.value;
+        const Req = (r1 * r2) / (r1 + r2);
+        steps = [`القانون: 1/Req = 1/R₁ + 1/R₂`, `التعويض: Req = (${r1} × ${r2}) / (${r1} + ${r2})`];
+        finalRes = `Req = ${Req.toFixed(2)} Ω`;
+      } else if (law === "emf") {
+        const W = +e_w.value, q = +e_q.value;
+        steps = [`القانون: emf = W / q`, `التعويض: emf = ${W} / ${q}`];
+        finalRes = `emf = ${(W / q).toFixed(2)} V`;
+      } else if (law === "power") {
+        const I = +pw_i.value, V = +pw_v.value;
+        steps = [`القانون: P = I × V`, `التعويض: P = ${I} × ${V}`];
+        finalRes = `P = ${(I * V).toFixed(2)} W`;
+      } else if (law === "cost") {
+        const pkW = +co_p.value / 1000, t = +co_t.value, pr = +co_price.value;
+        const total = pkW * t * pr;
+        steps = [`نحول القدرة للكيلوواط: ${pkW} kW`, `الكلفة = P(kW) × t(h) × السعر = ${pkW} × ${t} × ${pr}`];
+        finalRes = `Cost = ${total.toFixed(0)} دينار`;
+      } else if (law === "transformer") {
+        const v1 = +tr_v1.value, n1 = +tr_n1.value, n2 = +tr_n2.value;
+        const v2 = v1 * (n2 / n1);
+        const type = n2 > n1 ? "محولة رافعة للفولتية" : (n2 < n1 ? "محولة خافضة للفولتية" : "محولة عزل");
+        steps = [`القانون: V₂ / V₁ = N₂ / N₁`, `V₂ = ${v1} × (${n2} / ${n1})`, `النوع: ${type}`];
+        finalRes = `V₂ = ${v2.toFixed(2)} V`;
+      }
+
+      out.innerHTML = steps.map(s => `<div class="calc-step">${s}</div>`).join("") + `<div class="calc-final">${finalRes}</div>`;
+      out.classList.add("show");
+    }
+
+    function openChaptersModal() {
+      document.getElementById("chaptersModal").classList.add("open");
+    }
+    function closeModal(id) {
+      document.getElementById(id).classList.remove("open");
+    }
+
+    // Initialization
+    window.addEventListener("DOMContentLoaded", () => {
+      loadState();
+      renderSidebarAndMobileChapters();
+      goHome();
+    });
+  </script>
+</body>
+</html>
