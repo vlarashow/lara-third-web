@@ -163,6 +163,168 @@
     .empty { text-align: center; padding: 36px 16px; border-radius: 22px; color: var(--muted); }
     footer { text-align: center; color: var(--muted); font-size: 0.85rem; margin: 32px 0 18px; }
   </style>
+  <script>
+// حارس لارا: لا يدخل إلا صاحب حساب مسجل في موقع لارا
+(() => {
+  const LARA_URL = '../index.html'; // ◄ ضع هنا رابط موقع لارا
+  const CONFIG = { apiKey: 'AIzaSyAVP8GeK3LGTMum57hFFN6WEHKE-tvOKVQ', authDomain: 'lara-show.firebaseapp.com', projectId: 'lara-show', appId: '1:836765177428:web:99bf00b8d957788e9a3fc1' };
+  const SITE_KEY = '6LdAW1IuAAAAAAd5oARtEDiKDR_Rqt1dwto3xTvv';
+  const ADMIN_UID = 'EkR92IGfg8QbwR3TPZ1a4qtvo5m1';
+  const BASE = 'https://www.gstatic.com/firebasejs/13.5.1/';
+
+  const style = document.createElement('style');
+  style.textContent = `html:not(.lg-ok) body>*:not(#lg){display:none!important}
+#lg,#lgPanel{position:fixed;inset:0;z-index:999;overflow:auto;padding:24px;background:#0b1120;color:#f8fafc;font-family:Cairo,system-ui,sans-serif;direction:rtl}
+html.lg-ok #lg{display:none}
+.lgBox{max-width:420px;margin:6vh auto;display:flex;flex-direction:column;gap:10px;text-align:center}
+#lg input,#lg button,#lgPanel button,#lgPanel input,.lgBar button{font:inherit;padding:8px 14px;border-radius:12px;border:1px solid #64748b;background:#1e293b;color:#fff;cursor:pointer}
+#lg a{color:#5eead4}
+.lgBar{position:fixed;bottom:12px;left:12px;z-index:998;display:flex;gap:8px}
+.lgUser{max-width:640px;margin:10px auto;padding:12px;border:1px solid #334155;border-radius:14px;display:flex;flex-wrap:wrap;gap:6px;overflow-wrap:anywhere}
+.lgUser p{width:100%;margin:0}`;
+  document.head.appendChild(style);
+
+  const el = (tag, props = {}, ...kids) => { const n = Object.assign(document.createElement(tag), props); n.append(...kids); return n; };
+  const btn = (text, onclick) => el('button', { type: 'button', textContent: text, onclick });
+  const now = () => new Date().toLocaleString('ar-IQ', { timeZone: 'Asia/Baghdad' });
+
+  async function start() {
+    const msg = el('p', { textContent: 'جارٍ التحقق من الحساب...' });
+    const email = el('input', { type: 'email', placeholder: 'البريد الإلكتروني', autocomplete: 'email' });
+    const pass = el('input', { type: 'password', placeholder: 'كلمة المرور', autocomplete: 'current-password' });
+    const actions = el('div', { className: 'lgBox' });
+    document.body.append(el('div', { id: 'lg' }, el('div', { className: 'lgBox' },
+      el('h2', { textContent: '🔒 للمسجلين في لارا فقط' }), msg, actions,
+      el('a', { href: LARA_URL, textContent: 'ليس لديك حساب؟ سجّل في موقع لارا' }))));
+
+    const [appM, A, F] = await Promise.all(['app', 'auth', 'firestore'].map(n => import(`${BASE}firebase-${n}.js`)));
+    const app = appM.getApps()[0] || appM.initializeApp(CONFIG);
+    try {
+      const C = await import(BASE + 'firebase-app-check.js');
+      C.initializeAppCheck(app, { provider: new C.ReCaptchaEnterpriseProvider(SITE_KEY), isTokenAutoRefreshEnabled: true });
+    } catch (e) { console.error(e); }
+    const auth = A.getAuth(app), db = F.getFirestore(app);
+    const ref = (...p) => F.doc(db, ...p);
+    const read = async (...p) => { const s = await F.getDoc(ref(...p)); return s.exists() ? s.data() : null; };
+    const list = async (...p) => (await F.getDocs(F.collection(db, ...p))).docs.map(d => ({ id: d.id, data: d.data() }));
+
+    const fail = () => { msg.textContent = 'تعذّر الدخول. تحقق من البيانات وحاول مجدداً.'; };
+    const form = [email, pass,
+      btn('دخول', () => A.signInWithEmailAndPassword(auth, email.value.trim(), pass.value).catch(fail)),
+      btn('الدخول بحساب Google', () => A.signInWithPopup(auth, new A.GoogleAuthProvider()).catch(fail))];
+
+    let unwatch, bar;
+    const lock = text => {
+      document.documentElement.classList.remove('lg-ok');
+      bar?.remove(); document.getElementById('lgPanel')?.remove();
+      msg.textContent = text; actions.replaceChildren(...form);
+    };
+    let reason = '';
+    const reject = text => { reason = text; return A.signOut(auth); };
+
+    A.onAuthStateChanged(auth, async user => {
+      unwatch?.();
+      if (!user) { lock(reason || 'سجّل دخولك بحسابك في لارا'); reason = ''; return; }
+      const admin = user.uid === ADMIN_UID;
+      try {
+        if (!admin) {
+          if (!user.emailVerified && user.providerData.some(p => p.providerId === 'password')) return reject('فعّل بريدك الإلكتروني أولاً');
+          const [ban, profile, site] = await Promise.all([read('banned', user.uid), read('users', user.uid), read('site', 'config')]);
+          if (ban?.deleted || ban?.disabled) return reject(ban.reason || 'حسابك معطّل أو محذوف');
+          if (!profile) return reject('هذا الحساب غير مسجل في موقع لارا');
+          if (site?.maintenance) return reject('الموقع تحت الصيانة');
+          if ((Number(profile.termsVersion) || 0) < (Number(site?.termsVersion) || 0)) return reject('وافق على السياسات في موقع لارا أولاً');
+          unwatch = F.onSnapshot(ref('banned', user.uid), s => {
+            const b = s.data(); if (b?.deleted || b?.disabled) reject(b.reason || 'تم إيقاف حسابك');
+          }, () => reject('تعذّر التحقق من الحساب'));
+        }
+      } catch (e) { return reject('تعذّر التحقق من الحساب، حاول لاحقاً'); }
+      document.documentElement.classList.add('lg-ok');
+      bar?.remove();
+      bar = el('div', { className: 'lgBar' }, btn('خروج', () => A.signOut(auth)));
+      if (admin) bar.append(btn('👥 إدارة الحسابات', openPanel));
+      document.body.append(bar);
+    });
+
+    /* ===== صلاحيات المشرف (بنفس بيانات موقع لارا) ===== */
+    const notify = (uid, kind, text) => F.addDoc(F.collection(db, 'notices', uid, 'items'),
+      { ...(kind && { kind }), text, read: false, createdAt: F.serverTimestamp(), createdAtText: now() });
+    const ban = (u, kind, reason) => F.setDoc(ref('banned', u.uid), {
+      deleted: kind === 'deleted', disabled: kind === 'disabled', reason,
+      name: u.displayName || '', email: u.email || '', at: F.serverTimestamp() });
+
+    // الحذف مع حفظ نسخة في سلة المحذوفات، حتى يمكن استعادتها من موقع لارا
+    async function removeAccount(u, reason) {
+      await ban(u, 'deleted', reason);
+      const keep = (id, item) => F.setDoc(ref('trash', u.uid, 'items', id), item);
+      const profile = await read('users', u.uid);
+      if (profile) await keep('user', { kind: 'user', data: profile });
+      for (const { id: postId, data: post } of await list('posts')) {
+        const own = post.uid === u.uid;
+        for (const { id: replyId, data: reply } of await list('posts', postId, 'replies')) {
+          if (!own && reply.uid !== u.uid) continue;
+          await keep(`reply_${postId}_${replyId}`, { kind: 'reply', postId, replyId, postOwner: post.uid, data: reply });
+          await F.deleteDoc(ref('posts', postId, 'replies', replyId));
+        }
+        if (own) { await keep(`post_${postId}`, { kind: 'post', postId, data: post }); await F.deleteDoc(ref('posts', postId)); }
+      }
+      for (const n of await list('usernames')) if (n.data.uid === u.uid) await F.deleteDoc(ref('usernames', n.id));
+      for (const q of await list('support_requests')) if (q.data.uid === u.uid) await F.deleteDoc(ref('support_requests', q.id));
+      for (const n of await list('notices', u.uid, 'items')) await F.deleteDoc(ref('notices', u.uid, 'items', n.id));
+      await F.deleteDoc(ref('appeals', u.uid));
+      await F.deleteDoc(ref('users', u.uid));
+    }
+
+    async function openPanel() {
+      document.getElementById('lgPanel')?.remove();
+      const rows = el('div');
+      const search = el('input', { placeholder: 'ابحث بالاسم أو البريد', oninput: () => {
+        for (const r of rows.children) r.hidden = !r.textContent.toLowerCase().includes(search.value.toLowerCase());
+      } });
+      const panel = el('div', { id: 'lgPanel' }, el('div', { className: 'lgBox' }, btn('إغلاق', () => panel.remove()), search), rows);
+      document.body.append(panel);
+      try {
+        const [users, bans] = await Promise.all([list('users'), list('banned')]);
+        const all = new Map(users.map(x => [x.id, { ...x.data, uid: x.id }]));
+        const banned = new Map(bans.map(x => [x.id, x.data]));
+        for (const [uid, b] of banned) if (!all.has(uid)) all.set(uid, { uid, displayName: b.name, email: b.email });
+        for (const u of all.values()) {
+          if (u.uid === ADMIN_UID) continue;
+          const b = banned.get(u.uid);
+          const state = !b ? '' : b.deleted ? 'محذوف' : b.disabled ? 'معطّل' : 'موقوف عن النشر';
+          const act = (label, ask, job) => btn(label, async () => {
+            const text = ask ? prompt(ask) : '';
+            if (text === null) return;
+            try { await job(text.trim()); await openPanel(); }
+            catch (e) { alert('تعذّر التنفيذ: ' + (e.code || e.message)); }
+          });
+          const row = el('div', { className: 'lgUser' }, el('p', { textContent: `${u.displayName || 'مستخدم'} — ${u.email || ''} ${state}` }));
+          if (b?.deleted) row.append(el('a', { href: LARA_URL, textContent: 'استعادته من موقع لارا' }));
+          else {
+            row.append(
+              act(u.isVerified ? 'إلغاء التوثيق' : 'توثيق', '', () => F.setDoc(ref('users', u.uid), { isVerified: !u.isVerified }, { merge: true })),
+              act('تحذير', 'نص التحذير:', async t => { if (t) await notify(u.uid, '', t); }));
+            if (b) row.append(act('رفع العقوبة', 'ملاحظة (اختيارية):', async t => {
+              await notify(u.uid, b.disabled ? 'enabled' : 'allowed', t);
+              await F.deleteDoc(ref('banned', u.uid));
+              await F.deleteDoc(ref('appeals', u.uid));
+            }));
+            if (!b) row.append(act('إيقاف النشر', 'السبب:', t => ban(u, 'ban', t || 'تم إيقاف النشر في حسابك لمخالفة قوانين الموقع.')));
+            if (!b?.disabled) row.append(act('تعطيل', 'السبب:', t => ban(u, 'disabled', t || 'تم تعطيل حسابك لمخالفة قوانين الموقع.')));
+            row.append(act('حذف', 'سبب الحذف (سيُحذف الحساب ومشاركاته):', t => removeAccount(u, t || 'تم حذف حسابك من الموقع لمخالفة القوانين.')));
+          }
+          rows.append(row);
+        }
+      } catch (e) { rows.textContent = 'تعذّر تحميل الحسابات: ' + (e.code || e.message); }
+    }
+  }
+
+  const run = () => start().catch(() => {
+    const p = document.querySelector('#lg p'); if (p) p.textContent = 'تعذّر الاتصال. أعد تحميل الصفحة.';
+  });
+  document.readyState === 'loading' ? addEventListener('DOMContentLoaded', run) : run();
+})();
+  </script>
 </head>
 <body>
   <header class="glass">
