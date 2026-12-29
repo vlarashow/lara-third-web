@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>ملزمة لارا - مادة فيزياء ثالث متوسط</title>
   <!-- Google Fonts: Cairo -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -1115,7 +1115,56 @@
       box-shadow: 0 10px 28px var(--accent-glow);
     }
     .score-circle small { font-size: 0.72rem; font-weight: 600; opacity: 0.9; }
-  </style>
+  
+:root{--bg-base:#fb923c;--bg-blob-1:rgba(253,224,71,.55);--bg-blob-2:rgba(234,88,12,.5);--bg-blob-3:rgba(244,63,94,.28);--bg-blob-4:rgba(254,215,170,.6);
+--glass-bg:rgba(255,255,255,.68);--glass-bg-subtle:rgba(255,255,255,.52);--text-primary:#2b1205;--text-secondary:#4a230f;--text-muted:#6b3a20;--accent:#c2410c;--accent-2:#9a3412;--accent-glow:rgba(124,45,18,.35)}
+[data-theme="dark"]{--bg-base:#3b1604;--bg-blob-1:rgba(249,115,22,.34);--bg-blob-2:rgba(180,83,9,.36);--bg-blob-3:rgba(190,18,60,.22);--bg-blob-4:rgba(251,191,36,.16);
+--glass-bg:rgba(30,12,4,.55);--glass-bg-strong:rgba(35,15,6,.9);--glass-bg-subtle:rgba(30,12,4,.4);--text-primary:#fff7ed;--text-secondary:#fed7aa;--text-muted:#fdba74;--accent:#fb923c;--accent-2:#f97316}
+/* Liquid Glass */
+.btn-glass,.option-btn,.bottom-nav-btn{position:relative;border-radius:999px;backdrop-filter:blur(10px) saturate(200%);-webkit-backdrop-filter:blur(10px) saturate(200%);box-shadow:inset 1.5px 1.5px 1px rgba(255,255,255,.75),inset -1px -1px 1px rgba(255,255,255,.4),inset 0 -8px 16px rgba(255,255,255,.14),0 6px 18px rgba(80,30,0,.18);transition:transform .45s cubic-bezier(.3,2,.5,1),filter .2s,background-color .2s}
+.btn-glass{background:linear-gradient(160deg,rgba(255,255,255,.5),rgba(255,255,255,.12) 55%,rgba(255,255,255,.3))}
+.option-btn{border-radius:22px}
+.btn-glass:hover,.option-btn:not(:disabled):hover{transform:translateY(-2px)}
+.btn-glass:active,.option-btn:not(:disabled):active,.bottom-nav-btn:active{transform:scale(.92);filter:brightness(1.12);transition-duration:.08s}
+.btn-primary{background:linear-gradient(160deg,#ea580c,#9a3412);color:#fff}
+button:focus-visible{outline:3px solid var(--text-primary);outline-offset:2px}
+.diagram-stage{height:min(46vh,420px);min-height:270px}
+.diagram-viewport{width:100%;transition:transform .25s ease-out;will-change:transform}
+.diagram-stage.moving .diagram-viewport{transition:none}
+.diagram-viewport svg{width:100%;height:auto}
+.dg-label{font:800 15px Cairo,sans-serif;fill:#431407;stroke:#fff7ed;stroke-width:5px;paint-order:stroke;opacity:0;pointer-events:none;transition:opacity .25s}
+.show-labels .dg-label{opacity:1}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* v3: glass buttons + navigation */
+.btn-glass,.option-btn{isolation:isolate;border:0;background:linear-gradient(180deg,rgba(255,255,255,.62),rgba(255,255,255,.22) 48%,rgba(255,255,255,.38));box-shadow:0 10px 24px rgba(90,30,0,.24),inset 0 0 14px rgba(255,255,255,.45)}
+.btn-glass::before,.option-btn::before,.bottom-nav::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1.5px;background:linear-gradient(135deg,#fff,rgba(255,255,255,.15) 35%,rgba(255,255,255,.1) 65%,#fff);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none}
+.btn-glass{min-height:44px}
+.btn-primary{background:linear-gradient(180deg,#f97316,#c2410c 55%,#ea580c);color:#fff}
+[data-theme="dark"] .btn-glass:not(.btn-primary),[data-theme="dark"] .option-btn{background:linear-gradient(180deg,rgba(255,255,255,.2),rgba(255,255,255,.05) 50%,rgba(255,255,255,.12));box-shadow:0 10px 24px rgba(0,0,0,.4),inset 0 0 12px rgba(255,255,255,.14)}
+.option-btn.correct{background:var(--success-bg);box-shadow:0 0 0 2px var(--success)}
+.option-btn.wrong{background:var(--danger-bg);box-shadow:0 0 0 2px var(--danger)}
+@media (max-width:1023px){
+.bottom-nav{border-radius:999px;left:14px;right:14px;bottom:calc(10px + env(safe-area-inset-bottom));padding:6px;gap:4px;border:0;background:var(--glass-bg);backdrop-filter:blur(24px) saturate(200%);-webkit-backdrop-filter:blur(24px) saturate(200%);box-shadow:0 14px 34px rgba(90,30,0,.32)}
+.bottom-nav-btn{border-radius:999px;box-shadow:none;backdrop-filter:none}
+.bottom-nav-btn.active{color:#fff;background:linear-gradient(180deg,#f97316,#c2410c);box-shadow:inset 0 1px 1px rgba(255,255,255,.6),0 4px 12px rgba(154,52,18,.45)}
+}
+.tabs-bar{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:6px;padding:8px;border-radius:26px;overflow:visible}
+.tab-btn{min-height:46px;border-radius:18px;background:rgba(255,255,255,.22)}
+.tab-btn.active{background:linear-gradient(180deg,#f97316,#c2410c);color:#fff;box-shadow:inset 0 1px 1px rgba(255,255,255,.6),0 6px 14px rgba(154,52,18,.4)}
+.ch-pager{display:flex;justify-content:space-between;gap:10px;margin-top:18px}
+.q-feedback div,.review div{margin-top:4px}
+.review{padding:14px;border-radius:18px;margin-bottom:12px}
+.dg-toggle{width:100%;margin-top:12px}
+.dg-list{display:none;margin-top:10px}
+.show-labels .dg-list{display:grid;gap:8px}
+.dg-item{padding:10px 14px;border-radius:18px;cursor:pointer}
+.dg-item.on{outline:3px solid var(--accent)}
+.dg-num{font:900 14px Cairo,sans-serif;fill:#431407;pointer-events:none;opacity:0}
+.show-labels .dg-num{opacity:1}
+.answer-box{width:100%;padding:10px 14px;border-radius:16px;border:1px solid var(--glass-border);background:var(--glass-bg-strong);color:var(--text-primary);font:inherit;margin-bottom:8px}
+.self{display:none}.revealed .self{display:grid}.revealed .show-model{display:none}.model{font-weight:700;margin:8px 0}
+</style>
 </head>
 <body>
 
@@ -1273,7 +1322,7 @@
     const DIAGRAMS = {
       atom_electroscope: {
         title: "تركيب الذرة والكشاف الكهربائي",
-        desc: "اسحب للتحريك، استخدم الأزرار للتكبير والتدوير، واضغط على النقاط المضيئة للتأشيرات.",
+        desc: "اضغط على الرسم لإظهار التأشيرات، وكبّره بإصبعين، واسحبه لتحريكه، واضغط النقاط المضيئة للشرح.",
         svg: `
           <svg viewBox="0 0 560 320" xmlns="http://www.w3.org/2000/svg">
             <defs>
@@ -2384,6 +2433,10 @@
         </div>
 
         <div id="chapterTabBody"></div>
+        <div class="ch-pager">
+          ${ch.id > 1 ? `<button class="btn-glass" onclick="openChapter(${ch.id - 1})">→ الفصل السابق</button>` : '<span></span>'}
+          ${ch.id < CHAPTERS.length ? `<button class="btn-glass" onclick="openChapter(${ch.id + 1})">الفصل التالي ←</button>` : '<span></span>'}
+        </div>
       `;
 
       const body = document.getElementById("chapterTabBody");
@@ -2464,7 +2517,7 @@
       if (highlightTitle) {
         setTimeout(() => {
           const el = container.querySelector(".highlight-pulse");
-          if (el) el.scrollIntoView({ behavior: "smooth", block: "center" });
+          if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
         }, 120);
       }
     }
@@ -2544,20 +2597,83 @@
       `;
 
       const stage = document.getElementById("diagramStage");
+      addDiagramLabels(stage);
+      const pts = new Map();
+      let moved = 0, lastDist = 0;
+      const dist = () => { const [p, q] = [...pts.values()]; return Math.hypot(p.x - q.x, p.y - q.y); };
       stage.addEventListener("pointerdown", e => {
         if (e.target.closest(".hotspot") || e.target.closest(".diagram-popover")) return;
-        isDraggingDiagram = true;
-        dragStart = { x: e.clientX - diagramTransform.x, y: e.clientY - diagramTransform.y };
+        if (!pts.size) moved = 0;
+        pts.set(e.pointerId, { x: e.clientX, y: e.clientY });
         stage.setPointerCapture(e.pointerId);
+        stage.classList.add("moving");
+        if (pts.size === 2) { lastDist = dist(); moved = 99; }
       });
       stage.addEventListener("pointermove", e => {
-        if (!isDraggingDiagram) return;
-        diagramTransform.x = e.clientX - dragStart.x;
-        diagramTransform.y = e.clientY - dragStart.y;
-        updateDiagramTransform();
+        const p = pts.get(e.pointerId);
+        if (!p) return;
+        const dx = e.clientX - p.x, dy = e.clientY - p.y;
+        pts.set(e.pointerId, { x: e.clientX, y: e.clientY });
+        moved += Math.abs(dx) + Math.abs(dy);
+        if (pts.size === 1) {
+          diagramTransform.x += dx; diagramTransform.y += dy;
+          updateDiagramTransform();
+        } else if (pts.size === 2) {
+          const d2 = dist();
+          if (lastDist) zoomDiagram(diagramTransform.scale * (d2 / lastDist - 1));
+          lastDist = d2;
+        }
       });
-      stage.addEventListener("pointerup", () => { isDraggingDiagram = false; });
-      stage.addEventListener("pointercancel", () => { isDraggingDiagram = false; });
+      const end = e => {
+        if (!pts.delete(e.pointerId)) return;
+        if (!pts.size) {
+          stage.classList.remove("moving");
+          if (e.type === "pointerup" && moved < 8) stage.dgToggle();
+        }
+      };
+      stage.addEventListener("pointerup", end);
+      stage.addEventListener("pointercancel", end);
+      stage.addEventListener("wheel", e => { e.preventDefault(); zoomDiagram(e.deltaY < 0 ? 0.15 : -0.15); }, { passive: false });
+    }
+
+    function addDiagramLabels(stage) {
+      const card = stage.parentNode;
+      const btn = document.createElement("button");
+      btn.className = "btn-glass btn-primary dg-toggle";
+      const list = document.createElement("div");
+      list.className = "dg-list";
+      const set = open => {
+        card.classList.toggle("show-labels", open);
+        btn.textContent = open ? "إخفاء التأشيرات" : "👆 إظهار التأشيرات وتفاصيلها";
+      };
+      stage.querySelectorAll(".hotspot").forEach((h, i) => {
+        const m = (h.getAttribute("onclick") || "").match(/showHotspot\('(.*?)'\s*,\s*'(.*)'\)/);
+        const c = h.querySelectorAll("circle")[1] || h.querySelector("circle");
+        if (!m || !c) return;
+        h.removeAttribute("onclick");
+        c.setAttribute("r", 12);
+        const t = document.createElementNS("http://www.w3.org/2000/svg", "text");
+        t.setAttribute("class", "dg-num");
+        t.setAttribute("x", c.getAttribute("cx"));
+        t.setAttribute("y", +c.getAttribute("cy") + 5);
+        t.setAttribute("text-anchor", "middle");
+        t.textContent = i + 1;
+        h.appendChild(t);
+        const item = document.createElement("div");
+        item.className = "dg-item glass";
+        item.innerHTML = `<b>${i + 1}. ${m[1]}</b><p>${m[2]}</p>`;
+        const pick = () => {
+          set(true);
+          list.querySelectorAll(".dg-item").forEach(x => x.classList.toggle("on", x === item));
+        };
+        item.onclick = pick;
+        h.addEventListener("click", () => { pick(); item.scrollIntoView({ behavior: "smooth", block: "nearest" }); });
+        list.appendChild(item);
+      });
+      btn.onclick = () => set(!card.classList.contains("show-labels"));
+      stage.dgToggle = () => btn.onclick();
+      card.append(btn, list);
+      set(false);
     }
 
     function updateDiagramTransform() {
@@ -2566,7 +2682,7 @@
       vp.style.transform = `translate(${diagramTransform.x}px, ${diagramTransform.y}px) scale(${diagramTransform.scale}) rotate(${diagramTransform.rotate}deg)`;
     }
     function zoomDiagram(delta) {
-      diagramTransform.scale = Math.min(2.4, Math.max(0.55, +(diagramTransform.scale + delta).toFixed(2)));
+      diagramTransform.scale = Math.min(4, Math.max(0.55, diagramTransform.scale + delta));
       updateDiagramTransform();
     }
     function rotateDiagram(deg) {
@@ -2592,8 +2708,43 @@
        ===================================================================== */
     let activeQuiz = { chId: null, type: null, answers: {}, questions: [] };
 
+
+    const EXTRA_Q = {"1": [["عند دلك ساق زجاج بالحرير تصبح شحنة الزجاج:", "موجبة", "سالبة", "متعادلة", "موجبة وسالبة بالتساوي"], ["إذا تضاعف البعد بين شحنتين نقطيتين فإن القوة بينهما:", "تقل إلى الربع", "تقل إلى النصف", "تتضاعف", "لا تتغير"], ["وحدة المجال الكهربائي هي:", "N/C", "C/N", "N.C", "J/C"]], "2": [["الأقطاب المغناطيسية المتشابهة:", "تتنافر", "تتجاذب", "لا تتأثر", "تتعادل"], ["خطوط المجال المغناطيسي خارج المغناطيس تتجه:", "من القطب الشمالي إلى الجنوبي", "من القطب الجنوبي إلى الشمالي", "من الوسط إلى القطبين", "باتجاه واحد نحو الأرض"], ["المادة التي تنجذب بقوة إلى المغناطيس هي:", "الحديد", "النحاس", "الزجاج", "الخشب"]], "3": [["يقاس التيار الكهربائي بجهاز:", "الأميتر", "الفولطميتر", "الأوميتر", "الكشاف الكهربائي"], ["يربط الفولطميتر في الدائرة على:", "التوازي", "التوالي", "التوالي ثم التوازي", "أي طريقة دون فرق"], ["مقاومة 5Ω يمر فيها تيار 2A، فرق الجهد بين طرفيها:", "10 V", "2.5 V", "7 V", "0.4 V"]], "4": [["وحدة القوة الدافعة الكهربائية (emf) هي:", "الفولط", "الأمبير", "الأوم", "الواط"], ["عند ربط أعمدة متماثلة على التوالي بالاتجاه نفسه فإن emf الكلية:", "تساوي مجموعها", "تساوي emf عمود واحد", "تقل", "تساوي صفراً"], ["البطارية تحوّل الطاقة:", "الكيميائية إلى كهربائية", "الحركية إلى كيميائية", "الضوئية إلى حركية", "الحرارية إلى نووية"]], "5": [["القدرة الكهربائية تساوي:", "P = I × V", "P = V / I", "P = I / V", "P = V + I"], ["جهاز يعمل على 220V ويمر فيه 2A، قدرته:", "440 W", "110 W", "222 W", "880 W"], ["تقاس الطاقة المستهلكة في المنازل بوحدة:", "kWh", "kW", "V", "A"]], "6": [["مكتشف التأثير المغناطيسي للتيار الكهربائي هو:", "أورستد", "كولوم", "أوم", "نيوتن"], ["تزداد قوة المغناطيس الكهربائي عند:", "زيادة عدد لفات الملف", "تقليل التيار", "إخراج قلب الحديد", "فتح الدائرة"], ["يتولد تيار محتث في ملف عند:", "تغيّر المجال المغناطيسي خلاله", "ثبوت المغناطيس داخله", "فتح دائرة الملف", "وضعه بعيداً عن أي مجال"]], "7": [["تعمل المحولة الكهربائية على:", "التيار المتناوب", "التيار المستمر من بطارية", "الشحنات الساكنة", "أي تيار ثابت"], ["المحولة الرافعة للفولطية يكون فيها:", "لفات الثانوي أكثر من الابتدائي", "لفات الثانوي أقل من الابتدائي", "اللفات متساوية", "لا يوجد ملف ثانوي"], ["محولة: N1=100 و N2=500 و V1=20V، فإن V2:", "100 V", "4 V", "20 V", "500 V"]], "8": [["أي مما يأتي مصدر طاقة متجدد؟", "الرياح", "النفط", "الفحم", "الغاز الطبيعي"], ["الخلية الشمسية تحوّل:", "الضوء إلى كهرباء", "الكهرباء إلى ضوء", "الحركة إلى كهرباء", "الحرارة إلى حركة"], ["الطاقة المستخرجة من حرارة باطن الأرض هي:", "الطاقة الحرارية الجوفية", "طاقة المد والجزر", "طاقة الكتلة الحيوية", "الطاقة الشمسية"]], "9": [["طبقة الجو القريبة من الأرض وتحدث فيها معظم ظواهر الطقس:", "التروبوسفير", "الستراتوسفير", "الأيونوسفير", "الإكسوسفير"], ["طبقة الأوزون تقع في:", "الستراتوسفير", "التروبوسفير", "الإكسوسفير", "باطن الأرض"], ["الطبقة التي تعكس بعض موجات الراديو:", "الأيونوسفير", "التروبوسفير", "الستراتوسفير", "القشرة الأرضية"]]};
+    CHAPTERS.forEach(ch => (EXTRA_Q[ch.id] || []).forEach(([q, ...opts]) =>
+      ch.quiz.push({ q, opts, ans: 0, exp: "الجواب الصحيح: " + opts[0] })));
+    const WHY = [["الحرير يسحب إلكترونات من الزجاج فيصبح عدد البروتونات أكبر.", "القوة تتناسب عكسياً مع مربع البعد: 1 ÷ 2² = الربع.", "المجال قوة على وحدة الشحنة (E = F/q) أي نيوتن لكل كولوم."], ["المغناطيس يدفع القطب المشابه له ويجذب المخالف.", "خطوط المجال تخرج من الشمالي وتدخل الجنوبي خارج المغناطيس، وتكمل بالعكس داخله.", "الحديد مادة فيرومغناطيسية تتمغنط بسهولة، بخلاف النحاس والزجاج والخشب."], ["الأميتر يربط على التوالي ليمر فيه التيار المراد قياسه.", "التوازي يجعل طرفي الجهاز عند طرفي الحمل فيقيس فرق الجهد بينهما.", "قانون أوم: V = I × R = 2 × 5 = 10 V."], ["القوة الدافعة طاقة لكل كولوم، ووحدتها J/C أي الفولط.", "على التوالي تتجمع القوى الدافعة لأن الشحنة تمر في كل عمود.", "التفاعلات الكيميائية داخل البطارية تنتج الطاقة الكهربائية."], ["القدرة هي حاصل ضرب التيار في فرق الجهد.", "P = I × V = 2 × 220 = 440 W.", "الطاقة = القدرة × الزمن، فوحدتها كيلوواط في ساعة."], ["أورستد لاحظ انحراف إبرة البوصلة قرب سلك يمر فيه تيار.", "كل لفة تضيف إلى المجال، فزيادة اللفات تقويه.", "الحث يحتاج إلى تغير في المجال المغناطيسي، والثبوت لا يولد تياراً."], ["المحولة تعتمد على مجال متغير، والتيار المستمر الثابت لا يغير المجال.", "V2/V1 = N2/N1، فزيادة لفات الثانوي ترفع الفولطية.", "V2 = V1 × N2/N1 = 20 × 500/100 = 100 V."], ["الرياح تتجدد طبيعياً، أما النفط والفحم والغاز فتنفد.", "الخلية الشمسية من أشباه الموصلات تولد تياراً عند سقوط الضوء عليها.", "كلمة الجوفية تعني باطن الأرض."], ["التروبوسفير أقرب طبقة وفيها معظم بخار الماء، لذلك يحدث فيها الطقس.", "الأوزون يتركز في الستراتوسفير ويمتص معظم الأشعة فوق البنفسجية الضارة.", "الأيونوسفير يحتوي على أيونات تعكس بعض موجات الراديو إلى الأرض."]];
+    CHAPTERS.forEach(ch => ch.quiz.slice(-3).forEach((q, i) => q.exp = WHY[ch.id - 1][i]));
+    const MIXED = [["1", "E", "علّل: يتعادل الكشاف المشحون عند لمس قرصه باليد.", "لأن شحنته تتسرب إلى الأرض عبر جسم الإنسان الموصل.", ""], ["2", "T", "عند تقسيم مغناطيس إلى نصفين نحصل على قطب شمالي منفرد وآخر جنوبي منفرد.", "خطأ", "كل قطعة تصبح مغناطيساً بقطبين."], ["2", "D", "عرّف المجال المغناطيسي.", "الحيز المحيط بالمغناطيس والذي يظهر فيه تأثير القوة المغناطيسية.", ""], ["2", "F", "المنطقتان اللتان تتركز فيهما قوة المغناطيس هما ........", "القطبان", ""], ["3", "P", "يمر تيار 3A في مقاومة 4Ω. احسب فرق الجهد.", "V = I × R = 3 × 4 = 12 V", ""], ["3", "T", "يربط الأميتر على التوازي في الدائرة.", "خطأ", "يربط على التوالي ليمر فيه التيار المراد قياسه."], ["3", "D", "عرّف التيار الكهربائي.", "مقدار الشحنة المارة خلال مقطع الموصل في وحدة الزمن (I = q / t).", ""], ["4", "D", "عرّف القوة الدافعة الكهربائية.", "الطاقة التي يمنحها المصدر لكل وحدة شحنة.", ""], ["4", "T", "وحدة القوة الدافعة الكهربائية هي الأمبير.", "خطأ", "وحدتها الفولط."], ["4", "F", "في العمود الكهربائي تتحول الطاقة ........ إلى طاقة كهربائية.", "الكيميائية", ""], ["4", "P", "ثلاثة أعمدة متماثلة على التوالي، emf لكل منها 1.5V. احسب emf الكلية.", "emf = 3 × 1.5 = 4.5 V", ""], ["4", "E", "علّل: تربط الأعمدة على التوالي في بعض الأجهزة.", "للحصول على قوة دافعة كهربائية أكبر.", ""], ["5", "P", "مصباح قدرته 100W يعمل 5 ساعات. احسب الطاقة بوحدة kWh.", "E = P × t = 0.1 kW × 5 h = 0.5 kWh", ""], ["5", "P", "سخان قدرته 1100W يعمل على 220V. احسب التيار.", "I = P / V = 1100 / 220 = 5 A", ""], ["5", "T", "وحدة القدرة الكهربائية هي الجول.", "خطأ", "وحدتها الواط، أما الجول فوحدة الطاقة."], ["5", "F", "الواط يساوي جول لكل ........", "ثانية", ""], ["5", "E", "علّل: يوضع المنصهر (الفيوز) في الدوائر المنزلية.", "لينصهر ويقطع الدائرة عند زيادة التيار فيحمي الأجهزة من التلف والحريق.", ""], ["6", "D", "عرّف الحث الكهرومغناطيسي.", "توليد تيار محتث في دائرة مقفلة نتيجة تغير المجال المغناطيسي خلالها.", ""], ["6", "T", "يتولد حول السلك الذي يمر فيه تيار مجال مغناطيسي.", "صح", "وهذا هو التأثير المغناطيسي للتيار."], ["6", "F", "الجهاز الذي يحول الطاقة الحركية إلى كهربائية يسمى ........", "المولد الكهربائي", ""], ["6", "E", "علّل: يوضع قلب من الحديد المطاوع داخل ملف المغناطيس الكهربائي.", "لأنه يقوي المجال ويفقد مغناطيسيته بسرعة عند قطع التيار.", ""], ["6", "F", "الجهاز الذي يحول الطاقة الكهربائية إلى حركية يسمى ........", "المحرك الكهربائي", ""], ["7", "E", "علّل: لا تعمل المحولة على التيار المستمر الثابت.", "لأنه لا يولد مجالاً مغناطيسياً متغيراً فلا يحدث حث في الملف الثانوي.", ""], ["7", "T", "المحولة الخافضة يكون عدد لفات ملفها الثانوي أقل من الابتدائي.", "صح", "لأن الفولطية تتناسب مع عدد اللفات."], ["7", "P", "محولة N1=1000 و N2=50 و V1=220V. احسب V2.", "V2 = V1 × N2 / N1 = 220 × 50 / 1000 = 11 V", ""], ["7", "F", "تعمل المحولة على ظاهرة الحث ........", "الكهرومغناطيسي", ""], ["7", "E", "علّل: يصنع قلب المحولة من صفائح معزولة.", "لتقليل التيارات الدوامة وبالتالي تقليل الضياع بشكل حرارة.", ""], ["8", "D", "عرّف مصادر الطاقة المتجددة.", "مصادر تتجدد طبيعياً ولا تنفد بالاستعمال، كالشمس والرياح.", ""], ["8", "T", "الفحم من مصادر الطاقة المتجددة.", "خطأ", "تكوّنه يستغرق ملايين السنين فهو ينفد."], ["8", "F", "يولد التوربين الكهرباء من حركة الهواء في مزارع ........", "الرياح", ""], ["8", "E", "علّل: يفضل استعمال الطاقة الشمسية.", "لأنها متجددة ولا تنتج غازات ملوثة أثناء التشغيل.", ""], ["8", "D", "ما المقصود بالوقود الأحفوري؟", "وقود تكوّن من بقايا كائنات حية عبر ملايين السنين، كالنفط والفحم والغاز.", ""], ["9", "T", "طبقة الأوزون تقع في الستراتوسفير.", "صح", "وتمتص معظم الأشعة فوق البنفسجية."], ["9", "F", "الطبقة التي تعكس بعض موجات الراديو هي ........", "الأيونوسفير", ""], ["9", "D", "عرّف الغلاف الجوي.", "غلاف من الغازات يحيط بالأرض ويبقى حولها بفعل الجاذبية.", ""], ["9", "E", "علّل: تستعمل الأقمار الصناعية في الاتصالات البعيدة.", "لأنها تستقبل الإشارات وتعيد إرسالها إلى مناطق واسعة متباعدة.", ""], ["9", "E", "علّل: طبقة الأوزون مهمة للحياة.", "لأنها تحمي الكائنات من معظم الأشعة فوق البنفسجية الضارة.", ""]];
+    const TAG = { T: "صح أو خطأ", F: "أكمل الفراغ", E: "تعليل", P: "مسألة", D: "تعريف" };
+    MIXED.forEach(([id, t, q, a, why]) => {
+      const tf = t === "T";
+      CHAPTERS.find(c => c.id == id).quiz.push({
+        q: `(${TAG[t]}) ${q}`, fixed: true, open: !tf,
+        opts: tf ? ["صح", "خطأ"] : ["أجبت صح", "أخطأت"],
+        ans: tf && a === "خطأ" ? 1 : 0,
+        exp: tf ? why : "الإجابة النموذجية: " + a
+      });
+    });
+    function reveal(i) {
+      const card = document.getElementById(`qcard_${i}`);
+      card.classList.add("revealed");
+      card.querySelector(".model").textContent = activeQuiz.questions[i].exp;
+    }
+    function shuffleOptions(qs) {
+      qs.forEach(q => {
+        if (q.fixed) return;
+        const right = q.opts[q.ans];
+        for (let i = q.opts.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [q.opts[i], q.opts[j]] = [q.opts[j], q.opts[i]];
+        }
+        q.ans = q.opts.indexOf(right);
+      });
+    }
+
     function renderQuizTab(ch, container, type) {
       const qs = type === "quiz" ? ch.quiz : ch.ministerial;
+      shuffleOptions(qs);
       const key = `ch${ch.id}_${type === 'quiz' ? 'quiz' : 'min'}`;
       const best = state.scores[key];
       activeQuiz = { chId: ch.id, type, answers: {}, questions: qs };
@@ -2621,10 +2772,13 @@
         ${qs.map((q, idx) => `
           <div class="question-card glass" id="qcard_${idx}">
             <div class="question-text">${idx + 1}. ${q.q}</div>
-            <div class="options-list">
+            ${q.open ? `<textarea class="answer-box" rows="2" placeholder="اكتب إجابتك هنا"></textarea>
+              <button class="btn-glass show-model" onclick="reveal(${idx})">أظهر الإجابة النموذجية</button>
+              <p class="model"></p>` : ''}
+            <div class="options-list ${q.open ? 'self' : ''}">
               ${q.opts.map((opt, oIdx) => `
                 <button class="option-btn" onclick="answerQuestion(${idx}, ${oIdx}, this)">
-                  <span style="opacity:0.65;">${['أ', 'ب', 'ج', 'د'][oIdx]}.</span>
+                  <span style="opacity:0.65;">${q.fixed ? '' : ['أ', 'ب', 'ج', 'د'][oIdx] + '.'}</span>
                   <span>${opt}</span>
                 </button>
               `).join("")}
@@ -2650,7 +2804,9 @@
 
       const fb = document.getElementById(`qfb_${qIdx}`);
       fb.className = `q-feedback show ${isCorrect ? 'ok' : 'err'}`;
-      fb.innerHTML = `${isCorrect ? '✓ إجابة صحيحة!' : '✕ إجابة خاطئة.'} ${q.exp}`;
+      activeQuiz.picks = activeQuiz.picks || {}; activeQuiz.picks[qIdx] = oIdx;
+      fb.innerHTML = q.open ? `<b>${isCorrect ? '✓ أحسنت' : '✕ راجعها'}</b><div>${q.exp}</div>` : isCorrect ? `<b>✓ إجابة صحيحة</b><div>السبب: ${q.exp}</div>`
+        : `<b>✕ إجابة خاطئة</b><div>اخترت: ${q.opts[oIdx]}</div><div>الصحيح: ${q.opts[q.ans]}</div><div>لماذا اختيارك خطأ؟ لأن الصواب: ${q.exp}</div>`;
 
       const answered = Object.keys(activeQuiz.answers).length;
       const total = activeQuiz.questions.length;
@@ -2671,7 +2827,12 @@
             <div class="score-circle">${score}/${total}<small>${pct}%</small></div>
             <h3>${pct >= 80 ? 'أداء ممتاز يا بطل! 🎉' : 'محاولة جيدة، راجع الملاحظات وحاول مجدداً 💪'}</h3>
             <p style="color:var(--text-secondary);font-size:0.9rem;margin-top:4px;">تم حفظ نتيجتك تلقائياً في سجل التقدم.</p>
+            <p>✅ صحيحة: ${score} &nbsp; ❌ خاطئة: ${total - score}</p>
           </div>
+          ${activeQuiz.questions.map((x, i) => activeQuiz.answers[i] ? '' : `
+            <div class="review glass"><b>السؤال ${i + 1}: ${x.q}</b>
+              ${x.open ? '' : `<div>❌ إجابتك: ${x.opts[activeQuiz.picks[i]]}</div><div>✅ الصحيحة: ${x.opts[x.ans]}</div>`}
+              <div>💡 السبب: ${x.exp}</div></div>`).join("")}
         `;
         document.getElementById("quizScoreBanner").scrollIntoView({ behavior: "smooth", block: "center" });
       }
