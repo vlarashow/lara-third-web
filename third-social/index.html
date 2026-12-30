@@ -1,1 +1,1406 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>ملزمة لارا - اجتماعيات ثالث متوسط</title><link rel="preconnect" href="https://fonts.googleapis.com" /><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin /><link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" /><style>
+    /* =====================================================================
+       ملزمة لارا - نظام التصميم الزجاجي (iOS Glassmorphism Design System)
+       ===================================================================== */
+    :root {
+      /* Light Glass Mode */
+      --bg-base: #eef2ff;
+      --bg-blob-1: rgba(56, 189, 248, 0.45);
+      --bg-blob-2: rgba(167, 139, 250, 0.45);
+      --bg-blob-3: rgba(244, 114, 182, 0.35);
+      --bg-blob-4: rgba(52, 211, 153, 0.35);
 
+      --glass-bg: rgba(255, 255, 255, 0.62);
+      --glass-bg-strong: rgba(255, 255, 255, 0.82);
+      --glass-bg-subtle: rgba(255, 255, 255, 0.38);
+      --glass-border: rgba(255, 255, 255, 0.78);
+      --glass-shadow: 0 12px 36px rgba(31, 38, 135, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+      --glass-shadow-sm: 0 6px 20px rgba(31, 38, 135, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.85);
+
+      --text-primary: #0f172a;
+      --text-secondary: #334155;
+      --text-muted: #64748b;
+
+      --accent: #0284c7;
+      --accent-2: #6366f1;
+      --accent-glow: rgba(14, 165, 233, 0.35);
+      --success: #059669;
+      --success-bg: rgba(16, 185, 129, 0.15);
+      --danger: #dc2626;
+      --danger-bg: rgba(239, 68, 68, 0.14);
+      --warning: #d97706;
+      --warning-bg: rgba(245, 158, 11, 0.16);
+
+      --radius-lg: 24px;
+      --radius-md: 18px;
+      --radius-sm: 12px;
+      --radius-pill: 999px;
+
+      --header-h: 72px;
+      --bottom-nav-h: 74px;
+      --transition: 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    [data-theme="dark"] {
+      --bg-base: #070b19;
+      --bg-blob-1: rgba(14, 165, 233, 0.25);
+      --bg-blob-2: rgba(139, 92, 246, 0.26);
+      --bg-blob-3: rgba(236, 72, 153, 0.2);
+      --bg-blob-4: rgba(16, 185, 129, 0.18);
+
+      --glass-bg: rgba(15, 23, 42, 0.58);
+      --glass-bg-strong: rgba(15, 23, 42, 0.86);
+      --glass-bg-subtle: rgba(30, 41, 59, 0.42);
+      --glass-border: rgba(255, 255, 255, 0.14);
+      --glass-shadow: 0 16px 42px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+      --glass-shadow-sm: 0 8px 24px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+
+      --text-primary: #f8fafc;
+      --text-secondary: #cbd5e1;
+      --text-muted: #94a3b8;
+
+      --accent: #38bdf8;
+      --accent-2: #818cf8;
+      --accent-glow: rgba(56, 189, 248, 0.32);
+      --success: #34d399;
+      --success-bg: rgba(16, 185, 129, 0.2);
+      --danger: #f87171;
+      --danger-bg: rgba(239, 68, 68, 0.2);
+      --warning: #fbbf24;
+      --warning-bg: rgba(245, 158, 11, 0.2);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-family: 'Cairo', system-ui, -apple-system, sans-serif;
+    }
+
+    body {
+      background-color: var(--bg-base);
+      color: var(--text-primary);
+      min-height: 100vh;
+      overflow-x: hidden;
+      transition: background-color 0.4s ease, color 0.4s ease;
+      line-height: 1.7;
+    }
+
+    /* Animated Ambient Background Blobs */
+    .ambient-bg {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      overflow: hidden;
+      pointer-events: none;
+    }
+    .blob {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(72px);
+      animation: floatBlob 18s infinite alternate ease-in-out;
+      will-change: transform;
+    }
+    .blob-1 { width: 42vw; height: 42vw; min-width: 280px; min-height: 280px; top: -10%; right: -8%; background: var(--bg-blob-1); }
+    .blob-2 { width: 38vw; height: 38vw; min-width: 260px; min-height: 260px; bottom: -10%; left: -6%; background: var(--bg-blob-2); animation-delay: -5s; }
+    .blob-3 { width: 30vw; height: 30vw; min-width: 220px; min-height: 220px; top: 38%; left: 32%; background: var(--bg-blob-3); animation-delay: -9s; }
+    .blob-4 { width: 28vw; height: 28vw; min-width: 200px; min-height: 200px; bottom: 20%; right: 15%; background: var(--bg-blob-4); animation-delay: -13s; }
+
+    @keyframes floatBlob {
+      0% { transform: translate(0, 0) scale(1); }
+      50% { transform: translate(28px, -24px) scale(1.08); }
+      100% { transform: translate(-22px, 26px) scale(0.95); }
+    }
+
+    /* Glass Utility Classes */
+    .glass {
+      background: var(--glass-bg);
+      backdrop-filter: blur(22px) saturate(165%);
+      -webkit-backdrop-filter: blur(22px) saturate(165%);
+      border: 1px solid var(--glass-border);
+      box-shadow: var(--glass-shadow);
+    }
+    .glass-strong {
+      background: var(--glass-bg-strong);
+      backdrop-filter: blur(28px) saturate(180%);
+      -webkit-backdrop-filter: blur(28px) saturate(180%);
+      border: 1px solid var(--glass-border);
+      box-shadow: var(--glass-shadow);
+    }
+    .glass-subtle {
+      background: var(--glass-bg-subtle);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid var(--glass-border);
+      box-shadow: var(--glass-shadow-sm);
+    }
+
+    /* iOS Style Glass Buttons */
+    .btn-glass {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 0.9rem;
+      color: var(--text-primary);
+      background: var(--glass-bg);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid var(--glass-border);
+      box-shadow: var(--glass-shadow-sm);
+      border-radius: var(--radius-pill);
+      padding: 9px 18px;
+      cursor: pointer;
+      transition: transform var(--transition), box-shadow var(--transition), background var(--transition), border-color var(--transition);
+      user-select: none;
+    }
+    .btn-glass:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 26px rgba(14, 165, 233, 0.2), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+      border-color: var(--accent);
+    }
+    .btn-glass:active { transform: scale(0.96); }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      box-shadow: 0 8px 24px var(--accent-glow), inset 0 1px 0 rgba(255, 255, 255, 0.4);
+    }
+    .btn-primary:hover {
+      color: #fff;
+      box-shadow: 0 12px 30px var(--accent-glow), inset 0 1px 0 rgba(255, 255, 255, 0.5);
+    }
+
+    .btn-icon {
+      width: 42px;
+      height: 42px;
+      padding: 0;
+      border-radius: 50%;
+    }
+
+    /* Floating Top Header */
+    .top-header {
+      position: fixed;
+      top: 12px;
+      left: 12px;
+      right: 12px;
+      height: var(--header-h);
+      border-radius: var(--radius-lg);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 18px;
+      z-index: 100;
+      gap: 12px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      cursor: pointer;
+      min-width: 0;
+    }
+    .brand-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      font-size: 1.35rem;
+      box-shadow: 0 6px 18px var(--accent-glow);
+      flex-shrink: 0;
+    }
+    .brand-text { min-width: 0; }
+    .brand-title {
+      font-size: 1.05rem;
+      font-weight: 800;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      line-height: 1.25;
+    }
+    .brand-subtitle {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      font-weight: 600;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+    .search-trigger-label { display: none; }
+    @media (min-width: 640px) {
+      .search-trigger-label { display: inline; }
+    }
+
+    /* Main Layout Container */
+    .app-layout {
+      padding: calc(var(--header-h) + 30px) 16px calc(var(--bottom-nav-h) + 34px);
+      max-width: 1280px;
+      margin: 0 auto;
+    }
+
+    @media (min-width: 1024px) {
+      .app-layout {
+        display: grid;
+        grid-template-columns: 290px minmax(0, 1fr);
+        gap: 24px;
+        padding-bottom: 40px;
+      }
+    }
+
+    /* Desktop Sidebar */
+    .sidebar {
+      display: none;
+    }
+    @media (min-width: 1024px) {
+      .sidebar {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+        position: sticky;
+        top: calc(var(--header-h) + 28px);
+        max-height: calc(100vh - var(--header-h) - 50px);
+        overflow-y: auto;
+        padding: 16px;
+        border-radius: var(--radius-lg);
+      }
+    }
+    .sidebar::-webkit-scrollbar { width: 5px; }
+    .sidebar::-webkit-scrollbar-thumb { background: var(--glass-border); border-radius: 10px; }
+
+    .sidebar-title {
+      font-size: 0.85rem;
+      font-weight: 800;
+      color: var(--text-muted);
+      padding: 0 8px 6px;
+      border-bottom: 1px solid var(--glass-border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .chapter-nav-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      width: 100%;
+      text-align: right;
+      padding: 11px 12px;
+      border-radius: var(--radius-md);
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--text-secondary);
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 0.88rem;
+      cursor: pointer;
+      transition: all var(--transition);
+    }
+    .chapter-nav-item:hover {
+      background: var(--glass-bg-subtle);
+      border-color: var(--glass-border);
+      color: var(--text-primary);
+    }
+    .chapter-nav-item.active {
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #fff;
+      box-shadow: 0 8px 20px var(--accent-glow);
+    }
+    .ch-num-badge {
+      width: 28px;
+      height: 28px;
+      border-radius: 10px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(255, 255, 255, 0.25);
+      font-size: 0.8rem;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+    .chapter-nav-item:not(.active) .ch-num-badge {
+      background: var(--glass-bg-subtle);
+      border: 1px solid var(--glass-border);
+      color: var(--accent);
+    }
+    .nav-score-dot {
+      margin-right: auto;
+      font-size: 0.7rem;
+      padding: 2px 7px;
+      border-radius: var(--radius-pill);
+      background: var(--success-bg);
+      color: var(--success);
+      font-weight: 800;
+    }
+    .chapter-nav-item.active .nav-score-dot {
+      background: rgba(255, 255, 255, 0.25);
+      color: #fff;
+    }
+
+    /* Mobile Bottom Glass Nav */
+    .bottom-nav {
+      position: fixed;
+      bottom: 12px;
+      left: 12px;
+      right: 12px;
+      height: var(--bottom-nav-h);
+      border-radius: var(--radius-lg);
+      display: flex;
+      align-items: center;
+      justify-content: space-around;
+      z-index: 100;
+      padding: 6px;
+    }
+    @media (min-width: 1024px) {
+      .bottom-nav { display: none; }
+    }
+    .bottom-nav-btn {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      height: 100%;
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-family: inherit;
+      font-size: 0.72rem;
+      font-weight: 700;
+      border-radius: var(--radius-md);
+      cursor: pointer;
+      transition: all var(--transition);
+    }
+    .bottom-nav-btn.active {
+      color: var(--accent);
+      background: var(--glass-bg-subtle);
+    }
+    .bottom-nav-btn span.ico { font-size: 1.25rem; line-height: 1; }
+
+    /* Hero / Home View */
+    .hero-card {
+      border-radius: var(--radius-lg);
+      padding: 28px 24px;
+      margin-bottom: 22px;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 14px;
+      border-radius: var(--radius-pill);
+      background: var(--glass-bg-subtle);
+      border: 1px solid var(--glass-border);
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--accent);
+      margin-bottom: 12px;
+    }
+    .hero-title {
+      font-size: clamp(1.45rem, 3.2vw, 2.2rem);
+      font-weight: 900;
+      line-height: 1.3;
+      margin-bottom: 10px;
+    }
+    .hero-title span {
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .hero-desc {
+      color: var(--text-secondary);
+      font-size: 0.96rem;
+      max-width: 720px;
+      margin-bottom: 18px;
+    }
+    .hero-stats {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .stat-pill {
+      padding: 8px 16px;
+      border-radius: var(--radius-pill);
+      font-size: 0.82rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    /* Chapters Grid */
+    .chapters-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 16px;
+    }
+    .ch-card {
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      cursor: pointer;
+      transition: transform var(--transition), box-shadow var(--transition), border-color var(--transition);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      position: relative;
+      overflow: hidden;
+    }
+    .ch-card:hover {
+      transform: translateY(-5px);
+      border-color: var(--accent);
+      box-shadow: 0 18px 40px rgba(14, 165, 233, 0.2);
+    }
+    .ch-card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .ch-card-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+      background: linear-gradient(135deg, rgba(14,165,233,0.18), rgba(99,102,241,0.18));
+      border: 1px solid var(--glass-border);
+    }
+    .ch-card-tag {
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: var(--radius-pill);
+      background: var(--glass-bg-subtle);
+      border: 1px solid var(--glass-border);
+      color: var(--text-muted);
+    }
+    .ch-card-tag.done {
+      background: var(--success-bg);
+      color: var(--success);
+      border-color: transparent;
+    }
+    .ch-card h3 {
+      font-size: 1.08rem;
+      font-weight: 800;
+    }
+    .ch-card p {
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+      flex: 1;
+    }
+    .ch-card-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      font-weight: 700;
+      padding-top: 8px;
+      border-top: 1px solid var(--glass-border);
+    }
+
+    /* Chapter Detail View */
+    .ch-header {
+      border-radius: var(--radius-lg);
+      padding: 22px;
+      margin-bottom: 18px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+    .ch-header-info {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .ch-header-icon {
+      width: 56px;
+      height: 56px;
+      border-radius: 18px;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #fff;
+      font-size: 1.8rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 8px 22px var(--accent-glow);
+      flex-shrink: 0;
+    }
+    .ch-header h2 {
+      font-size: 1.35rem;
+      font-weight: 900;
+      line-height: 1.3;
+    }
+    .ch-header p {
+      font-size: 0.86rem;
+      color: var(--text-secondary);
+    }
+
+    /* Chapter Tabs (iOS Segmented Glass Control) */
+    .tabs-bar {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding: 8px;
+      border-radius: var(--radius-pill);
+      margin-bottom: 20px;
+      scrollbar-width: none;
+    }
+    .tabs-bar::-webkit-scrollbar { display: none; }
+    .tab-btn {
+      flex-shrink: 0;
+      padding: 9px 18px;
+      border-radius: var(--radius-pill);
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--text-secondary);
+      font-family: inherit;
+      font-size: 0.86rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all var(--transition);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .tab-btn:hover { color: var(--text-primary); }
+    .tab-btn.active {
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #fff;
+      box-shadow: 0 6px 18px var(--accent-glow);
+    }
+
+    /* Content Cards */
+    .section-title {
+      font-size: 1.1rem;
+      font-weight: 800;
+      margin: 18px 0 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .cards-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .info-card {
+      border-radius: var(--radius-md);
+      padding: 18px;
+      transition: transform var(--transition), border-color var(--transition);
+    }
+    .info-card.highlight-pulse {
+      animation: highlightPulse 2s ease;
+    }
+    @keyframes highlightPulse {
+      0%, 100% { border-color: var(--glass-border); box-shadow: var(--glass-shadow); }
+      50% { border-color: var(--accent); box-shadow: 0 0 0 4px var(--accent-glow); }
+    }
+    .info-card-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 8px;
+      flex-wrap: wrap;
+    }
+    .card-badge {
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 3px 10px;
+      border-radius: var(--radius-pill);
+      background: rgba(14, 165, 233, 0.14);
+      color: var(--accent);
+    }
+    .card-badge.purple { background: rgba(99, 102, 241, 0.14); color: var(--accent-2); }
+    .card-badge.amber { background: var(--warning-bg); color: var(--warning); }
+    .card-badge.green { background: var(--success-bg); color: var(--success); }
+
+    .info-card h4 {
+      font-size: 1.02rem;
+      font-weight: 800;
+      color: var(--text-primary);
+    }
+    .info-card .card-body {
+      font-size: 0.94rem;
+      color: var(--text-secondary);
+      line-height: 1.8;
+    }
+    .formula-box {
+      direction: ltr;
+      text-align: center;
+      font-family: 'Cairo', monospace;
+      font-size: 1.2rem;
+      font-weight: 800;
+      padding: 14px;
+      margin: 10px 0;
+      border-radius: var(--radius-sm);
+      background: var(--glass-bg-subtle);
+      border: 1px dashed var(--accent);
+      color: var(--accent);
+      letter-spacing: 0.5px;
+    }
+
+    /* Simple Explanation Expandable Box */
+    .simple-btn {
+      margin-top: 12px;
+      font-size: 0.82rem;
+      padding: 6px 14px;
+    }
+    .simple-box {
+      display: none;
+      margin-top: 12px;
+      padding: 14px;
+      border-radius: var(--radius-sm);
+      background: rgba(16, 185, 129, 0.1);
+      border: 1px solid rgba(16, 185, 129, 0.3);
+      font-size: 0.9rem;
+      color: var(--text-primary);
+      animation: fadeSlide 0.3s ease;
+    }
+    .simple-box.open { display: block; }
+    .simple-box strong { color: var(--success); }
+
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(-6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Comparison Table */
+    .table-wrap {
+      overflow-x: auto;
+      border-radius: var(--radius-md);
+    }
+    table.glass-table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 460px;
+      font-size: 0.9rem;
+    }
+    table.glass-table th, table.glass-table td {
+      padding: 12px 14px;
+      text-align: right;
+      border-bottom: 1px solid var(--glass-border);
+    }
+    table.glass-table th {
+      background: rgba(14, 165, 233, 0.12);
+      color: var(--accent);
+      font-weight: 800;
+    }
+    table.glass-table tr:last-child td { border-bottom: none; }
+
+    /* Interactive SVG Diagram Engine */
+    .diagram-card {
+      border-radius: var(--radius-lg);
+      padding: 18px;
+      margin-bottom: 18px;
+    }
+    .diagram-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    .diagram-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .diagram-controls .btn-glass {
+      padding: 6px 12px;
+      font-size: 0.82rem;
+    }
+    .diagram-stage {
+      position: relative;
+      width: 100%;
+      height: 360px;
+      border-radius: var(--radius-md);
+      background: var(--glass-bg-subtle);
+      border: 1px solid var(--glass-border);
+      overflow: hidden;
+      cursor: grab;
+      touch-action: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .diagram-stage:active { cursor: grabbing; }
+    .diagram-viewport {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transform-origin: center center;
+      transition: transform 0.12s ease-out;
+    }
+    .diagram-viewport svg {
+      width: 100%;
+      height: 100%;
+      max-width: 560px;
+      max-height: 340px;
+      overflow: visible;
+    }
+    .hotspot {
+      cursor: pointer;
+    }
+    .hotspot-pulse {
+      animation: pulseRing 2s infinite;
+      transform-origin: center;
+    }
+    @keyframes pulseRing {
+      0% { opacity: 0.8; }
+      50% { opacity: 0.25; }
+      100% { opacity: 0.8; }
+    }
+    .diagram-popover {
+      position: absolute;
+      bottom: 12px;
+      left: 12px;
+      right: 12px;
+      padding: 12px 16px;
+      border-radius: var(--radius-md);
+      display: none;
+      z-index: 10;
+      animation: fadeSlide 0.25s ease;
+    }
+    .diagram-popover.open { display: block; }
+    .diagram-popover-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 4px;
+    }
+    .diagram-popover-head strong { color: var(--accent); font-size: 0.96rem; }
+    .diagram-popover p { font-size: 0.86rem; color: var(--text-secondary); }
+
+    /* Quiz & Ministerial Questions UI */
+    .quiz-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 14px 18px;
+      border-radius: var(--radius-md);
+      margin-bottom: 16px;
+    }
+    .timer-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 14px;
+      border-radius: var(--radius-pill);
+      background: var(--warning-bg);
+      color: var(--warning);
+      font-weight: 800;
+      font-size: 0.9rem;
+      direction: ltr;
+    }
+    .timer-pill.danger { background: var(--danger-bg); color: var(--danger); }
+    .progress-bar-wrap {
+      width: 100%;
+      height: 8px;
+      background: var(--glass-bg-subtle);
+      border-radius: var(--radius-pill);
+      overflow: hidden;
+      margin-bottom: 16px;
+    }
+    .progress-bar-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--accent), var(--accent-2));
+      border-radius: var(--radius-pill);
+      transition: width 0.35s ease;
+    }
+    .question-card {
+      border-radius: var(--radius-md);
+      padding: 20px;
+      margin-bottom: 16px;
+    }
+    .question-text {
+      font-size: 1.02rem;
+      font-weight: 800;
+      margin-bottom: 14px;
+    }
+    .options-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .option-btn {
+      width: 100%;
+      text-align: right;
+      padding: 12px 16px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--glass-border);
+      background: var(--glass-bg-subtle);
+      color: var(--text-primary);
+      font-family: inherit;
+      font-size: 0.92rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all var(--transition);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .option-btn:hover:not(:disabled) {
+      border-color: var(--accent);
+      background: rgba(14, 165, 233, 0.1);
+    }
+    .option-btn.correct {
+      background: var(--success-bg);
+      border-color: var(--success);
+      color: var(--success);
+    }
+    .option-btn.wrong {
+      background: var(--danger-bg);
+      border-color: var(--danger);
+      color: var(--danger);
+    }
+    .q-feedback {
+      margin-top: 12px;
+      padding: 10px 14px;
+      border-radius: var(--radius-sm);
+      font-size: 0.88rem;
+      font-weight: 600;
+      display: none;
+    }
+    .q-feedback.show { display: block; }
+    .q-feedback.ok { background: var(--success-bg); color: var(--success); }
+    .q-feedback.err { background: var(--danger-bg); color: var(--danger); }
+
+    /* Modals (Search, Calculator, Mobile Chapters Drawer) */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(7, 11, 25, 0.55);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      z-index: 200;
+      display: none;
+      align-items: flex-start;
+      justify-content: center;
+      padding: 24px 14px;
+      overflow-y: auto;
+    }
+    .modal-overlay.open { display: flex; }
+    .modal-box {
+      width: 100%;
+      max-width: 720px;
+      border-radius: var(--radius-lg);
+      padding: 22px;
+      margin-top: 20px;
+      animation: fadeSlide 0.25s ease;
+      max-height: calc(100vh - 70px);
+      display: flex;
+      flex-direction: column;
+    }
+    .modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--glass-border);
+    }
+    .modal-head h3 { font-size: 1.15rem; font-weight: 900; display: flex; align-items: center; gap: 8px; }
+    .modal-body {
+      overflow-y: auto;
+      flex: 1;
+      padding-left: 4px;
+    }
+
+    /* Search Input */
+    .search-input-wrap {
+      position: relative;
+      margin-bottom: 14px;
+    }
+    .search-input {
+      width: 100%;
+      padding: 13px 44px 13px 16px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--glass-border);
+      background: var(--glass-bg-subtle);
+      color: var(--text-primary);
+      font-family: inherit;
+      font-size: 0.96rem;
+      font-weight: 600;
+      outline: none;
+      transition: border-color var(--transition), box-shadow var(--transition);
+    }
+    .search-input:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 4px var(--accent-glow);
+    }
+    .search-input-icon {
+      position: absolute;
+      right: 16px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 1.1rem;
+      pointer-events: none;
+    }
+    .search-result-item {
+      padding: 12px 14px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--glass-border);
+      background: var(--glass-bg-subtle);
+      margin-bottom: 10px;
+      cursor: pointer;
+      transition: all var(--transition);
+    }
+    .search-result-item:hover {
+      border-color: var(--accent);
+      transform: translateX(-3px);
+    }
+    .search-result-item mark {
+      background: rgba(250, 204, 21, 0.45);
+      color: inherit;
+      padding: 0 3px;
+      border-radius: 4px;
+    }
+
+    /* Calculator Form */
+    .calc-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 12px;
+      margin: 12px 0;
+    }
+    .field-group { display: flex; flex-direction: column; gap: 5px; }
+    .field-group label { font-size: 0.82rem; font-weight: 700; color: var(--text-secondary); }
+    .field-input, .field-select {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--glass-border);
+      background: var(--glass-bg-subtle);
+      color: var(--text-primary);
+      font-family: inherit;
+      font-size: 0.92rem;
+      font-weight: 700;
+      outline: none;
+    }
+    .field-input:focus, .field-select:focus { border-color: var(--accent); }
+    .calc-output {
+      margin-top: 14px;
+      padding: 16px;
+      border-radius: var(--radius-md);
+      background: rgba(14, 165, 233, 0.1);
+      border: 1px solid var(--accent);
+      display: none;
+    }
+    .calc-output.show { display: block; }
+    .calc-step {
+      font-size: 0.9rem;
+      margin: 6px 0;
+      padding: 6px 10px;
+      border-radius: 8px;
+      background: var(--glass-bg-subtle);
+    }
+    .calc-final {
+      font-size: 1.15rem;
+      font-weight: 900;
+      color: var(--accent);
+      margin-top: 10px;
+      text-align: center;
+      direction: ltr;
+    }
+
+    /* Floating Calculator Button */
+    .fab-calc {
+      position: fixed;
+      bottom: 94px;
+      left: 18px;
+      z-index: 95;
+      width: 54px;
+      height: 54px;
+      border-radius: 50%;
+      font-size: 1.4rem;
+      box-shadow: 0 10px 28px var(--accent-glow);
+    }
+    @media (min-width: 1024px) {
+      .fab-calc { bottom: 24px; left: 24px; }
+    }
+
+    /* Toast Message */
+    .toast {
+      position: fixed;
+      bottom: 100px;
+      right: 50%;
+      transform: translateX(50%) translateY(20px);
+      padding: 10px 20px;
+      border-radius: var(--radius-pill);
+      font-size: 0.86rem;
+      font-weight: 700;
+      z-index: 300;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.3s ease;
+    }
+    .toast.show { opacity: 1; transform: translateX(50%) translateY(0); }
+
+    /* Unit Conversions Grid */
+    .conv-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+      gap: 10px;
+      margin-top: 10px;
+    }
+    .conv-card {
+      padding: 12px;
+      border-radius: var(--radius-sm);
+      text-align: center;
+    }
+    .conv-card .sym { font-size: 1.1rem; font-weight: 900; color: var(--accent); direction: ltr; }
+    .conv-card .val { font-size: 0.85rem; color: var(--text-secondary); margin-top: 4px; direction: ltr; font-weight: 700; }
+
+    /* Score Banner */
+    .score-banner {
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      text-align: center;
+      margin-bottom: 18px;
+    }
+    .score-circle {
+      width: 110px;
+      height: 110px;
+      border-radius: 50%;
+      margin: 0 auto 12px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #fff;
+      font-size: 1.6rem;
+      font-weight: 900;
+      box-shadow: 0 10px 28px var(--accent-glow);
+    }
+    .score-circle small { font-size: 0.72rem; font-weight: 600; opacity: 0.9; }
+  
+:root{--bg-base:#fb923c;--bg-blob-1:rgba(253,224,71,.55);--bg-blob-2:rgba(234,88,12,.5);--bg-blob-3:rgba(244,63,94,.28);--bg-blob-4:rgba(254,215,170,.6);
+--glass-bg:rgba(255,255,255,.68);--glass-bg-subtle:rgba(255,255,255,.52);--text-primary:#2b1205;--text-secondary:#4a230f;--text-muted:#6b3a20;--accent:#c2410c;--accent-2:#9a3412;--accent-glow:rgba(124,45,18,.35)}
+[data-theme="dark"]{--bg-base:#3b1604;--bg-blob-1:rgba(249,115,22,.34);--bg-blob-2:rgba(180,83,9,.36);--bg-blob-3:rgba(190,18,60,.22);--bg-blob-4:rgba(251,191,36,.16);
+--glass-bg:rgba(30,12,4,.55);--glass-bg-strong:rgba(35,15,6,.9);--glass-bg-subtle:rgba(30,12,4,.4);--text-primary:#fff7ed;--text-secondary:#fed7aa;--text-muted:#fdba74;--accent:#fb923c;--accent-2:#f97316}
+/* Liquid Glass */
+.btn-glass,.option-btn,.bottom-nav-btn{position:relative;border-radius:999px;backdrop-filter:blur(10px) saturate(200%);-webkit-backdrop-filter:blur(10px) saturate(200%);box-shadow:inset 1.5px 1.5px 1px rgba(255,255,255,.75),inset -1px -1px 1px rgba(255,255,255,.4),inset 0 -8px 16px rgba(255,255,255,.14),0 6px 18px rgba(80,30,0,.18);transition:transform .45s cubic-bezier(.3,2,.5,1),filter .2s,background-color .2s}
+.btn-glass{background:linear-gradient(160deg,rgba(255,255,255,.5),rgba(255,255,255,.12) 55%,rgba(255,255,255,.3))}
+.option-btn{border-radius:22px}
+.btn-glass:hover,.option-btn:not(:disabled):hover{transform:translateY(-2px)}
+.btn-glass:active,.option-btn:not(:disabled):active,.bottom-nav-btn:active{transform:scale(.92);filter:brightness(1.12);transition-duration:.08s}
+.btn-primary{background:linear-gradient(160deg,#ea580c,#9a3412);color:#fff}
+button:focus-visible{outline:3px solid var(--text-primary);outline-offset:2px}
+.diagram-stage{height:min(46vh,420px);min-height:270px}
+.diagram-viewport{width:100%;transition:transform .25s ease-out;will-change:transform}
+.diagram-stage.moving .diagram-viewport{transition:none}
+.diagram-viewport svg{width:100%;height:auto}
+.dg-label{font:800 15px Cairo,sans-serif;fill:#431407;stroke:#fff7ed;stroke-width:5px;paint-order:stroke;opacity:0;pointer-events:none;transition:opacity .25s}
+.show-labels .dg-label{opacity:1}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* v3: glass buttons + navigation */
+.btn-glass,.option-btn{isolation:isolate;border:0;background:linear-gradient(180deg,rgba(255,255,255,.62),rgba(255,255,255,.22) 48%,rgba(255,255,255,.38));box-shadow:0 10px 24px rgba(90,30,0,.24),inset 0 0 14px rgba(255,255,255,.45)}
+.btn-glass::before,.option-btn::before,.bottom-nav::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1.5px;background:linear-gradient(135deg,#fff,rgba(255,255,255,.15) 35%,rgba(255,255,255,.1) 65%,#fff);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none}
+.btn-glass{min-height:44px}
+.btn-primary{background:linear-gradient(180deg,#f97316,#c2410c 55%,#ea580c);color:#fff}
+[data-theme="dark"] .btn-glass:not(.btn-primary),[data-theme="dark"] .option-btn{background:linear-gradient(180deg,rgba(255,255,255,.2),rgba(255,255,255,.05) 50%,rgba(255,255,255,.12));box-shadow:0 10px 24px rgba(0,0,0,.4),inset 0 0 12px rgba(255,255,255,.14)}
+.option-btn.correct{background:var(--success-bg);box-shadow:0 0 0 2px var(--success)}
+.option-btn.wrong{background:var(--danger-bg);box-shadow:0 0 0 2px var(--danger)}
+@media (max-width:1023px){
+.bottom-nav{border-radius:999px;left:14px;right:14px;bottom:calc(10px + env(safe-area-inset-bottom));padding:6px;gap:4px;border:0;background:var(--glass-bg);backdrop-filter:blur(24px) saturate(200%);-webkit-backdrop-filter:blur(24px) saturate(200%);box-shadow:0 14px 34px rgba(90,30,0,.32)}
+.bottom-nav-btn{border-radius:999px;box-shadow:none;backdrop-filter:none}
+.bottom-nav-btn.active{color:#fff;background:linear-gradient(180deg,#f97316,#c2410c);box-shadow:inset 0 1px 1px rgba(255,255,255,.6),0 4px 12px rgba(154,52,18,.45)}
+}
+.tabs-bar{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:6px;padding:8px;border-radius:26px;overflow:visible}
+.tab-btn{min-height:46px;border-radius:18px;background:rgba(255,255,255,.22)}
+.tab-btn.active{background:linear-gradient(180deg,#f97316,#c2410c);color:#fff;box-shadow:inset 0 1px 1px rgba(255,255,255,.6),0 6px 14px rgba(154,52,18,.4)}
+.ch-pager{display:flex;justify-content:space-between;gap:10px;margin-top:18px}
+.q-feedback div,.review div{margin-top:4px}
+.review{padding:14px;border-radius:18px;margin-bottom:12px}
+.dg-toggle{width:100%;margin-top:12px}
+.dg-list{display:none;margin-top:10px}
+.show-labels .dg-list{display:grid;gap:8px}
+.dg-item{padding:10px 14px;border-radius:18px;cursor:pointer}
+.dg-item.on{outline:3px solid var(--accent)}
+.dg-num{font:900 14px Cairo,sans-serif;fill:#431407;pointer-events:none;opacity:0}
+.show-labels .dg-num{opacity:1}
+.answer-box{width:100%;padding:10px 14px;border-radius:16px;border:1px solid var(--glass-border);background:var(--glass-bg-strong);color:var(--text-primary);font:inherit;margin-bottom:8px}
+.self{display:none}.revealed .self{display:grid}.revealed .show-model{display:none}.model{font-weight:700;margin:8px 0}
+
+.fig{touch-action:none;width:100%;border-radius:24px;background:#0f1c3a;border:1px solid var(--glass-border);display:block;user-select:none;-webkit-user-select:none}
+.fig text{font-size:11px;fill:#fff;paint-order:stroke;stroke:#000a;stroke-width:3px;pointer-events:none}
+.row,#main .diagram-controls{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+.card{background:var(--glass-bg);border:1px solid var(--glass-border);box-shadow:var(--glass-shadow);border-radius:24px;padding:14px 16px;margin:10px 0}
+.topic{margin:18px 4px 8px;font-size:1.1rem}
+.bar{height:10px;border-radius:9px;background:var(--glass-bg-strong);overflow:hidden;margin-top:8px}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--accent),var(--accent-2))}
+.sticky{position:sticky;bottom:96px;z-index:4;background:var(--glass-bg-strong)}
+[hidden]{display:none!important}
+.mu{opacity:.75;font-size:.85rem}
+</style></head><body><div class="ambient-bg"><div class="blob blob-1"></div><div class="blob blob-2"></div><div class="blob blob-3"></div><div class="blob blob-4"></div></div><header class="top-header glass-strong"><div class="brand" onclick="home()"><div class="brand-icon">🌍</div><div class="brand-text"><div class="brand-title">ملزمة لارا</div><div class="brand-subtitle">اجتماعيات الثالث المتوسط • جميع الفصول</div></div></div><div class="header-actions"><button class="btn-glass btn-icon" onclick="colors()" aria-label="تعديل الألوان" title="تعديل الألوان">🎨</button><button class="btn-glass btn-icon" onclick="search()" aria-label="بحث">🔍</button><button class="btn-glass btn-icon" onclick="theme()" aria-label="ليلي أو نهاري">🌙</button></div></header>
+<div class="app-layout"><aside class="sidebar glass" id="side"></aside><main id="main"></main></div>
+<nav class="bottom-nav glass-strong"><button class="bottom-nav-btn" onclick="home()"><span class="ico">🏠</span><span>الرئيسية</span></button><button class="bottom-nav-btn" onclick="chapters()"><span class="ico">📚</span><span>الفصول</span></button><button class="bottom-nav-btn" onclick="ministry()"><span class="ico">🏆</span><span>الوزاري الشامل</span></button></nav>
+<div class="modal-overlay" id="modal" onclick="if(event.target===this)closeModal()"><div class="modal-box glass-strong"><div class="modal-head"><button class="btn-glass btn-icon" onclick="closeModal()">✕</button></div><div class="modal-body" id="mb"></div></div></div>
+<script>const DATA=[{"id": "c1", "unit": "الجغرافية", "title": "الخصائص الطبيعية للعراق", "icon": "🏔️", "topics": [{"title": "الموقع والحدود والمساحة", "points": [{"h": "أين يقع العراق جغرافياً؟ ", "t": "في النصف الشمالي من الكرة الأرضية، وفي الجنوب الغربي من قارة آسيا، وفي الشمال الشرقي من العالم العربي.", "s": "تخيّلي ثلاث دوائر: الكرة الأرضية (العراق فوق)، آسيا (تحت على اليسار)، الوطن العربي (فوق على اليمين).", "imp": true}, {"h": "الموقع الفلكي ", "t": "بين دائرتي عرض 29 و37 شمالاً، وخطي طول 38 و48 شرقاً.", "s": "دوائر العرض تحدد المناخ، وخطوط الطول تحدد الوقت. احفظي: العرض 29–37، الطول 38–48.", "imp": false}, {"h": "حدود العراق ", "t": "الشمال: تركيا. الشرق: إيران (تفصلها جبال طوروس وزاكروس). الجنوب: الكويت. الغرب: سوريا والأردن والسعودية.", "s": "تخيلي نفسك في بغداد: أمامك (الشمال) تركيا، يمينك إيران، خلفك الكويت، ويسارك سوريا والأردن والسعودية.", "imp": true}, {"h": "أطوال الحدود ", "t": "البرية 3462 كم: إيران 1300، السعودية 812، سوريا 600، تركيا 377، الكويت 195، الأردن 178. والبحرية على الخليج العربي نحو 60 كم.", "s": "الأطول إيران والأقصر الأردن. والبحر قصير جداً: 60 كم فقط.", "imp": false}, {"h": "المساحة والشكل ", "t": "المساحة نحو 435,052 كم². شكله قريب من الدائري وبغداد في وسطه، وهذا يقلل المسافات ويعطيه ميزة سياسية واقتصادية.", "s": "لأن العاصمة في المنتصف يسهل الوصول منها إلى كل الأطراف.", "imp": false}, {"h": "أهمية موقع العراق ", "t": "ثروات اقتصادية متنوعة، وموقع متميز، ويشرف على الدول العربية الشرقية ضمن الهلال الخصيب، وجسر يوصل قارات العالم القديم (آسيا وأوربا وأفريقيا)، وعلى أقصر طريق بري بين المحيط الهندي والبحر المتوسط، ومهم للطيران.", "s": "العراق مثل «تقاطع طرق» العالم القديم: كل من يريد العبور يمر قربه.", "imp": true}]}, {"title": "تضاريس العراق", "points": [{"h": "ما التضاريس؟ ", "t": "الأشكال السطحية للقشرة الأرضية من جبال وتلال وهضاب وسهول ووديان. وتضاريس العراق أربعة أقسام، وتنحدر تدريجياً من الشمال إلى الجنوب.", "s": "التضاريس هي «شكل وجه الأرض». الأقسام: جبلية، متموجة، سهل رسوبي، هضبة غربية.", "imp": true}, {"h": "المنطقة الجبلية (6%) ", "t": "في الشمال والشمال الشرقي على شكل هلال. جبال عالية التوائية (2100–3600 م) صخورها بركانية ومتحولة: هلكرد أعلى قمة (3600 م) ضمن سلسلة حصاروست، وقنديل وسرميدان. وجبال بسيطة (1400–2100 م): بيخير وعقرة داغ وحرير وبرنان.", "s": "القسمان: عالية (قرب الحدود) وبسيطة (جنوبها). هلكرد = الأعلى.", "imp": true}, {"h": "مميزات المنطقة الجبلية ", "t": "أهم مصادر المياه (ثلوج وأمطار وروافد دجلة)، وفيها سهول السندي (زاخو، دهوك) وشهرزور ورانية (السليمانية)، وهضاب جوارتة وبنجوين وبشدر للرعي والزراعة.", "s": "ماء + سهول للزراعة + هضاب للرعي.", "imp": true}, {"h": "المنطقة المتموجة (15%) ", "t": "منطقة انتقالية بين الجبال والسهل، وفيها: التلال (أقل من 1000 م) مثل حمرين ومكحول ومقلوب، والهضاب (كركوك شرقاً والموصل غرباً وبينهما سهل أربيل)، والسهول مثل الحويجة ودبكة وأربيل.", "s": "«متموجة» لأنها صعود ونزول مثل موج البحر. تلالها هي حدّها الجنوبي.", "imp": true}, {"h": "السهل الرسوبي (24%) ", "t": "مستطيل طوله نحو 600 كم، تكوّن من ترسبات دجلة والفرات وأنهار الكارون والكرخة التي ملأت الالتواء المقعر. انحداره قليل (لا يزيد ارتفاعه على 100 م)، وفيه الأهوار، ويصعب فيه تصريف المياه.", "s": "الأنهار حملت الطين آلاف السنين وفرشته فصارت أرضاً مستوية. ولأنها مستوية يبقى الماء واقفاً.", "imp": true}, {"h": "الهضبة الصحراوية الغربية (55%) ", "t": "أكبر الأقسام، نحو 270,000 كم²، امتداد لبادية الشام وهضبة الجزيرة العربية، ارتفاعها 300–900 م. فيها وديان حوران والأبيض والخر، ومنخفضات الحبانية والرزازة والثرثار. تتعرض لتعرية شديدة لقلة النبات والجفاف.", "s": "أكثر من نصف العراق! لا يوجد نبات يمسك التربة فتجرفها الرياح.", "imp": true}]}, {"title": "الطقس والمناخ", "points": [{"h": "الفرق بين الطقس والمناخ ", "t": "الطقس: حالة الجو لمكان محدد ومدة قصيرة (ساعة أو يوم أو أسبوع). المناخ: حالة الجو لمكان محدد ومدة طويلة (شهر أو سنة أو سنوات).", "s": "«اليوم البصرة غائمة» = طقس. «العراق حار صيفاً» = مناخ.", "imp": true}, {"h": "العوامل المؤثرة في المناخ ", "t": "الموقع الفلكي (الأكثر تأثيراً لأنه يحدد زاوية الشمس وطول النهار)، والمسطحات المائية (تأثيرها محدود لبعدها ووجود الجبال)، والتضاريس (الجبال تزيد المطر وتخفض الحرارة).", "s": "ثلاثة عوامل: أين نحن، كم نبعد عن البحر، وكيف شكل أرضنا.", "imp": true}, {"h": "درجات الحرارة ", "t": "أهم عناصر المناخ لتأثيرها في الضغط والرياح والأمطار. مناخ العراق قاري: فرق كبير بين الليل والنهار والصيف والشتاء بسبب الجفاف وقلة المطر. والشمال معتدل صيفاً لارتفاعه وغزارة أمطاره.", "s": "«قاري» = حار جداً صيفاً وبارد شتاءً.", "imp": true}, {"h": "الضغط والرياح ", "t": "صيفاً: الرياح السائدة شمالية غربية (الشمالية)، والجنوبية الشرقية (الشرقي) رطبة غير مريحة، والجنوبية الغربية تسبب عواصف ترابية. شتاءً: الشمالية الشرقية جافة باردة، والجنوبية الشرقية رطبة تجلب المطر.", "s": "الرياح تحمل صفات المكان القادمة منه: من الخليج رطبة، ومن الصحراء ترابية.", "imp": false}, {"h": "الأمطار ", "t": "تسقط من تشرين الثاني إلى نيسان وتنعدم صيفاً (ضغط عالٍ مداري ورطوبة قليلة). سببها الرئيسي منخفضات البحر المتوسط. وتزداد نحو الشمال الشرقي.", "s": "المطر التضاريسي: الهواء الرطب يصطدم بالجبل، يصعد، يبرد، فيمطر.", "imp": true}, {"h": "أقاليم المناخ ", "t": "البحر المتوسط (الجبال): ثلوج، أمطار 750–1000 ملم، صيف 30–35°. السهوب (المتموجة): انتقالي، أمطار أكثر من 300 ملم، صيف 38–40°. الصحراوي (السهل والغربية): الأوسع، صيف 44–48°، أمطار 50–200 ملم.", "s": "كلما نزلنا جنوباً: الحرارة ترتفع والمطر يقل.", "imp": true}]}, {"title": "النبات الطبيعي", "points": [{"h": "تعريفه وفوائده ", "t": "النبات الذي ينمو دون تدخل الإنسان. يلطف الجو، ويمنع انجراف التربة، ومرعى للحيوانات. وتتنوع أنواعه لاختلاف المناخ والتضاريس.", "s": "هو ما يزرعه المطر وليس الفلاح.", "imp": true}, {"h": "الغابات والأعشاب الجبلية ", "t": "في المنطقة الجبلية، دائمة الخضرة، وأهمها غابات البلوط.", "s": "جبال = مطر كثير = غابات.", "imp": false}, {"h": "نطاق السهوب (الاستبس) ", "t": "في المنطقة المتموجة: حشائش وأعشاب ونباتات بصلية وشوكية. جافة كالعاقول ورطبة كالكعوب. (نسبته: 10% في ملزمة الأستاذ نبيل و15% في ملزمة الأستاذ أنور ⚠️ راجعي الكتاب).", "s": "حشائش قصيرة: العاقول للجافة والكعوب للرطبة.", "imp": false}, {"h": "ضفاف الأنهار ", "t": "كثيفة دائمة الخضرة لوفرة الماء: الصفصاف والحلفا وعرق السوس.", "s": "جنب النهر الماء دائم.", "imp": false}, {"h": "الأهوار والمستنقعات ", "t": "أهمها القصب والبردي، تُستعمل وقوداً وللحصران والورق وعلفاً.", "s": "بيوت الأهوار (المضيف) من القصب.", "imp": false}, {"h": "النباتات الصحراوية (70%) ", "t": "أوسع النطاقات وتقاوم جفاف نحو ثمانية أشهر. حولية (الخباز والحلبة والبابونج) ومعمرة (الأثل والسدر والشوك).", "s": "حولية = تعيش موسماً. معمرة = تعيش سنين.", "imp": true}]}, {"title": "نهر دجلة", "points": [{"h": "المنبع والدخول ", "t": "ينبع من جنوب شرقي تركيا، طوله نحو 1900 كم. يتكون من بطمان صو (غربي) وبوتان صو (شرقي). يدخل العراق عند فيشخابور ويلتقي أول روافده الخابور.", "s": "احفظي: فيشخابور = باب دخول دجلة، والخابور = أول رافد.", "imp": true}, {"h": "الروافد ", "t": "الزاب الكبير جنوب الموصل (33% من مياه دجلة وأهم روافده)، الزاب الصغير جنوب الشرقاط (17% في ملزمة الأستاذ أنور)، العظيم عند الضلوعية (الوحيد النابع من داخل العراق)، ديالى جنوب بغداد (من سيروان الإيراني وتانجرو العراقي).", "s": "من الشمال للجنوب: خابور، زاب كبير، زاب صغير، عظيم، ديالى.", "imp": true}, {"h": "من بغداد إلى القرنة ", "t": "تكثر تعرجاته حتى الكوت لقلة الانحدار. عند سدة الكوت يتفرع الغراف والدجيلة، وعند العمارة البتيرة والمجر الكبير (يمين) والمشرح والكحلاء (يسار) فتقل مياهه، ويتسع عند العزير بمياه السويب، ويلتقي الفرات عند القرنة.", "s": "مياهه تقل عند العمارة لأنه يوزعها على الجداول، ثم يكبر ثانية عند العزير.", "imp": false}]}, {"title": "نهر الفرات وشط العرب", "points": [{"h": "المنبع ", "t": "ثاني أطول نهر في الوطن العربي بعد النيل. ينبع من شرقي تركيا من فرات صو ومراد صو ويلتقيان عند كيبان. يمر بسوريا ويصب فيه الساجور والبليخ والخابور. طوله 2940 كم.", "s": "فرات صو + مراد صو = الفرات عند كيبان.", "imp": true}, {"h": "داخل العراق ", "t": "يدخل عند حصيبة (القائم)، وتكثر النواعير في هيت، ويدخل السهل الرسوبي عند الرمادي. عند الفلوجة يقترب من دجلة. عند سدة الهندية يتفرع إلى شط الحلة وشط الهندية.", "s": "عند سدة الهندية ينقسم ذراعين ثم يعود ويتحد.", "imp": true}, {"h": "ذنائب الفرات ", "t": "قرب سوق الشيوخ يتفرع إلى جداول (بني سعيد، الحفار، أم نخلة، العكيكة، كرمة بني حسن) تنتهي في هور الحمار، ثم مجرى شمالي إلى القرنة وجنوبي إلى كرمة علي.", "s": "«ذنائب» أي ذيول النهر.", "imp": true}, {"h": "شط العرب ", "t": "من التقاء دجلة والفرات عند القرنة حتى الخليج العربي، طوله 190 كم. نهر الكارون يرسب فيه الطمي فيعيق الملاحة. والمد يرفع الماء فيسقي البساتين.", "s": "نهران يصيران واحداً.", "imp": true}]}, {"title": "الأهوار والسدود والمياه الجوفية", "points": [{"h": "الأهوار ", "t": "أراضٍ منخفضة تغمرها المياه، نحو 20,000 كم². الكبيرة: الوسطى (القرنة) والحويزة والحمار. الصغيرة: الشويجة والدلمج (واسط)، ابن نجم (الديوانية)، أبي دبس (كربلاء).", "s": "الكبيرة ثلاثة: وسطى، حويزة، حمار.", "imp": true}, {"h": "أهمية الأهوار وتجفيفها ", "t": "خزانات طبيعية تدرأ الفيضان، وتصلح لزراعة الحبوب، وفيها قصب وأسماك وطيور ومواشٍ، ومهمة سياحياً. جففها النظام السابق في الثمانينيات والتسعينيات فقضى على ثروتها ونزح سكانها وانتشر التصحر.", "s": "احفظي: ماء، زراعة، ثروة، سياحة.", "imp": true}, {"h": "مشاريع دجلة وروافده ", "t": "الثرثار (شمال غربي بغداد)، الموصل، دوكان (الزاب الصغير)، دربندخان (ديالى)، حمرين (ديالى)، العظيم (العظيم). والسدات: سامراء والكوت والعمارة (دجلة)، دبس (الزاب الصغير، كركوك)، ديالى (ديالى).", "s": "تنبيه وزاري: سامراء على دجلة وليست على الفرات!", "imp": true}, {"h": "مشاريع الفرات ", "t": "سد حديثة، سد وبحيرة الحبانية (جنوب الرمادي، ويتحكم بها سد الرمادي وناظم الورار)، سدة الرمادي (الأنبار)، سدة الهندية (بابل)، سدة الكوفة (النجف).", "s": "خمسة: حديثة، حبانية، رمادي، هندية، كوفة.", "imp": true}, {"h": "فوائد السدود ", "t": "خزن الماء لموسم الجفاف، والوقاية من الفيضان، وتوليد الكهرباء، والسياحة.", "s": "خزن، حماية، كهرباء، سياحة.", "imp": false}, {"h": "المياه الجوفية ", "t": "مياه في باطن الأرض تخرج طبيعياً (ينابيع وعيون) أو بحفر الآبار. غزيرة في الجبال، قليلة ومالحة في الوسط والجنوب، ومهمة في الصحراء لأنها تعوض المطر، ومن واحاتها كبيسة والرحالية وعين التمر.", "s": "ماء مخبأ تحت الأرض.", "imp": true}]}], "timeline": [], "quiz": {"mcq": [{"q": "أعلى قمة جبلية في العراق؟", "o": ["هلكرد", "قنديل", "سرميدان", "بيخير"]}, {"q": "أكبر أقسام التضاريس مساحة؟", "o": ["الهضبة الصحراوية الغربية", "السهل الرسوبي", "المنطقة الجبلية", "المنطقة المتموجة"]}, {"q": "الرافد الوحيد الذي ينبع من داخل العراق؟", "o": ["العظيم", "ديالى", "الزاب الكبير", "الخابور"]}, {"q": "يدخل دجلة العراق عند؟", "o": ["فيشخابور", "حصيبة", "القرنة", "كيبان"]}, {"q": "يدخل الفرات العراق عند؟", "o": ["حصيبة", "فيشخابور", "الرمادي", "جرابلس"]}, {"q": "أهم العوامل المؤثرة في مناخ العراق؟", "o": ["الموقع الفلكي", "البحر الأحمر", "النبات الطبيعي", "نهر دجلة"]}, {"q": "أوسع الأقاليم المناخية؟", "o": ["المناخ الصحراوي", "مناخ السهوب", "مناخ البحر المتوسط", "المناخ المداري الرطب"]}, {"q": "أطول حدود برية للعراق مع؟", "o": ["إيران", "السعودية", "تركيا", "سوريا"]}, {"q": "أي من هذه نبات معمر؟", "o": ["الأثل", "الخباز", "الحلبة", "البابونج"]}, {"q": "أي سد يقع على رافد الزاب الصغير؟", "o": ["دوكان", "دربندخان", "حمرين", "حديثة"]}, {"q": "سدة الهندية تقع على؟", "o": ["نهر الفرات", "نهر دجلة", "نهر ديالى", "نهر العظيم"]}], "tf": [{"q": "يقع العراق في النصف الجنوبي من الكرة الأرضية", "a": 0, "why": "بل في النصف الشمالي"}, {"q": "تشغل المنطقة المتموجة 15% من مساحة العراق", "a": 1, "why": ""}, {"q": "البحر الأحمر أكثر البحار تأثيراً في مناخ العراق", "a": 0, "why": "البحر المتوسط"}, {"q": "تقع سدة سامراء على نهر الفرات", "a": 0, "why": "على نهر دجلة"}, {"q": "تنعدم الأمطار صيفاً في العراق", "a": 1, "why": ""}, {"q": "شط العرب يتكون من التقاء دجلة والفرات", "a": 1, "why": ""}, {"q": "الزاب الكبير أهم روافد دجلة", "a": 1, "why": ""}, {"q": "النباتات الحولية تعيش سنوات طويلة", "a": 0, "why": "تنمو في موسمها فقط"}], "fill": [{"q": "مساحة العراق نحو ___ كم²", "a": "435052"}, {"q": "أعلى قمة هي جبل ___", "a": "هلكرد"}, {"q": "طول شط العرب ___ كم", "a": "190"}, {"q": "يلتقي فرات صو ومراد صو عند مدينة ___", "a": "كيبان"}, {"q": "أول روافد دجلة داخل العراق هو ___", "a": "الخابور"}, {"q": "السبب الرئيس للأمطار منخفضات البحر ___", "a": "المتوسط"}], "match": [["حمرين", "تلال المنطقة المتموجة"], ["حوران", "وادٍ في الهضبة الغربية"], ["السندي", "سهل في دهوك"], ["الحويزة", "هور كبير"], ["العاقول", "نبات سهوب جافة"]], "essay": [{"type": "علل", "q": "المنطقة الجبلية أهم مصادر المياه", "a": "لتراكم الثلوج على قممها ووفرة أمطارها ووجود أهم الروافد المغذية لدجلة."}, {"type": "علل", "q": "صعوبة تصريف المياه في السهل الرسوبي", "a": "لانبساط الأرض وقلة الانحدار."}, {"type": "علل", "q": "انعدام الأمطار صيفاً", "a": "لسيادة الضغط العالي المداري وقلة الرطوبة النسبية."}, {"type": "علل", "q": "محدودية تأثير المسطحات المائية", "a": "لبعدها عن العراق ووجود سلاسل جبلية تعترض طريقها."}, {"type": "علل", "q": "تعرية الهضبة الصحراوية الشديدة", "a": "لقلة الغطاء النباتي وسيادة الجفاف."}]}}, {"id": "c2", "unit": "الجغرافية", "title": "الخصائص البشرية للعراق", "icon": "🏭", "topics": [{"title": "السكان", "points": [{"h": "نمو السكان ", "t": "التغير الحاصل في حجم السكان زيادةً أو نقصاناً خلال مدة محددة، ويعتمد على الولادات والوفيات والهجرة. وارتفع في العراق (1957–2019) لارتفاع الخصوبة وتحسن الأوضاع الصحية والاقتصادية والمعيشية.", "s": "يزيد العدد بالولادة ويقل بالوفاة، ويتغير بمن يهاجر.", "imp": true}, {"h": "العوامل الطبيعية في توزيع السكان ", "t": "السكان يفضلون السهول (سهولة التنقل وخصوبة التربة)، ويتركزون قرب دجلة والفرات بسبب الجفاف. السهل الرسوبي يضم نحو ثلثي السكان، وسكان الهضبة الغربية حول الواحات.", "s": "أين الماء والأرض المستوية يكثر الناس.", "imp": true}, {"h": "العوامل الاقتصادية ", "t": "تحدد نوع استعمال الأرض: الزراعة على حوضي النهرين، والصناعة في بغداد والموصل، والنفط في البصرة وميسان وكركوك ونينوى.", "s": "الناس يسكنون حيث يجدون عملاً.", "imp": true}, {"h": "العوامل الإدارية والدينية ", "t": "مراكز المدن تجذب بفرص العمل والخدمات. والمراقد المقدسة في النجف وكربلاء وسامراء والكاظمية تجذب للزيارة أو السكن فيزدهر العمران.", "s": "وظيفة وخدمات، أو زيارة مقدسة.", "imp": true}, {"h": "العوامل التاريخية ", "t": "كلما كان الاستيطان أقدم زاد تركز السكان، والعراق شهد المراحل الأولى للاستيطان (الموصل والبصرة وبغداد وسامراء).", "s": "المدن القديمة كبرت مع الزمن.", "imp": false}, {"h": "التركيب العمري ", "t": "تقسيم السكان إلى فئات عمرية. مهم للتخطيط للتعليم والصحة والعمل والسكن، ولمعرفة هل المجتمع فتي أم كهل.", "s": "كم طفلاً وكم شاباً وكم كبيراً.", "imp": true}, {"h": "التركيب النوعي ", "t": "تقسيم السكان إلى ذكور وإناث وإيجاد النسبة بينهما. يفيد في معرفة القوة العاملة ومعدلات الخصوبة والوفيات. وتقل نسبة الذكور بسبب مخاطر العمل والحروب.", "s": "نوعي = ذكر وأنثى.", "imp": true}, {"h": "التركيب البيئي ", "t": "توزيع السكان بين الحضر (المدن) والريف (القرى). ويقل سكان الريف بسبب الهجرة إلى المدينة.", "s": "بيئي = أين تعيش: مدينة أم ريف.", "imp": true}, {"h": "الكثافة العامة ", "t": "عدد السكان ÷ مساحة الدولة. لا تعكس حقيقة التوزيع لوجود مساحات شبه خالية في الهضبة الغربية وبادية الجزيرة.", "s": "هي «معدل» فقط: بغداد مزدحمة والصحراء فارغة.", "imp": false}, {"h": "الهجرة ", "t": "الانتقال الجغرافي للسكان: داخلية (داخل الدولة) وخارجية (خارجها). أسبابها اقتصادية (أهمها: البطالة وقلة العمل)، واجتماعية وسياسية (النزاعات والتهجير)، وخدمية (قلة الخدمات في الريف).", "s": "ثلاثة أسباب: رزق، أمان، خدمات.", "imp": true}]}, {"title": "الزراعة", "points": [{"h": "أسباب نجاحها وأهميتها ", "t": "تنجح لوفرة الأرض والتربة الخصبة والمناخ الملائم والماء والأيدي العاملة. وأهميتها: الأمن الغذائي، دخل الفلاحين، العلف، مواد أولية للصناعة، وتسهم في الدخل الوطني بعد النفط.", "s": "أكلنا وملبسنا من الزراعة.", "imp": true}, {"h": "القمح والشعير ", "t": "أهم الحبوب، محصولان شتويان، في المنطقة المطرية (الديمية) شمالاً وفي المروية على النهرين. نينوى الأولى في القمح (ثم ديالى فواسط) والأولى في الشعير (ثم الديوانية).", "s": "ديمية = تسقى بالمطر فقط.", "imp": true}, {"h": "الرز ", "t": "محصول صيفي يحتاج ماءً وفيراً وحرارة عالية وخبرة، لذلك يقتصر على السهل الرسوبي. النجف الأولى ثم الديوانية. أنواعه: العنبر (أجودها، الشامية والمشخاب)، النعيمة والحويزاوي (العمارة والناصرية)، النكازة (الشمال).", "s": "العنبر أشهر رز عراقي.", "imp": true}, {"h": "الذرة الصفراء ", "t": "محصول صيفي: غذاء، وزيت نباتي، وعلف. كركوك الأولى ثم صلاح الدين.", "s": "تنفع الإنسان والحيوان.", "imp": false}, {"h": "المحاصيل الزيتية ", "t": "تدخل في صناعة الزيوت: زهرة الشمس والسمسم وفستق الحقل (خاصة ديالى)، وكذلك الكتان وفول الصويا. وكلها المذكورة صيفية.", "s": "كل ما يعصر منه زيت.", "imp": true}, {"h": "الخضروات والفواكه ", "t": "الخضروات قرب المدن ولا تكفي الحاجة، والزراعة المحمية تنتجها في غير موسمها. الفواكه في الوسط (الحمضيات وغيرها) تحت ظل النخيل.", "s": "المحمية = داخل بيوت بلاستيكية.", "imp": false}, {"h": "النخيل ومشاكله ", "t": "من المحاصيل النقدية في السهل الرسوبي. مشاكله: الرياح الجافة، الآفات (الدوباس)، ترسبات الأنهار، هجرة المزارعين، صعوبة التسويق، وتجريف البساتين للسكن. والمد يرفع الأملاح.", "s": "الدوباس حشرة تضعف النخلة.", "imp": true}, {"h": "المحاصيل الصناعية والعلفية ", "t": "القطن صيفي: منسوجات، وزيت من بذوره، وعلف. التبغ (السليمانية) والتنباك (الوسط والجنوب) صيفيان. البنجر وقصب السكر للسكر. العلف: الجت والبرسيم والتبن.", "s": "صناعية = تذهب للمعمل.", "imp": true}, {"h": "الثروة الحيوانية ", "t": "أغنام وماعز وأبقار وجاموس ودواجن وأسماك. أهميتها: غذاء، مواد أولية (جلود وصوف)، دخل، سماد عضوي، ونقل.", "s": "لحم وحليب وصوف وسماد.", "imp": true}, {"h": "مشاكل القطاع الزراعي ", "t": "طرق تقليدية، قلة التخصيصات، ضعف المنافسة أمام المستورد، ضعف الإمكانات، التملح، وشحة المياه بسبب سدود دول الجوار.", "s": "احفظي خمساً: تقليدية، مال، منافسة، تملح، شحة ماء.", "imp": true}]}, {"title": "النفط والمعادن", "points": [{"h": "أهمية الثروات المعدنية ", "t": "مصدر أساسي للدخل القومي، أهمها النفط والغاز ثم الكبريت والفوسفات. والصناعات الاستخراجية هي استخراج المواد الخام من باطن الأرض.", "s": "من الأرض مباشرة.", "imp": false}, {"h": "النفط ", "t": "«الذهب الأسود»، أصله كائنات بحرية طمرت وتحولت بالضغط والحرارة والبكتريا. يشغل النقل والمصانع والكهرباء ومادة أولية للصناعة.", "s": "بقايا كائنات من ملايين السنين.", "imp": true}, {"h": "حقول النفط ", "t": "الشمال: عين زالة وبطمة والقيارة (نينوى)، بابا كركر وباي حسن وجمبور وخباز (كركوك)، طقطق وطاوكي وخورمالة (كردستان). الوسط: شرق بغداد، نفط خانة (ديالى)، الأحدب وبدرة (واسط). الجنوب: الرميلة ومجنون وغرب القرنة والزبير (البصرة)، بزركان والفكة والحلفاية (ميسان)، الناصرية والغراف (ذي قار).", "s": "ثلاث مناطق: شمال ووسط وجنوب.", "imp": true}, {"h": "الاحتياطي والإنتاج ", "t": "الاحتياطي المؤكد نحو 147 مليار برميل (10% من العالم)، الخامس عالمياً والثاني عربياً بعد السعودية. الإنتاج نحو 4 ملايين برميل يومياً.", "s": "أرقام ملزمة الأستاذ أنور.", "imp": false}, {"h": "نقل النفط ", "t": "بالأنابيب (إلى الخليج العربي، وجيهان التركي، وينبع السعودي المتوقف)، وبالناقلات البحرية، وبرياً بالقطارات والسيارات الحوضية. الخط الاستراتيجي يربط حقول الشمال بالجنوب.", "s": "أنابيب، سفن، بر.", "imp": false}, {"h": "المصافي ", "t": "الدورة (بغداد، 165 ألف برميل)، بيجي (صلاح الدين، 310 آلاف)، البصرة (210 آلاف)، ومصافٍ صغيرة مثل الوند (ديالى).", "s": "المصفى يحول النفط الخام إلى بنزين وغيره.", "imp": false}, {"h": "الغاز الطبيعي ", "t": "الوقود الأنظف والأقل تلويثاً، ومادة أولية للبتروكيماويات. حقوله: كورمور وجمجمال، المنصورية، السيبة، عكاز. احتياطيه 3744 مليار م³. إنتاجه قليل لأنه يُحرق هدراً.", "s": "يخرج مع النفط ويُحرق بدل استثماره.", "imp": true}, {"h": "الكبريت ", "t": "يتركز في نينوى وصلاح الدين (المشراق والفتحة). يستعمل للثقاب والمفرقعات، ومعادلة قلوية التربة، وحامض الكبريتيك للأصباغ والورق والمنسوجات.", "s": "كبريت = حامض الكبريتيك.", "imp": true}, {"h": "الفوسفات ", "t": "في الصحراء الغربية بالأنبار (عكاشات بين القائم والرطبة). لتحضير الفسفور وحامض الفسفوريك، ومعظمه للأسمدة.", "s": "فوسفات = أسمدة.", "imp": true}, {"h": "معادن أخرى ", "t": "القار والملح والكلس والرخام والجص والرمل، وفي الشمال الحديد والرصاص والمنغنيز والكروم والنيكل.", "s": "مواد بناء ومعادن.", "imp": false}]}, {"title": "الصناعة", "points": [{"h": "الصناعات التحويلية ", "t": "يقتصر نشاطها على تحويل المواد الأولية إلى منتجات وسيطة أو نهائية.", "s": "قطن ← قماش. هذا تحويل.", "imp": true}, {"h": "الغذائية والنسيجية ", "t": "الزيوت (بغداد وميسان وبابل)، السكر (نينوى والسليمانية وميسان وبابل)، الألبان (بغداد وأربيل وغيرها)، التعليب (كربلاء وديالى)، النسيج القطني (بغداد ونينوى وواسط)، الحرير (بابل).", "s": "أكل ولبس.", "imp": false}, {"h": "الإنشائية والكيمياوية والمعدنية ", "t": "الإسمنت والطابوق، تكرير النفط (البصرة وبغداد وكركوك)، الأدوية، الزجاج (الأنبار)، الورق، الحديد والصلب (البصرة وذي قار)، تجميع السيارات (بابل)، الأثاث (بغداد).", "s": "احفظي: الزجاج = الأنبار، السيارات = بابل.", "imp": true}]}, {"title": "النقل والتجارة", "points": [{"h": "أهمية النقل ", "t": "ركيزة للتنمية لأنه يؤثر في الزراعة والصناعة والتجارة والسياحة.", "s": "بلا طرق تقف كل القطاعات.", "imp": false}, {"h": "النقل البري ", "t": "السيارات تنقل التجارة الداخلية والخارجية، وبغداد نواتها. سكك الحديد بدأت 1914: رخيصة ولا تتأثر بالمرور والطقس، لكنها غير مرنة.", "s": "طرق البر هي الأوسع انتشاراً والأطول.", "imp": true}, {"h": "النقل الجوي ", "t": "تطور بسبب موقع العراق ومناخه الجاف وسمائه الصافية. المطارات الدولية: بغداد، البصرة، الموصل، أربيل، السليمانية، النجف.", "s": "ستة مطارات.", "imp": true}, {"h": "النقل المائي ", "t": "أسهل الوسائط وأرخصها لقلة تكاليفه وكبر حمولته ولا يحتاج صيانة طرق. نهري (دجلة والفرات وشط العرب) وبحري (ساحل نحو 60 كم).", "s": "السفينة تحمل الكثير بكلفة قليلة.", "imp": true}, {"h": "الموانئ ", "t": "على شط العرب: أبو فلوس (أبو الخصيب) والمعقل. على الخليج: أم قصر والفاو وخور الزبير. شط العرب تدخله السفن المتوسطة فقط لقلة عمقه.", "s": "أبو فلوس في أبي الخصيب.", "imp": true}, {"h": "التجارة الداخلية ", "t": "مبادلة السلع بين المحافظات. تساعدها: الموقع الجغرافي، تخصص المنتجات، وتباين توزيع السكان.", "s": "كل محافظة تبيع ما تشتهر به.", "imp": true}, {"h": "التجارة الخارجية ", "t": "تبادل مع دول أخرى. خصائصها: تغير نوعية السلع، الانفتاح وتنوع المصادر، واختلال الميزان التجاري (الصادرات أقل من الواردات).", "s": "نستورد أشياء كثيرة ونصدر قليلاً.", "imp": true}, {"h": "اقتصاد أحادي الجانب ", "t": "لأن الصادرات تتركز على سلعة واحدة هي النفط الخام، وغيرها قليل ومتذبذب.", "s": "نعتمد على شيء واحد: النفط.", "imp": true}]}, {"title": "السياحة", "points": [{"h": "السياحة والاصطياف ", "t": "السياحة: حركة السكان من يوم إلى سنة للراحة أو التسوق أو الزيارة أو العلاج. الاصطياف: زيارة الأماكن السياحية والترفيهية.", "s": "السفر المؤقت للراحة.", "imp": true}, {"h": "أنواعها ", "t": "بيئية (جبال وشلالات وأهوار)، أثرية (بابل وأور والحضر والملوية وطاق كسرى)، دينية (المراقد والكنائس والأديرة).", "s": "طبيعة، آثار، دين.", "imp": true}, {"h": "أهميتها ", "t": "اقتصادية (عملة صعبة)، ثقافية (تعارف الشعوب)، ترفيهية (وتنشط الصناعات الشعبية)، إعلامية.", "s": "احفظي: اقتصاد، ثقافة، ترفيه، إعلام.", "imp": true}]}], "timeline": [], "quiz": {"mcq": [{"q": "أين يتركز معظم سكان العراق؟", "o": ["السهل الرسوبي", "الهضبة الغربية", "المنطقة الجبلية", "بادية الجزيرة"]}, {"q": "المحافظة الأولى في زراعة الرز؟", "o": ["النجف", "البصرة", "نينوى", "ديالى"]}, {"q": "المحافظة الأولى في القمح؟", "o": ["نينوى", "واسط", "كركوك", "الأنبار"]}, {"q": "أين تتركز صناعة الزجاج؟", "o": ["الأنبار", "بابل", "ديالى", "البصرة"]}, {"q": "أين يوجد الفوسفات؟", "o": ["عكاشات", "المشراق", "جمبور", "الزبير"]}, {"q": "من حقول ميسان النفطية؟", "o": ["بزركان", "مجنون", "الأحدب", "بابا كركر"]}, {"q": "دراسة توزيع السكان بين الحضر والريف هي التركيب؟", "o": ["البيئي", "النوعي", "العمري", "الاقتصادي"]}, {"q": "التبغ والتنباك من المحاصيل؟", "o": ["الصيفية", "الشتوية", "الربيعية", "الدائمية"]}, {"q": "أول قطار سار في العراق سنة؟", "o": ["1914", "1921", "1958", "1869"]}, {"q": "ميناء أبو فلوس يقع على؟", "o": ["شط العرب", "نهر دجلة", "الخليج العربي", "نهر الفرات"]}], "tf": [{"q": "الكثافة العامة تعكس حقيقة توزيع السكان", "a": 0, "why": "لا تعكسها"}, {"q": "الغاز الطبيعي الوقود الأنظف", "a": 1, "why": ""}, {"q": "طرق النقل المائي هي الأطول والأوسع انتشاراً", "a": 0, "why": "البرية"}, {"q": "السياحة البيئية ترتبط بالأماكن الدينية", "a": 0, "why": "بالأماكن الطبيعية"}, {"q": "النقل المائي من أرخص وسائط النقل", "a": 1, "why": ""}, {"q": "تقع مدينة الحضر في سامراء", "a": 0, "why": "في نينوى"}], "fill": [{"q": "يوصف النفط بالذهب ___", "a": "الأسود"}, {"q": "صناعة تجميع السيارات تتركز في محافظة ___", "a": "بابل"}, {"q": "من أجود أنواع الرز ___", "a": "العنبر"}, {"q": "يتركز التبغ في محافظة ___", "a": "السليمانية"}, {"q": "خط أنابيب يربط حقول الشمال بالجنوب هو الخط ___", "a": "الاستراتيجي"}], "match": [["المشراق", "الكبريت"], ["عكاشات", "الفوسفات"], ["بابا كركر", "نفط كركوك"], ["الدورة", "مصفى في بغداد"], ["أم قصر", "ميناء على الخليج"]], "essay": [{"type": "علل", "q": "ارتفاع معدلات النمو السكاني", "a": "لارتفاع الخصوبة وتحسن الأوضاع الصحية والاقتصادية والمعيشية."}, {"type": "علل", "q": "اقتصار زراعة الرز على السهل الرسوبي", "a": "لحاجته إلى مياه وفيرة وحرارة عالية وخبرة."}, {"type": "علل", "q": "إنتاج الغاز لا يتناسب مع احتياطيه", "a": "لأنه يحرق هدراً وهو مصاحب لاستخراج النفط."}, {"type": "علل", "q": "اقتصاد العراق أحادي الجانب", "a": "لتركز الصادرات على النفط الخام."}, {"type": "عرّف", "q": "الصناعات التحويلية", "a": "صناعات تحول المواد الأولية إلى منتجات وسيطة أو نهائية."}]}}, {"id": "c3", "unit": "التاريخ", "title": "العراق في العهد العثماني", "icon": "🕌", "topics": [{"title": "العثمانيون", "points": [{"h": "من هم العثمانيون؟ ", "t": "قبائل نزحت من أواسط آسيا واستوطنت شمال غربي هضبة الأناضول، وسموا نسبة إلى جدهم عثمان بن أرطغرل.", "s": "«عثماني» من اسم جدهم عثمان.", "imp": true}, {"h": "التوسع نحو أوروبا ", "t": "توسعوا في البداية باتجاه أوروبا لانقسام الإمبراطورية البيزنطية وتجزئتها.", "s": "العدو المنقسم ضعيف.", "imp": false}, {"h": "سليم الأول وجالديران ", "t": "انتصر السلطان سليم الأول على الصفويين في معركة جالديران سنة 1514 واحتل عاصمتهم تبريز.", "s": "1514 = جالديران = سليم الأول.", "imp": true}, {"h": "سليمان القانوني ", "t": "احتل بغداد سنة 1534 بعد انتصاره على الصفويين. وحكم العثمانيون العراق قرابة أربعة قرون حتى 1917.", "s": "1534 دخلوا بغداد، و1917 خرجوا.", "imp": true}, {"h": "الجمود والتراجع ", "t": "ساد العراق جمود وتراجع حضاري بسبب طبيعة الحكم والصراعات والحروب مع القوى الأجنبية لا سيما الصفويين والبرتغاليين والإسبان.", "s": "الحروب الكثيرة تأكل المال فلا يبقى للتطور شيء.", "imp": true}]}, {"title": "العهد العثماني الأخير", "points": [{"h": "ما هو؟ ", "t": "يبدأ بعد انتهاء حكم المماليك وعودة الحكم المباشر، وتميز ببداية التطور والانفتاح.", "s": "آخر فترة من حكمهم، وفيها بدأ الإصلاح.", "imp": true}, {"h": "التنظيمات ", "t": "إصلاحات لإعادة بناء الدولة وفق الأنظمة الحديثة، تمثلت بمرسوم كلخانة (1839) وخط همايون (1856)، ثم أول دستور عثماني 1876.", "s": "«التنظيمات» = ترتيب الدولة من جديد.", "imp": true}, {"h": "مميزاته ", "t": "تأثير التنظيمات، تقسيم العراق إلى ثلاث ولايات (بغداد والموصل والبصرة)، تعيين الولاة من إسطنبول مباشرة (35 والياً)، تعيين ولاة مصلحين، والاتصال بالعالم (مدارس أجنبية، تنقيب آثار، برق).", "s": "ثلاث ولايات: بغداد، موصل، بصرة.", "imp": false}]}, {"title": "الوالي مدحت باشا", "points": [{"h": "من هو؟ ", "t": "أشهر الولاة المصلحين، تولى ولاية بغداد ثلاث سنوات (1869–1872) بصلاحيات عسكرية وإدارية واسعة. ورغم قصر المدة أحدث تحولاً كبيراً.", "s": "مصلح العراق: ثلاث سنين وإنجازات كثيرة.", "imp": true}, {"h": "نظام الطابو ", "t": "لتنظيم ملكية الأرض وحل المشاكل العشائرية بإعطاء سند رسمي. إيجابياته: تحديد عائدية الأرض، الحد من النزاعات، الاستقرار وتحسين المعيشة، إصلاح الضرائب. سلبياته: تحول رؤساء العشائر إلى كبار الملاكين وأفرادها إلى فلاحين (بذور الإقطاع).", "s": "الطابو = سند ملكية الأرض.", "imp": true}, {"h": "الإصلاح العسكري ", "t": "طبق التجنيد الإلزامي واعتمد على العراقيين بدل العنصر الأجنبي لضمان ولاء السكان، فتضاعف الجيش، وأنشأ مدرستين عسكريتين في بغداد.", "s": "جيش من أبناء البلد يخلص له.", "imp": true}, {"h": "المدارس الحديثة ", "t": "أولها الرشيدية العسكرية (4 سنوات)، ثم الإعدادية العسكرية (3 سنوات)، ومدرسة الصناعة، والرشيدية الملكية لموظفي الدولة. وأصدر نظام المعارف.", "s": "أول مدرسة = الرشيدية العسكرية.", "imp": true}, {"h": "جريدة زوراء ", "t": "أول جريدة رسمية في العراق، صدر عددها الأول في 15 حزيران 1869 بالعربية والتركية من مطبعة الولاية، واستمرت حتى احتلال بغداد 1917. أطلعت المجتمع على العالم ونشرت الوعي.", "s": "أول جريدة: زوراء 1869.", "imp": true}, {"h": "المواصلات ", "t": "أعاد تشكيل الإدارة النهرية (ثماني بواخر)، وأسس ترامواي بغداد–الكاظمية (افتتح 1871).", "s": "نهر للبواخر، وبر للترامواي.", "imp": true}, {"h": "تحديث المدن وإصلاحات أخرى ", "t": "أنشأ الناصرية والرمادي، ومحاكم مدنية، ومصفى في بعقوبة، ومتنزهاً ومستشفى ومزرعة نموذجية، ومعمل ملابس للجيش، وصندوق قروض، ومضخة ماء لبيوت بغداد.", "s": "مدن وخدمات ومعامل.", "imp": true}]}, {"title": "نتائج الحكم العثماني", "points": [{"h": "النتائج ", "t": "عد العراق مصدراً لتمويل الخزينة، وتزايد المعارضة، وحكم بعض الأسر لنفسها (آل عبد الجليل والعمريين في الموصل)، وتدخل بريطانيا وفرنسا وألمانيا، وشعور العثمانيين بضرورة الإصلاح.", "s": "دولة ضعيفة = معارضة وتدخل أجنبي.", "imp": true}, {"h": "أبرز الانتفاضات ", "t": "انتفاضة كربلاء 1604 على الحاميات العثمانية، وانتفاضة بغداد 1832 بقيادة المفتي عبد الغني آل جميل ضد الوالي علي رضا، وقضي عليها بقصف محلة المفتي (قنبر علي) بالمدفعية.", "s": "1604 كربلاء، 1832 بغداد.", "imp": true}]}], "timeline": [{"year": "1514", "title": "معركة جالديران", "t": "انتصر سليم الأول على الصفويين واحتل تبريز."}, {"year": "1534", "title": "احتلال بغداد", "t": "على يد سليمان القانوني."}, {"year": "1604", "title": "انتفاضة كربلاء", "t": "على الحاميات العثمانية."}, {"year": "1832", "title": "انتفاضة بغداد", "t": "بقيادة المفتي عبد الغني آل جميل."}, {"year": "1839", "title": "مرسوم كلخانة", "t": "بداية التنظيمات."}, {"year": "1856", "title": "خط همايون", "t": "المرسوم الإصلاحي الثاني."}, {"year": "1869", "title": "مدحت باشا والياً", "t": "وصدور جريدة زوراء في 15 حزيران."}, {"year": "1871", "title": "ترامواي بغداد–الكاظمية", "t": "من إصلاحات مدحت باشا."}, {"year": "1876", "title": "أول دستور عثماني", "t": "من ثمار الإصلاح."}, {"year": "1917", "title": "خروج العثمانيين من بغداد", "t": "ونهاية عهدهم."}], "quiz": {"mcq": [{"q": "متى وقعت معركة جالديران؟", "o": ["1514", "1534", "1604", "1869"]}, {"q": "من احتل بغداد سنة 1534؟", "o": ["سليمان القانوني", "سليم الأول", "مدحت باشا", "عثمان بن أرطغرل"]}, {"q": "أول جريدة رسمية في العراق؟", "o": ["زوراء", "الحدباء", "العرب", "العراق"]}, {"q": "أول مدرسة أسسها مدحت باشا؟", "o": ["الرشيدية العسكرية", "الإعدادية العسكرية", "الرشيدية الملكية", "مدرسة الصناعة"]}, {"q": "من قاد انتفاضة بغداد 1832؟", "o": ["عبد الغني آل جميل", "علي رضا", "مدحت باشا", "عثمان بن أرطغرل"]}, {"q": "كم ولاية قسم العراق؟", "o": ["ثلاث", "اثنتان", "أربع", "خمس"]}], "tf": [{"q": "سمي العثمانيون نسبة إلى عثمان بن أرطغرل", "a": 1, "why": ""}, {"q": "تولى مدحت باشا ولاية بغداد عشر سنوات", "a": 0, "why": "ثلاث سنوات"}, {"q": "نظام الطابو ساعد على الحد من النزاعات العشائرية", "a": 1, "why": ""}, {"q": "صدرت زوراء بالعربية فقط", "a": 0, "why": "بالعربية والتركية"}], "fill": [{"q": "انتصر سليم الأول في معركة ___", "a": "جالديران"}, {"q": "مرسوم كلخانة وخط ___", "a": "همايون"}, {"q": "أنشأ مدحت باشا مدينتي الناصرية و___", "a": "الرمادي"}], "match": [["1514", "جالديران"], ["1534", "احتلال بغداد"], ["1832", "انتفاضة بغداد"], ["1869", "جريدة زوراء"], ["1604", "انتفاضة كربلاء"]], "essay": [{"type": "علل", "q": "سميت الدولة العثمانية بهذا الاسم", "a": "نسبة إلى جدهم الأكبر عثمان بن أرطغرل."}, {"type": "علل", "q": "اعتماد مدحت باشا على العراقيين في الجيش", "a": "لضمان ولاء السكان."}, {"type": "علل", "q": "دور الطابو في الحد من النزاعات", "a": "لأنه حدد ملكية الأرض وأقر حقوق مالكها بسند رسمي."}, {"type": "عدّد", "q": "نتائج الحكم العثماني", "a": "تمويل الخزينة، تزايد المعارضة، حكم أسر محلية لنفسها، تدخل الدول الأوروبية، الشعور بضرورة الإصلاح."}]}}, {"id": "c4", "unit": "التاريخ", "title": "المصالح البريطانية في العراق حتى 1945", "icon": "⚔️", "topics": [{"title": "المصالح البريطانية", "points": [{"h": "لماذا اتجه الأوربيون شرقاً؟ ", "t": "بدأ التوسع الأوربي نحو الشرق في القرن السادس عشر بسبب الاستكشافات الجغرافية التي تبعها اندفاع رؤوس الأموال إلى المناطق الجديدة.", "s": "اكتشفوا طرقاً جديدة فذهبت أموالهم وراءها.", "imp": false}, {"h": "لماذا العراق مهم لبريطانيا؟ ", "t": "موقعه طريق رئيس إلى الهند (درة التاج البريطاني)، وهو أقصر الطرق بين البحر المتوسط والخليج العربي، وقد سميت الهند بذلك لأهميتها الاقتصادية لبريطانيا.", "s": "العراق جسر بريطانيا إلى الهند.", "imp": true}, {"h": "الطرق إلى الهند ", "t": "رأس الرجاء الصالح (قليل الأهمية)، وطريق مصر والبحر الأحمر، وطريق العراق وهو المفضل لأنه أقصر الطرق قبل فتح قناة السويس.", "s": "أقصر طريق = العراق.", "imp": true}, {"h": "رحلات الأنهار ", "t": "أرسلت بريطانيا رحلات لمعرفة صلاحية دجلة والفرات للملاحة، أولها رحلة الضابط جسني في الفرات (1830–1831)، ثم رحلات أخرى منها رحلة لنج الذي أسس شركة نهرية في بغداد. وأكدت أهمية العراق ووجوب جعله منطقة نفوذ.", "s": "يدرسون الأنهار ليستعملوها.", "imp": false}, {"h": "السكك الحديد والتجارة ", "t": "دعت بريطانيا سنة 1857 لمد سكة حديد الفرات. وكانت تصدر للعراق الأقمشة والحديد والشاي والسكر، وتأخذ منه الصوف والقمح والتمر والسمسم والجلود.", "s": "تبيع مصنوعات وتأخذ مواد خام.", "imp": false}, {"h": "التنافس الألماني البريطاني ", "t": "بدأ بالاهتمام بالآثار ثم تطور إلى مشروع سكة حديد برلين–بغداد، وجاءت تجارة ألمانيا بالبصرة بالمرتبة الثانية، فعدته بريطانيا خطراً على مصالحها.", "s": "ألمانيا تنافس فخافت بريطانيا.", "imp": false}]}, {"title": "احتلال العراق في الحرب العالمية الأولى", "points": [{"h": "دخول الحرب ", "t": "نشبت الحرب العالمية الأولى 1914 ودخلت الدولة العثمانية مع ألمانيا والنمسا ضد بريطانيا وفرنسا وروسيا، فنزلت القوات البريطانية في الفاو في تشرين الثاني 1914 ثم احتلت البصرة والقرنة.", "s": "الحرب فتحت باب الاحتلال.", "imp": true}, {"h": "لماذا احتلت القرنة؟ ", "t": "لموقعها عند ملتقى دجلة والفرات، ولتأمين الغذاء والمؤن، ولتأثيرها المعنوي في العشائر العراقية.", "s": "عند ملتقى النهرين.", "imp": false}, {"h": "معركة الشعيبة ", "t": "وقعت في نيسان 1915 بين البريطانيين من جهة والعثمانيين والمتطوعين العراقيين من جهة، وانتصر البريطانيون وانسحب العثمانيون إلى الناصرية، وانتحر قائدهم سليمان العسكري.", "s": "1915 الشعيبة: خسرها العثمانيون.", "imp": true}, {"h": "أسباب أهمية الشعيبة ", "t": "حطمت معنويات الجيش العثماني بعد خسائره وانتحار قائده، وكشفت سوء تخطيطه ونقص سلاحه ومؤنه، وأكدت للعراقيين أن العثمانيين لا يستطيعون التصدي لبريطانيا.", "s": "معنويات + تخطيط + سلاح + قناعة.", "imp": true}, {"h": "العمارة والناصرية 1915 ", "t": "احتلتهما بريطانيا للسيطرة على رأس الخليج العربي وإبعاد العثمانيين، ومنعهم من تنظيم قواتهم، واستعادة هيبتها، وحماية مصالحها النفطية.", "s": "الهدف حماية الخليج والنفط.", "imp": false}, {"h": "حصار الكوت ", "t": "تقدم القائد طاوزند نحو بغداد ثم تراجع إلى الكوت، فحاصره العثمانيون نحو خمسة أشهر بقيادة الألماني فون دركولتز حتى نفدت مؤنه واستسلم في 29 نيسان 1916.", "s": "حصار ثم جوع ثم استسلام.", "imp": true}, {"h": "احتلال بغداد والموصل ", "t": "احتل الجنرال ستانلي مود بغداد في 11 آذار 1917 وأذاع بياناً قال فيه إنهم جاءوا محررين لا فاتحين. ثم أعلنت هدنة مودروس 1918، ودخل الجنرال مارشال الموصل في تشرين الثاني 1918.", "s": "1917 بغداد، 1918 الموصل.", "imp": true}]}, {"title": "الانتداب وثورة العشرين", "points": [{"h": "ما هو الانتداب؟ ", "t": "نوع من الاستعمار يشبه الاحتلال في أهدافه، اقترحه الجنرال سمطس من اتحاد جنوب أفريقيا لوضع الشعوب المنفصلة عن الدولة العثمانية تحت إشراف دولة كبرى، ونصت عليه المادة 22 من ميثاق عصبة الأمم.", "s": "احتلال باسم جديد.", "imp": true}, {"h": "سان ريمو وسيفر ", "t": "في مؤتمر سان ريمو (نيسان 1920) وزع الحلفاء الانتدابات: لبريطانيا العراق وشرق الأردن وفلسطين، ولفرنسا سوريا ولبنان. ثم اعترفت الدولة العثمانية بانفصال العراق في معاهدة سيفر (10 آب 1920).", "s": "بريطانيا: العراق، فرنسا: سوريا.", "imp": true}, {"h": "لائحة الانتداب ", "t": "قانون أساسي للعراق خلال ثلاث سنوات، وبقاء قوة عسكرية بريطانية، وإدارة بريطانيا للعلاقات الخارجية، وعدم التنازل عن أراضي العراق، وإلغاء الامتيازات الأجنبية، ونظام قضائي يضمن مصالح الأجانب، وعدم التمييز بين رعايا أعضاء العصبة.", "s": "بريطانيا تمسك الجيش والخارجية.", "imp": true}, {"h": "الجمعيات السرية ", "t": "جمعية العهد العراقية: سرية تأسست في دمشق 1919 وطالبت باستقلال العراق وحكم ملكي دستوري برئاسة أحد أنجال الشريف حسين. وجمعية حرس الاستقلال: تأسست ببغداد 1919 وطالبت بالاستقلال التام.", "s": "العهد في دمشق، والحرس في بغداد.", "imp": true}, {"h": "أسباب الثورة الداخلية ", "t": "تدهور الاقتصاد، والضرائب الباهظة، وسوء الإدارة العسكرية والسخرة، وتسلط الموظفين الأجانب، وخيبة الأمل من السياسة البريطانية، ودور رجال الدين، ونفي الوطنيين.", "s": "ظلم وضرائب ووعود كاذبة.", "imp": true}, {"h": "أسباب الثورة الخارجية ", "t": "الثورة العربية 1916، والثورة المصرية 1919، وقيام دولة سوريا الملكية 1920، ووعود المنتصرين بحق تقرير المصير.", "s": "ثورات الجيران شجعت العراقيين.", "imp": false}, {"h": "ثورة العشرين ", "t": "اندلعت في 30 حزيران 1920 بعد أن أطلق رجال الشيخ شعلان أبي الجون سراحه من سجن الرميثة، وامتدت من الجنوب إلى الشمال نحو خمسة أشهر.", "s": "بدأت من الرميثة.", "imp": true}, {"h": "معركة الرارنجية ", "t": "أهم معارك الثورة، في الرستمية بين الحلة والكفل، انتصر فيها الثوار بأسلحة بسيطة وغنموا مدفعاً ضربوا به الباخرة فاير فلاي، وأثارت حماس العشائر للانضمام.", "s": "نصر كبير بسلاح بسيط.", "imp": true}, {"h": "الثورة في بقية المناطق ", "t": "في ديالى سيطر الثوار على بعقوبة، وفي الأنبار قاد الشيخ ضاري المحمود الثورة وقتل الضابط لجمن، وفي كردستان أنزل الأهالي العلم البريطاني وأقاموا حكومة مؤقتة وخاضوا معارك قرب الزاب الكبير.", "s": "الثورة شملت كل العراق.", "imp": false}, {"h": "نتائج ثورة العشرين ", "t": "من أهم أسباب تأسيس الدولة العراقية الحديثة وتشكيل الحكومة المؤقتة، وأثبتت فشل الإدارة البريطانية المباشرة، ووحدت الشعب بكل فئاته، وكشفت نضجه السياسي، وأضعفت مركز بريطانيا، وألهمت الثورات العربية. انتهت عسكرياً لصالح البريطانيين وسياسياً لصالح الثوار.", "s": "خسرنا الحرب وربحنا الدولة.", "imp": true}]}, {"title": "تأسيس الدولة العراقية", "points": [{"h": "الحكومة المؤقتة ", "t": "تشكلت في 25 تشرين الأول 1920 برئاسة نقيب أشراف بغداد عبد الرحمن النقيب، لتحكم بإشراف بريطاني حتى انتخاب مجلس نيابي.", "s": "أول حكومة: النقيب.", "imp": true}, {"h": "مؤتمر القاهرة ", "t": "عقد في آذار 1921 بدعوة وزير المستعمرات تشرشل، وحضره وفد العراق برئاسة المندوب السامي برسي كوكس، وتقرر فيه ترشيح الأمير فيصل بن الحسين لعرش العراق.", "s": "القاهرة 1921 = فيصل.", "imp": true}, {"h": "لماذا فيصل؟ ", "t": "لأنه مؤهل لإدارة دولة حديثة، ومقبول لمشاركته العراقيين في الثورة العربية، ولتحسين سمعة بريطانيا، ولأن فرنسا أسقطت حكمه في سوريا (معركة ميسلون 1920).", "s": "معروف ومقبول.", "imp": true}, {"h": "تتويج فيصل ", "t": "توج ملكاً على العراق في 23 آب 1921 على أن تكون حكومته دستورية نيابية ديمقراطية مقيدة بالقانون.", "s": "23 آب 1921.", "imp": true}, {"h": "معاهدة 1922 ", "t": "وقعت في 10 تشرين الأول 1922. أرادها العراقيون لتحل محل الانتداب، وأرادت بريطانيا بها تثبيت الانتداب ومصالحها. ورفضها الشعب.", "s": "المعاهدة = انتداب بثوب آخر.", "imp": true}, {"h": "المجلس التأسيسي ", "t": "افتتح في 27 آذار 1924، ومهامه: المصادقة على معاهدة 1922، وتشريع القانون الأساسي، وقانون انتخاب مجلس النواب.", "s": "معاهدة + دستور + انتخابات.", "imp": false}, {"h": "القانون الأساسي ", "t": "هو دستور العراق، ضم 123 مادة في عشرة أبواب، صادق عليه المجلس التأسيسي في تموز 1924 ونشر 1925، وظل نافذاً حتى ثورة 14 تموز 1958.", "s": "أول دستور عراقي.", "imp": true}, {"h": "معاهدة 1930 ", "t": "وقعت في 30 حزيران 1930: يقدم العراق المساعدات لبريطانيا في الحرب، وتمنح بريطانيا امتيازات، وتنفذ عند دخول العراق عصبة الأمم، ومدتها 25 سنة.", "s": "25 سنة ومقابلها العصبة.", "imp": true}, {"h": "دخول عصبة الأمم ", "t": "قبل العراق عضواً في 3 تشرين الأول 1932 وأصبح دولة مستقلة ومثله نوري السعيد، وهو أول مندوب عربي.", "s": "1932 استقلال.", "imp": true}, {"h": "شروط إنهاء الانتداب ", "t": "حكومة مستقلة وإدارة منظمة، والقدرة على حفظ الوحدة والاستقلال، وحفظ الأمن، وموارد مالية كافية، وقوانين وقضاء يضمن العدل للجميع.", "s": "حكومة، وحدة، أمن، مال، عدل.", "imp": true}]}, {"title": "من الملك غازي إلى 1945", "points": [{"h": "وفاة فيصل وتولي غازي ", "t": "توفي الملك فيصل الأول في سويسرا في أيلول 1933 بانسداد الشرايين، فتولى ابنه غازي، وكانت له شعبية لمواقفه الوطنية ومعاداته للإنكليز.", "s": "فيصل ثم غازي.", "imp": true}, {"h": "وفاة الملك غازي ", "t": "توفي في 4 نيسان 1939 إثر اصطدام سيارته بعمود كهرباء قرب قصر الزهور، واتهم الرأي العام بريطانيا بتدبير الحادث بسبب مواقفه الوطنية. فنودي بابنه الطفل فيصل الثاني ملكاً بوصاية خاله عبد الإله.", "s": "غازي 1939، ثم فيصل الثاني.", "imp": true}, {"h": "العراق والحرب العالمية الثانية ", "t": "ساءت الأوضاع التجارية والمالية واحتكرت المواد الغذائية وارتفعت الأسعار وفرضت الرقابة على الصحف. والتزم العراق بمعاهدة 1930. وكان الوضع قبيل الحرب غير مستقر.", "s": "غلاء ورقابة.", "imp": false}, {"h": "العقداء الأربعة ", "t": "صلاح الدين الصباغ وفهمي سعيد ومحمود سلمان وكامل شبيب، قادة في الجيش عارضوا زج الجيش في الحرب إلى جانب بريطانيا.", "s": "أربعة ضباط وطنيين.", "imp": true}, {"h": "حكومة الدفاع الوطني ", "t": "شكلها رشيد عالي الكيلاني والعقداء سنة 1941 بعد هرب الوصي عبد الإله إلى البصرة، وعزله مجلس الأمة وعين الشريف شرف وصياً.", "s": "الكيلاني 1941.", "imp": true}, {"h": "الاحتلال البريطاني الثاني ", "t": "بدأ القصف البريطاني في 2 أيار 1941 قرب الحبانية، وقاومه الشعب وأفتى العلماء بالجهاد، ثم انتهى بانتصار بريطانيا وعودة الوصي وإعدام العقداء، أما الكيلاني فكان خارج العراق.", "s": "أيار 1941.", "imp": true}, {"h": "العراق والأمم المتحدة ", "t": "دعت أمريكا العراق لحضور مؤتمر سان فرانسيسكو 1945 لأنه وقف مع الحلفاء منذ 1943، فمثله وزير الخارجية أرشد العمري، وأصبح عضواً مؤسساً.", "s": "العراق من المؤسسين.", "imp": true}]}], "timeline": [{"year": "1914", "title": "احتلال الفاو والبصرة", "t": "بداية الاحتلال البريطاني."}, {"year": "1915", "title": "معركة الشعيبة", "t": "انتصار البريطانيين."}, {"year": "1916", "title": "استسلام طاوزند", "t": "بعد حصار الكوت."}, {"year": "1917", "title": "احتلال بغداد", "t": "على يد الجنرال مود في 11 آذار."}, {"year": "1918", "title": "دخول الموصل", "t": "بعد هدنة مودروس."}, {"year": "1920", "title": "ثورة العشرين", "t": "اندلعت في 30 حزيران."}, {"year": "1921", "title": "تتويج فيصل الأول", "t": "23 آب."}, {"year": "1922", "title": "المعاهدة الأولى", "t": "10 تشرين الأول."}, {"year": "1924", "title": "المجلس التأسيسي والدستور", "t": "القانون الأساسي."}, {"year": "1930", "title": "معاهدة 1930", "t": "30 حزيران."}, {"year": "1932", "title": "دخول عصبة الأمم", "t": "3 تشرين الأول."}, {"year": "1933", "title": "غازي ملكاً", "t": "بعد وفاة فيصل الأول."}, {"year": "1939", "title": "وفاة غازي", "t": "4 نيسان."}, {"year": "1941", "title": "حكومة الدفاع الوطني", "t": "ثم الاحتلال الثاني."}, {"year": "1945", "title": "عضوية الأمم المتحدة", "t": "عضو مؤسس."}], "quiz": {"mcq": [{"q": "متى احتلت بريطانيا بغداد؟", "o": ["1917", "1914", "1920", "1921"]}, {"q": "من اقترح نظام الانتداب؟", "o": ["سمطس", "مود", "تشرشل", "كوكس"]}, {"q": "أين اندلعت شرارة ثورة العشرين؟", "o": ["الرميثة", "الموصل", "البصرة", "الكوت"]}, {"q": "متى توج فيصل الأول؟", "o": ["23 آب 1921", "30 حزيران 1920", "10 تشرين الأول 1922", "3 تشرين الأول 1932"]}, {"q": "من رئيس الحكومة المؤقتة؟", "o": ["عبد الرحمن النقيب", "نوري السعيد", "رشيد عالي الكيلاني", "عبد المحسن السعدون"]}, {"q": "متى دخل العراق عصبة الأمم؟", "o": ["1932", "1922", "1930", "1945"]}, {"q": "من القائد البريطاني المحاصر في الكوت؟", "o": ["طاوزند", "مود", "مارشال", "جسني"]}, {"q": "المؤتمر الذي وزع الانتدابات؟", "o": ["سان ريمو", "القاهرة", "سيفر", "سان فرانسيسكو"]}], "tf": [{"q": "انتصر العثمانيون في معركة الشعيبة.", "a": 0, "why": "انتصر البريطانيون."}, {"q": "تأسست جمعية العهد العراقية في دمشق.", "a": 1, "why": ""}, {"q": "فرضت بريطانيا انتدابها على سوريا.", "a": 0, "why": "على العراق، وسوريا لفرنسا."}, {"q": "ظل القانون الأساسي نافذاً حتى 1958.", "a": 1, "why": ""}, {"q": "توفي الملك غازي في سويسرا.", "a": 0, "why": "الذي توفي في سويسرا هو فيصل الأول."}], "fill": [{"q": "قائد العثمانيين في الشعيبة ___", "a": "سليمان العسكري"}, {"q": "مدة معاهدة 1930 ___ سنة", "a": "25"}, {"q": "أسقطت فرنسا حكومة فيصل في سوريا في معركة ___", "a": "ميسلون"}, {"q": "وصي الملك فيصل الثاني هو ___", "a": "عبد الإله"}], "match": [["مود", "احتلال بغداد"], ["سمطس", "نظام الانتداب"], ["تشرشل", "الدعوة لمؤتمر القاهرة"], ["أرشد العمري", "مؤتمر الأمم المتحدة"], ["ضاري المحمود", "الثورة في الأنبار"]], "essay": [{"type": "علل", "q": "اتهم الرأي العام بريطانيا بتدبير حادث مقتل الملك غازي.", "a": "بسبب مواقفه المعادية لبريطانيا ومواقفه الوطنية والعربية المعلنة مما أثار غضبها."}, {"type": "علل", "q": "تأخرت مفاوضات معاهدة 1922 أكثر من مرة.", "a": "لأن الملك فيصل والحكومة والشعب رفضوا الانتداب رفضاً قاطعاً وطلبوا التعديل بما يضمن السيادة."}]}}, {"id": "c5", "unit": "التربية الوطنية", "title": "القيم الوطنية والاجتماعية", "icon": "🤝", "topics": [{"title": "القيم الوطنية", "points": [{"h": "ما هي القيم؟ ", "t": "مجموعة من المعايير والمبادئ والضوابط الأخلاقية التي توجه سلوك الفرد وتجنبه الخطأ. وتحقق: تقوية الروابط، والعدالة والاستقرار، والمساواة، والسلم.", "s": "القيم بوصلة أخلاقك.", "imp": true}, {"h": "القيم الوطنية ", "t": "مبادئ وضوابط تحدد سلوك المواطن في مجتمعه، وتتمثل بالمواطنة الصالحة وحب الوطن والإخلاص والانتماء والولاء له.", "s": "كيف تكون مواطناً صالحاً.", "imp": true}, {"h": "المواطنة ", "t": "كلمة مشتقة من الوطن، وهو المكان الذي يعيش فيه الإنسان، وتتحدد بموجبها الحقوق والواجبات. ومن حقوق المواطن التعليم والعمل والمشاركة السياسية.", "s": "لك حقوق وعليك واجبات.", "imp": true}, {"h": "الانتماء ", "t": "شعور الشخص بانضمامه إلى جماعة تربطه بها علاقة تنعكس إيجاباً على سلوكه. والانتماء للوطن مهم لأنه يقوي علاقة الأفراد والمجتمع فيخاف العدو من المساس بأمنه.", "s": "أنا من هذا الوطن وأحميه.", "imp": true}, {"h": "كيف نجسد الانتماء؟ ", "t": "باحترام القوانين والحفاظ على الممتلكات العامة والنظافة، وبالحوار عند الخلاف ونبذ العنف، وبالترابط وحب الوطن.", "s": "قانون ونظافة وحوار.", "imp": false}, {"h": "المشاركة السياسية ", "t": "حق ديمقراطي ودستوري للبالغين في صنع القرار السياسي: بالترشح للانتخابات أو الانضمام لمؤسسات المجتمع المدني أو تولي المناصب.", "s": "صوتك له قيمة.", "imp": true}, {"h": "العمل التطوعي ", "t": "تخصيص جزء من الوقت للقيام بعمل عام برغبة ذاتية ومن دون مقابل. ومجالاته: الاجتماعي (خيري)، والتربوي (محو الأمية)، والبيئي (التنظيف).", "s": "تساعد بلا أجر.", "imp": true}]}, {"title": "القيم الاجتماعية", "points": [{"h": "القيم الاجتماعية ", "t": "مبادئ فطرية (مكتسبة) تحدد تعامل الفرد مع غيره، قائمة على الأخلاق والاحترام والتسامح والصدق والتكافل دون تمييز.", "s": "أسلوب تعاملك مع الناس.", "imp": true}, {"h": "العلاقات الاجتماعية وأقسامها ", "t": "الروابط بين الأفراد. رسمية: كالتلميذ بإدارة المدرسة. وغير رسمية: كالأسرة والجيران. وقد تكون إيجابية أو سلبية.", "s": "رسمية في العمل، وغير رسمية مع الأهل.", "imp": true}, {"h": "العلاقات الأسرية ", "t": "روابط بين من تجمعهم صلة عائلية، وتتصف بالود والمحبة والتعاطف والتماسك والتعاون والتضحية. وخلافاتها تحل بالتفاهم لأن استمرارها يفككها.", "s": "بيت متعاون.", "imp": true}, {"h": "الجيران ", "t": "تدوم العلاقة بالمحبة والتسامح والابتعاد عن الخلاف والتغاضي عن العيوب وكسب الاحترام والثقة.", "s": "جار متسامح.", "imp": false}, {"h": "الأصدقاء ", "t": "روابط بين المتقاربين في العمر أو الدراسة أو الاهتمامات. ويتابع الأهل أصدقاء أبنائهم لحمايتهم من رفقة السوء.", "s": "اختر صديقك.", "imp": false}, {"h": "أفراد المجتمع ", "t": "صلات تنظمها القوانين والعادات، ويجب أن تقوم على المحبة والاحترام لحفظ أمن المجتمع.", "s": "احترام للجميع.", "imp": false}]}, {"title": "أسس العلاقات", "points": [{"h": "الاحترام المتبادل ", "t": "ركن أساسي لأنه يعبر عن التقدير والمحبة، ومنه احترام المعتقدات والمناسبات وحقوق الآخرين.", "s": "احترم لتُحترم.", "imp": true}, {"h": "الثقة المتبادلة ", "t": "شعور متبادل يعبر عن الإيمان بصدق الآخرين وأمانتهم وإخلاصهم، وأساسها الاحترام وحب الخير وترك سوء الظن.", "s": "أصدقك وتصدقني.", "imp": true}, {"h": "التفاهم والحوار ", "t": "فوائده: تقوية العلاقات، والصبر، والاحترام، وحسن الإصغاء، وحل المشكلات، وترك الغضب.", "s": "تكلم واسمع.", "imp": false}, {"h": "التواصل الاجتماعي ", "t": "يكون صادقاً، كزيارة المرضى والأقارب ومساعدة المحتاجين. وفوائده: تقوية العلاقات، والشعور بالأمن، وزيادة التعاون، ودوام المحبة.", "s": "لا تنقطع عن الناس.", "imp": true}]}], "timeline": [], "quiz": {"mcq": [{"q": "العمل الذي يقوم به الإنسان برغبة ذاتية دون مقابل؟", "o": ["العمل التطوعي", "المواطنة", "الانتماء", "المشاركة السياسية"]}, {"q": "علاقة التلميذ بإدارة المدرسة؟", "o": ["رسمية", "غير رسمية", "أسرية", "صداقة"]}, {"q": "حملات محو الأمية من المجال؟", "o": ["التربوي", "الاجتماعي", "البيئي", "السياسي"]}], "tf": [{"q": "الانتماء للوطن يزيد من قوة الترابط بين الأشخاص.", "a": 1, "why": ""}, {"q": "علاقة الإنسان بجيرانه علاقة رسمية.", "a": 0, "why": "غير رسمية."}, {"q": "المشاركة السياسية حق للبالغين.", "a": 1, "why": ""}], "fill": [{"q": "المواطنة كلمة مشتقة من مصطلح ___", "a": "الوطن"}, {"q": "شعور الإيمان بصدق الآخرين وأمانتهم هو ___ المتبادلة", "a": "الثقة"}], "match": [["الاجتماعي", "الأعمال الخيرية"], ["التربوي", "محو الأمية"], ["البيئي", "تنظيف الشوارع"]], "essay": [{"type": "علل", "q": "الانتماء للوطن أمر في غاية الأهمية.", "a": "لأنه يقوي علاقة الأفراد والمجتمع والوطن، فيخاف العدو من المساس بأمن الوطن."}, {"type": "علل", "q": "يحرص الأهل على متابعة أصدقاء أبنائهم.", "a": "لحمايتهم من الأخطاء والمشكلات التي قد يسببها أصدقاء السوء."}]}}, {"id": "c6", "unit": "التربية الوطنية", "title": "قضايا اجتماعية عامة", "icon": "🌱", "topics": [{"title": "العلم والحقوق", "points": [{"h": "طلب العلم ", "t": "ضرورة لا يستغنى عنها، فبه نتغلب على المصاعب (كاختراع الكهرباء والقطارات)، وهو أساس بناء المجتمع ووسيلة للرفاهية وطريق النجاح ومعرفة الحقوق والواجبات.", "s": "العلم مفتاح كل شيء.", "imp": true}, {"h": "الحقوق والواجبات ", "t": "الفرد لبنة المجتمع، والعلاقة بينهما متبادلة: يتمتع بحقوقه ويؤدي واجباته. وبقدر التزامه بواجباته يضمن حقوقه.", "s": "خذ حقك وأدِّ واجبك.", "imp": true}, {"h": "حقوق الإنسان ", "t": "مبادئ أخلاقية ومعايير اجتماعية تصف السلوك البشري وتترجم بحقوق أساسية لا يجوز المساس بها.", "s": "حقوق لكل إنسان.", "imp": true}, {"h": "من حيث الأهمية ", "t": "أساسية: ضرورية لاستمرار الحياة كالحرية والحياة والمساواة والرأي. وغير أساسية: للرفاهية كحرية التملك وتكوين الجمعيات.", "s": "أساسية للحياة، وغيرها للراحة.", "imp": true}, {"h": "من حيث المستفيدين ", "t": "فردية: تخص الفرد بذاته كالحياة والتعليم والعمل والفكر. وجماعية: تخص المجتمع أو مجموعة كالخدمات العامة.", "s": "لشخص أو لجماعة.", "imp": true}, {"h": "من حيث موضوعها ", "t": "مدنية وسياسية (حق الحياة والدين والرأي والمشاركة والتنقل)، واقتصادية واجتماعية (العمل والسكن والصحة والملكية والزواج)، وبيئية وتنموية (بيئة نظيفة وتنمية وخلوها من الفساد).", "s": "ثلاثة أنواع: سياسية، معيشية، بيئية.", "imp": true}, {"h": "الواجبات ", "t": "كل ما يتعين على الإنسان فعله: تجاه الآخرين (احترام الجار والرأي وأداء الحقوق)، وفي العمل (إتقانه)، وتجاه وطنه (الدفاع عنه والالتزام بالقوانين وحماية الممتلكات).", "s": "مع الناس، وفي العمل، وللوطن.", "imp": true}]}, {"title": "البيئة والتنمية", "points": [{"h": "البيئة ", "t": "المكان الذي تعيش فيه الكائنات الحية مع العناصر غير الحية كالماء والهواء والتربة. وتلوثها من أبرز التحديات بسبب التطور الصناعي.", "s": "كل ما حولنا.", "imp": true}, {"h": "المحافظة على البيئة ", "t": "طاقة نظيفة، وقوانين تحد من التلوث، وتشجيع المشي والدراجة، ونشر الوعي، وإبعاد المدارس والمستشفيات عن الضوضاء، ومعالجة مياه الصرف، وزراعة الأشجار، ومرشحات للمصانع.", "s": "ازرع ونظف وقلل الدخان.", "imp": true}, {"h": "التلوث الضوضائي ", "t": "التعرض المستمر لأصوات عالية غير مرغوب بها.", "s": "الضجيج.", "imp": true}, {"h": "التنمية المستدامة ", "t": "موارد العراق حق للجميع، نحافظ عليها بالترشيد ومنع التلوث والتدوير.", "s": "استعمل ولا تضيّع.", "imp": true}]}, {"title": "النظافة والمرور", "points": [{"h": "النظافة الشخصية ", "t": "الاهتمام بنظافة الجسم والطعام والملابس والكتب والمظهر. قواعدها: غسل اليدين 20 ثانية، ونظافة المرافق، وعدم لمس الوجه بيد وسخة، والمناديل عند العطاس، والمطهر، والتخلص من النفايات يومياً.", "s": "اغسل يديك.", "imp": true}, {"h": "النظافة العامة ", "t": "المحافظة على نظافة البيئة التي يعيش فيها الإنسان: المنزل والمدرسة والأماكن العامة. ونظافة المدرسة تزيد التعاون وتحفظ الصحة وتوفر بيئة للتفوق.", "s": "نظف مكانك.", "imp": false}, {"h": "التوعية المرورية ", "t": "أن يعرف مستعملو الطريق من سائقين ومشاة وراكبي دراجات قواعد المرور لسلامتهم.", "s": "اعرف قواعد الطريق.", "imp": true}, {"h": "السلامة المرورية ", "t": "إجراءات وقائية للحد من الحوادث: الفحص الدوري للمركبات، واتباع العلامات المرورية، والحصول على إجازة السوق.", "s": "صيانة وإشارات وإجازة.", "imp": true}]}, {"title": "الإنترنت والممتلكات", "points": [{"h": "سلبيات الإنترنت ", "t": "ضياع الوقت، والاختراق والتجسس، ومشاكل صحية (العيون والعمود الفقري والسمنة)، والترويج للأفكار السيئة، وتشويه الحقائق والابتزاز.", "s": "سلاح ذو حدين.", "imp": true}, {"h": "الممتلكات العامة ", "t": "كل ما يعود للدولة والمجتمع وهو ملك لجميع المواطنين: المستشفيات والمدارس والطرق والجسور والحدائق. والمحافظة عليها دليل وعي وأمانة، وأكدت الأديان حرمة تخريبها.", "s": "ملك الجميع فاحفظها.", "imp": true}]}], "timeline": [], "quiz": {"mcq": [{"q": "الحقوق الضرورية لاستمرار الحياة هي الحقوق؟", "o": ["الأساسية", "غير الأساسية", "الجماعية", "التنموية"]}, {"q": "التعرض المستمر للأصوات العالية يسمى التلوث؟", "o": ["الضوضائي", "المائي", "الهوائي", "الترابي"]}, {"q": "حق العمل من الحقوق؟", "o": ["الاقتصادية والاجتماعية", "المدنية والسياسية", "البيئية", "التنموية"]}], "tf": [{"q": "الممتلكات العامة ملك لجميع المواطنين.", "a": 1, "why": ""}, {"q": "الإنترنت خالٍ من السلبيات.", "a": 0, "why": "له سلبيات منها ضياع الوقت والتجسس."}, {"q": "من السلامة المرورية الفحص الدوري للمركبات.", "a": 1, "why": ""}], "fill": [{"q": "تقسم حقوق الإنسان من حيث المستفيدين إلى فردية و___", "a": "جماعية"}, {"q": "نغسل اليدين بالماء والصابون ___ ثانية على الأقل", "a": "20"}], "match": [["التدوير", "التنمية المستدامة"], ["الضجيج", "التلوث الضوضائي"], ["إجازة السوق", "السلامة المرورية"], ["الابتزاز", "سلبيات الإنترنت"]], "essay": [{"type": "علل", "q": "سعت جميع الأمم إلى الاهتمام بالعلم.", "a": "لأنه أساس بناء كل مجتمع ووسيلة مهمة لرفاهية الإنسان."}, {"type": "علل", "q": "يعد تلوث البيئة من أبرز التحديات.", "a": "بسبب التطور الصناعي الهائل وما يرافقه من إطلاق ملوثات متنوعة."}]}}],MIN=[{"id": "m1", "year": "2022-2023", "round": "التمهيدي", "page": 194, "questions": [{"n": "س1", "instruction": "عرّف خمساً ممّا يأتي (20 درجة)", "items": [{"id": "m1q1a", "text": "النبات الطبيعي", "chapter": "c1"}, {"id": "m1q1b", "text": "المياه الجوفية", "chapter": "c1"}, {"id": "m1q1c", "text": "التركيب النوعي للسكان", "chapter": "c2"}, {"id": "m1q1d", "text": "جالديران", "chapter": "c3"}, {"id": "m1q1e", "text": "العقداء الأربعة", "chapter": "c4"}, {"id": "m1q1f", "text": "حقوق الإنسان", "chapter": "c6"}]}, {"n": "س2", "instruction": "أ) أملأ الفراغات بما يناسبها لخمس من العبارات الآتية", "items": [{"id": "m1q2a", "text": "يُعدّ إقليم ........... أوسع الأقاليم المناخية في العراق من حيث المساحة.", "chapter": "c1"}, {"id": "m1q2b", "text": "تشغل المنطقة المتموجة نحو ........... % من مساحة العراق.", "chapter": "c1"}, {"id": "m1q2c", "text": "........... من المحاصيل الصيفية تُعد غذاء للسكان ومادة أولية في صناعة الزيوت النباتية.", "chapter": "c2"}, {"id": "m1q2d", "text": "تتركز صناعة الزجاج في محافظة ........... .", "chapter": "c2"}, {"id": "m1q2e", "text": "وقعت معركة ........... بين الثوار والقوات البريطانية في منطقة الرستمية بين الحلة والكفل.", "chapter": "c4"}, {"id": "m1q2f", "text": "........... هي شعور متبادل يعبّر عن الإيمان بصدق الآخرين وأمانتهم وإخلاصهم.", "chapter": "c5"}]}, {"n": "س2", "instruction": "ب)", "items": [{"id": "m1q2g", "text": "اكتب عن نهر دجلة من المنبع حتى دخوله الأراضي العراقية، وما اسم أول روافده داخل العراق؟", "chapter": "c1"}]}, {"n": "س3", "instruction": "علل خمساً ممّا يأتي (20 درجة)", "items": [{"id": "m1q3a", "text": "تعاني منطقة السهل الرسوبي من صعوبة كبيرة في تصريف المياه.", "chapter": "c1"}, {"id": "m1q3b", "text": "انعدام سقوط الأمطار في فصل الصيف.", "chapter": "c1"}, {"id": "m1q3c", "text": "ارتفاع معدلات النمو السكاني في العراق.", "chapter": "c2"}, {"id": "m1q3d", "text": "تُعد ثورة العشرين في العراق حدثاً مهماً في تاريخه المعاصر.", "chapter": "c4"}, {"id": "m1q3e", "text": "دعت بريطانيا عام ١٨٥٧م إلى مد سكّة حديد الفرات.", "chapter": "c4"}, {"id": "m1q3f", "text": "سعت جميع الأمم والمجتمعات إلى الاهتمام بالعلم والمعرفة.", "chapter": "c6"}]}, {"n": "س4", "instruction": "أ) ارسم خريطة العراق موضّحاً عليها نهري دجلة والفرات، ثمّ عيّن عليها ثلاثة من المواقع الآتية", "items": [{"id": "m1q4a", "text": "ارسم خريطة العراق موضّحاً عليها نهري دجلة والفرات، ثمّ عيّن عليها ثلاثة من المواقع الآتية: إقليم مناخ السهوب، السهل الرسوبي، مصفى الدورة، هور الحمّار", "chapter": "c1", "type": "map", "places": ["إقليم مناخ السهوب", "السهل الرسوبي", "مصفى الدورة", "هور الحمّار"]}]}, {"n": "س4", "instruction": "ب)", "items": [{"id": "m1q4b", "text": "عدّد خمساً من الإصلاحات التي قام بها الوالي (مدحت باشا) في العراق.", "chapter": "c3"}]}, {"n": "س5", "instruction": "أ) اكتب كلمة (صح) أمام العبارة الصحيحة وكلمة (خطأ) أمام العبارة غير الصحيحة لكل ممّا يأتي", "items": [{"id": "m1q5a", "text": "مد سكة حديد (برلين – بغداد) يُعدّ هدفاً توسعياً لبريطانيا في ممتلكات الدولة العثمانية.", "chapter": "c4"}, {"id": "m1q5b", "text": "تتميّز طرق النقل البرية بأنّها الأوسع انتشاراً والأكثر طولاً.", "chapter": "c2"}, {"id": "m1q5c", "text": "ترتبط السياحة البيئية بالأماكن الدينية.", "chapter": "c2"}, {"id": "m1q5d", "text": "القيم الاجتماعية هي مجموعة من المبادئ الفطرية المكتسبة التي تحدد تعامل الفرد مع غيره.", "chapter": "c5"}, {"id": "m1q5e", "text": "فرض الانتداب البريطاني على العراق وسوريا ولبنان بعد مؤتمر سان ريمو.", "chapter": "c4"}]}, {"n": "س5", "instruction": "ب)", "items": [{"id": "m1q5f", "text": "لماذا يوصف الاقتصاد العراقي بأنّه (اقتصاد أحادي الجانب)؟ وما الخصائص الأساسية لتجارة العراق الخارجية؟", "chapter": "c2"}]}, {"n": "س6", "instruction": "أ)", "items": [{"id": "m1q6a", "text": "(من نتائج الحكم العثماني في العراق تزايد المعارضة العراقية ضد العثمانيين). وضّح هذه العبارة معززاً إجابتك بأبرز الانتفاضات.", "chapter": "c3"}]}, {"n": "س6", "instruction": "ب) أجب عن أولاً أو ثانياً", "items": [{"id": "m1q6b", "text": "أولاً: عدّد أهم مشاريع السيطرة والخزن المقامة على نهر الفرات.", "chapter": "c1"}, {"id": "m1q6c", "text": "ثانياً: عدّد خمسة من المطارات الدولية في العراق.", "chapter": "c2"}]}]}, {"id": "m2", "year": "2023-2024", "round": "التمهيدي", "page": 195, "questions": [{"n": "س1", "instruction": "عرّف خمساً ممّا يأتي (20 درجة)", "items": [{"id": "m2q1a", "text": "وادي حوران", "chapter": "c1"}, {"id": "m2q1b", "text": "الطقس", "chapter": "c1"}, {"id": "m2q1c", "text": "الأهوار الوسطى", "chapter": "c1"}, {"id": "m2q1d", "text": "مدحت باشا", "chapter": "c3"}, {"id": "m2q1e", "text": "معركة الشعيبة", "chapter": "c4"}, {"id": "m2q1f", "text": "المواطنة", "chapter": "c5"}]}, {"n": "س2", "instruction": "أ) اكتب كلمة (صح) أمام العبارة الصحيحة وكلمة (خطأ) أمام العبارة غير الصحيحة", "items": [{"id": "m2q2a", "text": "يتمثل إقليم مناخ البحر المتوسط ضمن منطقة السهل الرسوبي.", "chapter": "c1"}, {"id": "m2q2b", "text": "للمياه الجوفية أهمية كبيرة في المناطق ذات المناخ الصحراوي.", "chapter": "c1"}, {"id": "m2q2c", "text": "ترتبط السياحة البيئية بالأماكن الدينيه.", "chapter": "c2"}, {"id": "m2q2d", "text": "أتهم الرأي العام في العراق بريطانيا بتدبير حادث مقتل الملك (غازي).", "chapter": "c4"}, {"id": "m2q2e", "text": "النظافة العامة تعني المحافظة على نظافة البيئة التي يعيش فيها الإنسان.", "chapter": "c6"}]}, {"n": "س2", "instruction": "ب) ارسم خريطة العراق موضّحاً عليها نهري دجلة والفرات، ثمّ عيّن عليها ثلاثة من المواقع الآتية", "items": [{"id": "m2q2f", "text": "ارسم خريطة العراق موضّحاً عليها نهري دجلة والفرات، ثمّ عيّن عليها ثلاثة من المواقع الآتية: حقل جمبور، هور الحويزة، السهل الرسوبي، بحيرة الثرثار", "chapter": "c1", "type": "map", "places": ["حقل جمبور", "هور الحويزة", "السهل الرسوبي", "بحيرة الثرثار"]}]}, {"n": "س3", "instruction": "علل خمساً ممّا يأتي (20 درجة)", "items": [{"id": "m2q3a", "text": "تُعدّ المنطقة الجبلية في العراق أحد أهم المصادر المائية.", "chapter": "c1"}, {"id": "m2q3b", "text": "ارتفاع معدلات النمو السكّاني في العراق.", "chapter": "c2"}, {"id": "m2q3c", "text": "تطوّر طرق النقل الجوية في العراق.", "chapter": "c2"}, {"id": "m2q3d", "text": "تدّخل القوى الأوربية لا سيّما البريطانية والفرنسية والألمانية في أوضاع العراق خلال الحكم العثماني.", "chapter": "c3"}, {"id": "m2q3e", "text": "تسمية الهند بـ (درّة التاج البريطاني).", "chapter": "c4"}, {"id": "m2q3f", "text": "سعت جميع المجتمعات إلى الاهتمام بالعِلْم.", "chapter": "c6"}]}, {"n": "س4", "instruction": "أ) أجب عن فرعين ممّا يأتي", "items": [{"id": "m2q4a", "text": "يوصف الاقتصاد العراقي بأنّه (اقتصاد أحادي الجانب)، وضّح ذلك، ثمّ عدّد الخصائص الأساسية لتجارة العراق الخارجية.", "chapter": "c2"}]}, {"n": "س4", "instruction": "ب) أجب عن فرعين ممّا يأتي", "items": [{"id": "m2q4b", "text": "عدّد الشروط الواجب توافرها في أية دولة تريد إنهاء الانتداب.", "chapter": "c4"}]}, {"n": "س4", "instruction": "جـ) أجب عن فرعين ممّا يأتي", "items": [{"id": "m2q4c", "text": "أين يتركز الكبريت في العراق؟ وما أهم استعمالاته؟", "chapter": "c2"}]}, {"n": "س5", "instruction": "أ) املأ الفراغات الآتية بما يناسبها (10 درجات)", "items": [{"id": "m2q5a", "text": "المنخفضات الجوية القادمة من ........... هي السبب الرئيس لتساقط الأمطار في العراق.", "chapter": "c1"}, {"id": "m2q5b", "text": "من أهم أنواع الرز الذي تكثر زراعته في منطقة الفرات الأوسط هو ............. .", "chapter": "c2"}, {"id": "m2q5c", "text": "يُعدّ نهر .......... ثاني أطول نهر عربي بعد نهر النيل.", "chapter": "c1"}, {"id": "m2q5d", "text": "للثروات المعدنية دوراً مهماً في الاقتصاد العراقي وفي مقدمتها ............. .", "chapter": "c2"}, {"id": "m2q5e", "text": "أول مدرسة أسّسها الوالي (مدحت باشا) في العراق هي .............. .", "chapter": "c3"}]}, {"n": "س5", "instruction": "ب) انسب المشاريع الآتية إلى أنهارها لخمس ممّا يأتي (5 درجات)", "items": [{"id": "m2q5f", "text": "بحيرة الحبانية", "chapter": "c1"}, {"id": "m2q5g", "text": "سدّة الكوت", "chapter": "c1"}, {"id": "m2q5h", "text": "سد دوكان", "chapter": "c1"}, {"id": "m2q5i", "text": "سدّة الهندية", "chapter": "c1"}, {"id": "m2q5j", "text": "سدّة العمارة", "chapter": "c1"}, {"id": "m2q5k", "text": "سدّة ديالى", "chapter": "c1"}]}, {"n": "س5", "instruction": "جـ) (5 درجات)", "items": [{"id": "m2q5l", "text": "ماذا نعني بالعلاقة الأسرية؟ وما أهم صفاتها؟", "chapter": "c5"}]}, {"n": "س6", "instruction": "أ) أجب عن فرعين ممّا يأتي", "items": [{"id": "m2q6a", "text": "عدّد (خمساً) من مشاكل القطاع الزراعي في العراق.", "chapter": "c2"}]}, {"n": "س6", "instruction": "ب) أجب عن فرعين ممّا يأتي", "items": [{"id": "m2q6b", "text": "عدّد (خمساً) من نتائج ثورة العشرين في العراق.", "chapter": "c4"}]}, {"n": "س6", "instruction": "جـ) أجب عن فرعين ممّا يأتي", "items": [{"id": "m2q6c", "text": "وضّح دور العوامل الإدارية والدينية في توزيع سكان العراق.", "chapter": "c2"}]}]}, {"id": "m3", "year": "2022-2023", "round": "الدور الأول", "page": 196, "questions": [{"n": "س1", "instruction": "عرّف خمساً ممّا يأتي (20 درجة)", "items": [{"id": "m3q1a", "text": "المناخ", "chapter": "c1"}, {"id": "m3q1b", "text": "شط العرب", "chapter": "c1"}, {"id": "m3q1c", "text": "نمو السكان", "chapter": "c2"}, {"id": "m3q1d", "text": "مدحت باشا", "chapter": "c3"}, {"id": "m3q1e", "text": "جمعية العهد العراقية", "chapter": "c4"}, {"id": "m3q1f", "text": "المواطنة", "chapter": "c5"}]}, {"n": "س2", "instruction": "أ) اكتب كلمة (صح) أمام العبارة الصحيحة وكلمة (خطأ) أمام العبارة غير الصحيحة لكل ممّا يأتي", "items": [{"id": "m3q2a", "text": "يُعدّ تلوّث البيئة من أبرز التحديات التي تواجهها المجتمعات اليوم.", "chapter": "c6"}, {"id": "m3q2b", "text": "توفي الملك (غازي) في سويسرا بمرض انسداد الشرايين.", "chapter": "c4"}, {"id": "m3q2c", "text": "مد سكة حديد (برلين – بغداد) يُعدّ هدفاً توسعياً لألمانيا في ممتلكات الدولة العثمانية.", "chapter": "c4"}, {"id": "m3q2d", "text": "كان اهتمام السلاطين العثمانيين بالعراق على أساس أنه مصدر من مصادر تمويل الخزانة العثمانية.", "chapter": "c3"}, {"id": "m3q2e", "text": "فرض الانتداب البريطاني على سوريا، والفرنسي على العراق وشرق الأردن بعد مؤتمر سان ريمو.", "chapter": "c4"}]}, {"n": "س2", "instruction": "ب) ارسم خريطة العراق موضّحاً عليها نهري دجلة والفرات، ثمّ عيّن عليها ثلاثة من المواقع الآتية", "items": [{"id": "m3q2f", "text": "ارسم خريطة العراق موضّحاً عليها نهري دجلة والفرات، ثمّ عيّن عليها ثلاثة من المواقع الآتية: الهضبة الغربية، جبل هلكرد، حقل عين زالة، هور الحمّار", "chapter": "c1", "type": "map", "places": ["الهضبة الغربية", "جبل هلكرد", "حقل عين زالة", "هور الحمّار"]}]}, {"n": "س3", "instruction": "علل خمساً ممّا يأتي (20 درجة)", "items": [{"id": "m3q3a", "text": "يُعدّ الموقع الفلكي من أكثر العوامل المؤثرة في مناخ العراق.", "chapter": "c1"}, {"id": "m3q3b", "text": "كثرة تعرّجات مجرى نهر دجلة في المنطقة الواقعة شمال مدينة بغداد والكوت.", "chapter": "c1"}, {"id": "m3q3c", "text": "تُعدّ الحبوب من أهم المحاصيل الزراعية.", "chapter": "c2"}, {"id": "m3q3d", "text": "لم تكن الدولة العثمانية قادرة على التصدي للقوات البريطانية عندما أرادت احتلال العراق من ناحية العدد والعدّة.", "chapter": "c4"}, {"id": "m3q3e", "text": "وجّهت الحكومة الأمريكية الدعوة إلى الحكومة العراقية لحضور مؤتمر هيئة الأمم المتحدة عام ١٩٤٥م.", "chapter": "c4"}, {"id": "m3q3f", "text": "يُعدّ استعمال الإنترنت من أكثر مسببات ضياع الوقت وخاصة بين الشباب.", "chapter": "c6"}]}, {"n": "س4", "instruction": "أ) أجب عن فرعين ممّا يأتي", "items": [{"id": "m3q4a", "text": "ما هي الأهوار والمستنقعات؟ ثمّ بيّن بنقاط أهمية الأهوار في جنوب العراق.", "chapter": "c1"}]}, {"n": "س4", "instruction": "ب) أجب عن فرعين ممّا يأتي", "items": [{"id": "m3q4b", "text": "اذكر خمسةً من الأسباب الداخلية لثورة العشرين.", "chapter": "c4"}]}, {"n": "س4", "instruction": "جـ) أجب عن فرعين ممّا يأتي", "items": [{"id": "m3q4c", "text": "ماذا نعني بالصناعات التحويليه؟ اذكر أربعاً منها.", "chapter": "c2"}]}, {"n": "س5", "instruction": "أ) اختر الإجابة الصحيحة من بين الأقواس لخمس ممّا يأتي (10 درجات)", "items": [{"id": "m3q5a", "text": "تتركز صناعة الزجاج في محافظة (ديالى ، بابل ، الأنبار).", "chapter": "c2"}, {"id": "m3q5b", "text": "التبغ والتنباك من المحاصيل (الشتوية ، الربيعية ، الصيفية).", "chapter": "c2"}, {"id": "m3q5c", "text": "دراسة توزيع السكان بين الحضر والريف يقصد به التركيب (البيئي ، النوعي ، العمري) للسكان.", "chapter": "c2"}, {"id": "m3q5d", "text": "من الحقول النفطية في محافظة ميسان حقل (الأحدب ، بزركان ، مجنون).", "chapter": "c2"}, {"id": "m3q5e", "text": "الخبّاز والحلبة والبابونك من النباتات (المعمّرة ، النفضية ، الحولية).", "chapter": "c1"}, {"id": "m3q5f", "text": "يتركز الكبريت الحر في محافظتي (نينوى وصلاح الدين ، بغداد وواسط ، النجف وكربلاء).", "chapter": "c2"}]}, {"n": "س5", "instruction": "ب) (5 درجات)", "items": [{"id": "m3q5g", "text": "ما الأسباب التي جعلت الأنظار تتجه نحو شخصية الأمير (فيصل بن الحسين) لتولي عرش العراق؟", "chapter": "c4"}]}, {"n": "س5", "instruction": "جـ) (5 درجات)", "items": [{"id": "m3q5h", "text": "يُعدّ العلم ضرورة لا يمكن الاستغناء عنه في أي مجتمع، وله فوائد عدّة وضّحها بإيجاز.", "chapter": "c6"}]}, {"n": "س6", "instruction": "أ) انسب خمساً من المشاريع التالية إلى أنهارها", "items": [{"id": "m3q6a", "text": "بحيرة الحبّانية", "chapter": "c1"}, {"id": "m3q6b", "text": "سدة الكوت", "chapter": "c1"}, {"id": "m3q6c", "text": "سد وبحيرة دوكان", "chapter": "c1"}, {"id": "m3q6d", "text": "سد وبحيرة دربندخان", "chapter": "c1"}, {"id": "m3q6e", "text": "سد وبحيرة العظيم", "chapter": "c1"}, {"id": "m3q6f", "text": "سدة العمارة", "chapter": "c1"}]}, {"n": "س6", "instruction": "ب)", "items": [{"id": "m3q6g", "text": "عدّد خمساً من بنود لائحة الانتداب على العراق التي قدّمتها بريطانيا إلى عصبة الأمم المتحدة.", "chapter": "c4"}]}]}, {"id": "m4", "year": "2022-2023", "round": "الدور الثاني", "page": 197, "questions": [{"n": "س1", "instruction": "عرّف خمساً ممّا يأتي (20 درجة)", "items": [{"id": "m4q1a", "text": "شهرزور", "chapter": "c1"}, {"id": "m4q1b", "text": "الأهوار الوسطى", "chapter": "c1"}, {"id": "m4q1c", "text": "العنبر", "chapter": "c2"}, {"id": "m4q1d", "text": "الانتداب", "chapter": "c4"}, {"id": "m4q1e", "text": "سليم الأول", "chapter": "c3"}, {"id": "m4q1f", "text": "الانتماء", "chapter": "c5"}]}, {"n": "س2", "instruction": "أ) أملأ الفراغات بما يناسبها لخمس من العبارات الآتية", "items": [{"id": "m4q2a", "text": "يقع العراق في الجزء .......... من قارة آسيا.", "chapter": "c1"}, {"id": "m4q2b", "text": "توجد الفوسفات في منطقة الصحراء الغربية ضمن محافظة الأنبار في منطقة ........... .", "chapter": "c2"}, {"id": "m4q2c", "text": "تتركز صناعة تجميع السيارات في محافظة ............ .", "chapter": "c2"}, {"id": "m4q2d", "text": "أول مدرسة أسسها الوالي (مدحت باشا) في العراق هي المدرسة ............ .", "chapter": "c3"}, {"id": "m4q2e", "text": "أعلن عن تشكيل (حكومة الدفاع الوطني) في العراق برئاسة ............... .", "chapter": "c4"}, {"id": "m4q2f", "text": "إنّ التعرّض بصورة مستمرة إلى الأصوات العالية غير المرغوب بها يسمّى التلوث .............. .", "chapter": "c6"}]}, {"n": "س2", "instruction": "ب)", "items": [{"id": "m4q2g", "text": "ميّز بين إقليم مناخ السهوب وإقليم المناخ الصحراوي في العراق.", "chapter": "c1"}]}, {"n": "س3", "instruction": "أ) ارسم خريطة العراق موضّحاً عليها نهري دجلة والفرات، ثمّ عيّن عليها ثلاثة من المواقع الآتية", "items": [{"id": "m4q3a", "text": "ارسم خريطة العراق موضّحاً عليها نهري دجلة والفرات، ثمّ عيّن عليها ثلاثة من المواقع الآتية: سد وخزّان الثرثار، سلسلة جبال حصاروست، حقل نفط خانة، المنطقة شبه الجبلية", "chapter": "c1", "type": "map", "places": ["سد وخزّان الثرثار", "سلسلة جبال حصاروست", "حقل نفط خانة", "المنطقة شبه الجبلية"]}]}, {"n": "س3", "instruction": "ب)", "items": [{"id": "m4q3b", "text": "بيّن بنقاط أسباب احتلال بريطانيا مدينتي العمارة والناصرية عام ١٩١٥، مبيّناً حجم الخسائر للقوات البريطانية والقوات العثمانية.", "chapter": "c4"}]}, {"n": "س4", "instruction": "أ) اكتب كلمة (صح) أمام العبارة الصحيحة وكلمة (خطأ) أمام العبارة غير الصحيحة لكلّ ممّا يأتي", "items": [{"id": "m4q4a", "text": "يُعدّ البحر الأحمر من أكثر البحار تأثيراً في مناخ العراق.", "chapter": "c1"}, {"id": "m4q4b", "text": "تقع سدة سامراء على نهر الفرات.", "chapter": "c1"}, {"id": "m4q4c", "text": "يتميّز الغاز الطبيعي بأنّه الوقود الأنظف والأقل إصداراً للانبعاثات الملوثة في الجو.", "chapter": "c2"}, {"id": "m4q4d", "text": "أسّست جمعية العهد العراقية السرية في دمشق عام ١٩١٩.", "chapter": "c4"}, {"id": "m4q4e", "text": "الثقة المتبادلة هي شعور متبادل يعبّر عن الإيمان بصدق الآخرين وأمانتهم وإخلاصهم.", "chapter": "c5"}]}, {"n": "س4", "instruction": "ب)", "items": [{"id": "m4q4f", "text": "يعاني القطاع الزراعي والحيواني في العراق مجموعة من المشكلات، عدّد خمساً منها فقط.", "chapter": "c2"}]}, {"n": "س5", "instruction": "علل أربعاً ممّا يأتي (20 درجة)", "items": [{"id": "m4q5a", "text": "يحتل موقع العراق الجغرافي مكانة مهمة بالنسبة لدول العالم.", "chapter": "c1"}, {"id": "m4q5b", "text": "لمحصول القطن استعمالات متعددة.", "chapter": "c2"}, {"id": "m4q5c", "text": "يُعدّ النقل المائي من أسهل وأرخص وسائط النقل.", "chapter": "c2"}, {"id": "m4q5d", "text": "التوسع الأوربي باتجاه الشرق خلال القرن السادس عشر.", "chapter": "c4"}, {"id": "m4q5e", "text": "قرار (مدحت باشا) الاعتماد على المواطنين العراقيين في تركيبة الجيش بدلاً من العنصر الأجنبي.", "chapter": "c3"}]}, {"n": "س6", "instruction": "أ) أجب عن فرعين فقط ممّا يأتي", "items": [{"id": "m4q6a", "text": "كيف تكوّن السهل الرسوبي؟ وبمَ يتميّز؟", "chapter": "c1"}]}, {"n": "س6", "instruction": "ب) أجب عن فرعين فقط ممّا يأتي", "items": [{"id": "m4q6b", "text": "وضّح أهمية معركة الرارنجية للثوار ضد القوات البريطانية.", "chapter": "c4"}]}, {"n": "س6", "instruction": "جـ) أجب عن فرعين فقط ممّا يأتي", "items": [{"id": "m4q6c", "text": "عدّد (خمساً) من أهم القواعد الواجب اتباعها للمحافظة على النظافة الشخصية لتجنّب العدوى والأمراض.", "chapter": "c6"}]}]}, {"id": "m5", "year": "2022-2023", "round": "الدور الثالث", "page": 198, "questions": [{"n": "س1", "instruction": "عرف خمسةً ممّا يأتي (20 درجة)", "items": [{"id": "m5q1a", "text": "الطقس", "chapter": "c1"}, {"id": "m5q1b", "text": "العثمانيون", "chapter": "c3"}, {"id": "m5q1c", "text": "التركيب السكاني", "chapter": "c2"}, {"id": "m5q1d", "text": "البيئة", "chapter": "c6"}, {"id": "m5q1e", "text": "الصناعات التحويلية", "chapter": "c2"}, {"id": "m5q1f", "text": "المحاصيل الزيتية", "chapter": "c2"}]}, {"n": "س2", "instruction": "أ) اكتب كلمة (صح) أمام العبارة الصحيحة وكلمة (خطأ) أمام العبارة غير الصحيحة لكلّ ممّا يأتي", "items": [{"id": "m5q2a", "text": "يُعدّ هور الحويزة من الأهوار الكبيرة في العراق.", "chapter": "c1"}, {"id": "m5q2b", "text": "يوصف الاقتصاد العراقي بأنّه اقتصاد متعدد الجوانب لا يعتمد على سلعة واحدة.", "chapter": "c2"}, {"id": "m5q2c", "text": "تستعمل الفوسفات في الكثير من الصناعات أهمها تحضير حامض الكبريتيك.", "chapter": "c2"}, {"id": "m5q2d", "text": "النظافة العامة تعني المحافظة على نظافة البيئة التي يعيش فيها الإنسان.", "chapter": "c6"}, {"id": "m5q2e", "text": "اتّسم الوضع السياسي في العراق قبيل الحرب العالمية الثانية بالاستقرار.", "chapter": "c4"}]}, {"n": "س2", "instruction": "ب)", "items": [{"id": "m5q2f", "text": "وضّح دور العوامل الطبيعية في توزيع سكان العراق.", "chapter": "c2"}]}, {"n": "س3", "instruction": "أ) ارسم خريطة العراق موضّحاً عليها نهري دجلة والفرات، ثمّ عيّن عليها ثلاثة من المواقع الآتية", "items": [{"id": "m5q3a", "text": "ارسم خريطة العراق موضّحاً عليها نهري دجلة والفرات، ثمّ عيّن عليها ثلاثة من المواقع الآتية: السهل الرسوبي، حقل عين زالة النفطي، بحيرة الحبانية، جبل بيخير", "chapter": "c1", "type": "map", "places": ["السهل الرسوبي", "حقل عين زالة النفطي", "بحيرة الحبانية", "جبل بيخير"]}]}, {"n": "س3", "instruction": "ب)", "items": [{"id": "m5q3b", "text": "وضّح بنقاط نتائج الحكم العثماني في العراق.", "chapter": "c3"}]}, {"n": "س4", "instruction": "أ) املأ الفراغات بما يناسبها لخمس من العبارات الآتية", "items": [{"id": "m5q4a", "text": "احتلّت محافظة .......... المرتبة الأولى في زراعة الرز.", "chapter": "c2"}, {"id": "m5q4b", "text": "يحتلّ نطاق السهوب نحو ........... من مساحة العراق.", "chapter": "c1"}, {"id": "m5q4c", "text": "الخباز والحلبة والبابنك من النباتات ........... .", "chapter": "c1"}, {"id": "m5q4d", "text": "أول جريدة رسمية في تاريخ العراق سُمّيت ........... صدر العدد الأوّل منها في (١٥ حزيران عام ١٨٦٩).", "chapter": "c3"}, {"id": "m5q4e", "text": "............ هي كلمة مشتقة من مصطلح الوطن وتعبّر عن المكان الذي يعيش فيه الإنسان.", "chapter": "c5"}, {"id": "m5q4f", "text": "من أسهل وأرخص وسائط النقل هو النقل ........... .", "chapter": "c2"}]}, {"n": "س4", "instruction": "ب)", "items": [{"id": "m5q4g", "text": "ميّز بين إقليم مناخ البحر المتوسط وإقليم المناخ الصحراوي في العراق.", "chapter": "c1"}]}, {"n": "س5", "instruction": "علل خمساً ممّا يأتي (20 درجة)", "items": [{"id": "m5q5a", "text": "للسياحة أهمية اقتصادية.", "chapter": "c2"}, {"id": "m5q5b", "text": "تُعدّ المنطقة الجبلية أحد أهم المصادر المائية.", "chapter": "c1"}, {"id": "m5q5c", "text": "للمياه الجوفية أهمية كبيرة في المناطق ذات المناخ الصحراوي.", "chapter": "c1"}, {"id": "m5q5d", "text": "اتهم الرأي العام في العراق بريطانيا بتدبير حادث مقتل الملك (غازي).", "chapter": "c4"}, {"id": "m5q5e", "text": "تراجع القوات البريطانية إلى منطقة الكوت بعد سلسلة من المعارك مع قوات الدولة العثمانية بقيادة القائد (نور الدين).", "chapter": "c4"}, {"id": "m5q5f", "text": "أكّدت جميع الأديان حرمة الاعتداء على الممتلكات العامة.", "chapter": "c6"}]}, {"n": "س6", "instruction": "أ) أجب عن فرعين فقط ممّا يأتي: انسب (خمسةً) من المشاريع التالية إلى أنهارها", "items": [{"id": "m5q6a", "text": "سد وبحيرة حمرين", "chapter": "c1"}, {"id": "m5q6b", "text": "سدة الرمادي", "chapter": "c1"}, {"id": "m5q6c", "text": "سد وخزان الثرثار", "chapter": "c1"}, {"id": "m5q6d", "text": "سدّة الهندية", "chapter": "c1"}, {"id": "m5q6e", "text": "سدّة دبس", "chapter": "c1"}, {"id": "m5q6f", "text": "سدّة الكوفة", "chapter": "c1"}]}, {"n": "س6", "instruction": "ب) أجب عن فرعين فقط ممّا يأتي", "items": [{"id": "m5q6g", "text": "عدّد (خمساً) من نتائج ثورة العشرين.", "chapter": "c4"}]}, {"n": "س6", "instruction": "جـ) أجب عن فرعين فقط ممّا يأتي", "items": [{"id": "m5q6h", "text": "عدّد (خمسةً) من السبل الكفيلة للمحافظة على البيئة.", "chapter": "c6"}]}]}, {"id": "m6", "year": "2023-2024", "round": "الدور الأول", "page": 199, "questions": [{"n": "س1", "instruction": "عرف خمساً ممّا يأتي (20 درجة)", "items": [{"id": "m6q1a", "text": "التوعية المروريه", "chapter": "c6"}, {"id": "m6q1b", "text": "الهلال الخصيب", "chapter": "c1"}, {"id": "m6q1c", "text": "سليمان القانوني", "chapter": "c3"}, {"id": "m6q1d", "text": "النباتات المعمرة", "chapter": "c1"}, {"id": "m6q1e", "text": "بحيرة الموصل", "chapter": "c1"}, {"id": "m6q1f", "text": "جالديران", "chapter": "c3"}]}, {"n": "س2", "instruction": "أ) اكتب كلمة (صح) أمام العبارة الصحيحة وكلمة (خطأ) أمام العبارة غير الصحيحة لـ (أربع) ممّا يأتي (12 درجة)", "items": [{"id": "m6q2a", "text": "عند مدينة الكوت وتحديداً عند سدّة الكوت يتفرع نهر دجلة من ضفته اليمنى إلى جدولي الغراف والبتيرة.", "chapter": "c1"}, {"id": "m6q2b", "text": "الصناعات التحويلية هي الصناعات التي يقتصر نشاطها على تحويل المواد الأولية إلى منتجات وسيطة أو منتجات نهائية.", "chapter": "c2"}, {"id": "m6q2c", "text": "يقصد بنمو السكان توزيع السكان بين الريف والحضر.", "chapter": "c2"}, {"id": "m6q2d", "text": "جمعية العهد العراقية هي جمعية سرية تأسست في دمشق عام ١٩١٩.", "chapter": "c4"}, {"id": "m6q2e", "text": "العمل التطوعي هو أن يخصص الإنسان جزءاً من وقته الخاص للقيام بعمل عام برغبة ذاتية.", "chapter": "c5"}]}, {"n": "س2", "instruction": "ب) أجب عن واحد ممّا يأتي (8 درجات)", "items": [{"id": "m6q2f", "text": "كلّفت بريطانيا الضابط البريطاني (فرنسيس رودن) بعملية مسح وتحريّ لنهر الفرات، وضّح أسباب أهمية نهر الفرات عند البريطانيين.", "chapter": "c4"}, {"id": "m6q2g", "text": "وضّح بنقاط أهمية السياحة والاصطياف.", "chapter": "c2"}]}, {"n": "س3", "instruction": "أ) املأ الفراغات الآتية بما يناسبها", "items": [{"id": "m6q3a", "text": "يُعد المنخفض الجوي القادم من .......... السبب الرئيسي لتساقط الأمطار في العراق.", "chapter": "c1"}, {"id": "m6q3b", "text": "التبغ من المحاصيل الصيفية ويزرع في محافظة ............. .", "chapter": "c2"}, {"id": "m6q3c", "text": "قامت الملكة (إليزابيث) الأولى بحماية التجارة البريطانية مع ........... .", "chapter": "c4"}, {"id": "m6q3d", "text": "تقسم نباتات السهوب إلى .......... و ............ .", "chapter": "c1"}]}, {"n": "س3", "instruction": "ب)", "items": [{"id": "m6q3e", "text": "ما أهمية الثروة الحيوانية؟", "chapter": "c2"}]}, {"n": "س4", "instruction": "أ)", "items": [{"id": "m6q4a", "text": "أ): محافظة المثنى، حقل جمبور، صناعة الأثاث المنزلي، محافظة البصرة", "chapter": "c1", "type": "map", "places": ["محافظة المثنى", "حقل جمبور", "صناعة الأثاث المنزلي", "محافظة البصرة"]}]}, {"n": "س4", "instruction": "ب)", "items": [{"id": "m6q4b", "text": "عدد (خمسة) من بنود لائحة الانتداب البريطاني على العراق التي قدمتها بريطانيا إلى عصبة الأمم.", "chapter": "c4"}]}, {"n": "س5", "instruction": "أ) (12 درجة)", "items": [{"id": "m6q5a", "text": "قارن بين إقليم البحر المتوسط وإقليم المناخ الصحراوي.", "chapter": "c1"}]}, {"n": "س5", "instruction": "ب) أجب عن (اثنين) ممّا يأتي (8 درجات)", "items": [{"id": "m6q5b", "text": "ما اسم أكبر المستعمرات البريطانية في الهند؟ ولماذا سميت بهذا الاسم؟", "chapter": "c4"}, {"id": "m6q5c", "text": "انسب المحاصيل الآتية إلى موسم زراعتها: (الذرة الصفراء ، الشعير).", "chapter": "c2"}, {"id": "m6q5d", "text": "عدّد فقط أنواع العلاقات الاجتماعية.", "chapter": "c5"}]}, {"n": "س6", "instruction": "أ) أجب عن فرعين ممّا يأتي", "items": [{"id": "m6q6a", "text": "أهم الحقوق التي تضمنتها حقوق الإنسان من حيث المستفيدين.", "chapter": "c6"}]}, {"n": "س6", "instruction": "ب) أجب عن فرعين ممّا يأتي", "items": [{"id": "m6q6b", "text": "أكتب في موضوع (وفاة الملك غازي) بصورة مفصّلة.", "chapter": "c4"}]}, {"n": "س6", "instruction": "جـ) أجب عن فرعين ممّا يأتي", "items": [{"id": "m6q6c", "text": "عدّد أهم مشاريع السيطرة والخزن المقامة على نهر الفرات.", "chapter": "c1"}]}]}, {"id": "m7", "year": "2023-2024", "round": "الدور الثاني", "page": 200, "questions": [{"n": "س1", "instruction": "عرف خمساً ممّا يأتي (20 درجة)", "items": [{"id": "m7q1a", "text": "التضاريس", "chapter": "c1"}, {"id": "m7q1b", "text": "نمو السكان", "chapter": "c2"}, {"id": "m7q1c", "text": "القطن", "chapter": "c2"}, {"id": "m7q1d", "text": "جمعية العهد العراقية", "chapter": "c4"}, {"id": "m7q1e", "text": "درّة التاج البريطاني", "chapter": "c4"}, {"id": "m7q1f", "text": "السلامة المرورية", "chapter": "c6"}]}, {"n": "س2", "instruction": "علل (خمساً) ممّا يأتي (20 درجة)", "items": [{"id": "m7q2a", "text": "تتركز زراعة زهرة الشمس والسمسم في المنطقتين الشمالية والوسطى.", "chapter": "c2"}, {"id": "m7q2b", "text": "للمياه الجوفية أهمية كبيرة لا سيّما في المناطق ذات المناخ الصحراوي.", "chapter": "c1"}, {"id": "m7q2c", "text": "يُعدّ العراق مهد الحضارات.", "chapter": "c1"}, {"id": "m7q2d", "text": "قررت العثمانية بقيادة القائد (سليمان العسكري) الانسحاب باتجاه منطقة الشعيبة.", "chapter": "c4"}, {"id": "m7q2e", "text": "بدء التوسع الأوربي باتجاه الشرق خلال القرن السادس عشر.", "chapter": "c4"}, {"id": "m7q2f", "text": "يحرص الأهل دائماً على متابعة أصدقاء أبنائهم، وتوجيه الأبناء إلى اختيار أصدقاء جيدين وصالحين.", "chapter": "c5"}]}, {"n": "س3", "instruction": "املأ الفراغات الآتية بما يناسبها (20 درجة)", "items": [{"id": "m7q3a", "text": "بالقرب من مدينة سوق الشيوخ يتفرع نهر الفرات إلى عدة جداول تُسمّى ........... .", "chapter": "c1"}, {"id": "m7q3b", "text": "يضم وطننا العديد من الموانئ البحرية في شط العراب منها ميناء ........... الذي يقع في منطقة أبو خصيب في محافظة البصرة.", "chapter": "c2"}, {"id": "m7q3c", "text": "تُعد درجة الحرارة من أهم عناصر ........... .", "chapter": "c1"}, {"id": "m7q3d", "text": "أسقطت فرنسا حكومة الأمير (فيصل بن الحسين) في سوريا في معركة ........... .", "chapter": "c4"}, {"id": "m7q3e", "text": "تقسم حقوق الإنسان من حيث المستفيدين منها إلى نوعين هما ........... و ........... .", "chapter": "c6"}]}, {"n": "س4", "instruction": "أ) ارسم خريطة العراق موضحاً عليها ما يأتي", "items": [{"id": "m7q4a", "text": "ارسم خريطة العراق موضحاً عليها ما يأتي: هور الحويزة، السهل الرسوبي، جبل سنجار، محافظة السليمانية", "chapter": "c1", "type": "map", "places": ["هور الحويزة", "السهل الرسوبي", "جبل سنجار", "محافظة السليمانية"]}]}, {"n": "س4", "instruction": "ب) ضع كلمة (صح) أمام العبارة الصحيحة وكلمة (خطأ) أمام العبارة غير الصحيحة لـ (خمس) ممّا يأتي", "items": [{"id": "m7q4b", "text": "تتميّز طرق النقل النهرية بأنّها الأكثر طولاً والأوسع انتشاراً.", "chapter": "c2"}, {"id": "m7q4c", "text": "تقع سدّة سامراء على نهر الفرات.", "chapter": "c1"}, {"id": "m7q4d", "text": "اتهم الرأي العام في العراق بريطانيا بتدبير حاد مقتل الملك غازي.", "chapter": "c4"}, {"id": "m7q4e", "text": "منطقة التلال تشكل الحدود الجنوبية للمنطقة شبه الجبلية.", "chapter": "c1"}, {"id": "m7q4f", "text": "يُعد استعمال الانترنيت من أكثر مسببات ضياع الوقت.", "chapter": "c6"}, {"id": "m7q4g", "text": "الترويج للأفكار السيئة يكون الهدف منه التشجيع على العلاقات غير الصحيحة والغريبة.", "chapter": "c5"}]}, {"n": "س5", "instruction": "أجب عن (اثنين) ممّا يأتي (20 درجة)", "items": [{"id": "m7q5a", "text": "وضّح بنقاط أهمية الزراعة في العراق.", "chapter": "c2"}, {"id": "m7q5b", "text": "تحدّث عن ثورة العشرين في كردستان العراق.", "chapter": "c4"}, {"id": "m7q5c", "text": "عدّد أهم الشروط التي وضعها مجلس عصبة الأمم الواجب توفرها في أية دولة تريد إنهاء الانتداب.", "chapter": "c4"}]}, {"n": "س6", "instruction": "أ) انسب السدود الآتية إلى الأنهار والروافد", "items": [{"id": "m7q6a", "text": "سدة دبس", "chapter": "c1"}, {"id": "m7q6b", "text": "سد وبحيرة دربندخان", "chapter": "c1"}, {"id": "m7q6c", "text": "سدة وبحيرة العظيم", "chapter": "c1"}, {"id": "m7q6d", "text": "سدة الهندية", "chapter": "c1"}, {"id": "m7q6e", "text": "سدة وبحيرة حديثة", "chapter": "c1"}]}, {"n": "س6", "instruction": "ب) أجب عن (واحد) فقط", "items": [{"id": "m7q6f", "text": "قارن بين القيم والقيم الوطنية من ناحية التعريف فقط.", "chapter": "c5"}, {"id": "m7q6g", "text": "يُعد طلب العلم والمعرفة من أهم القضايا الاجتماعية العامة، وضّح بالتفصيل.", "chapter": "c6"}]}]}, {"id": "m8", "year": "2023-2024", "round": "الدور الثالث", "page": 201, "questions": [{"n": "س1", "instruction": "عرف خمساً ممّا يأتي (20 درجة)", "items": [{"id": "m8q1a", "text": "المناخ", "chapter": "c1"}, {"id": "m8q1b", "text": "نطاق السهوب (الاستبس)", "chapter": "c1"}, {"id": "m8q1c", "text": "العثمانيون", "chapter": "c3"}, {"id": "m8q1d", "text": "الواجبات", "chapter": "c5"}, {"id": "m8q1e", "text": "البيئة", "chapter": "c6"}, {"id": "m8q1f", "text": "جمعية العهد العراقيه", "chapter": "c4"}]}, {"n": "س2", "instruction": "علل (خمساً) ممّا يأتي (20 درجة)", "items": [{"id": "m8q2a", "text": "يُعدّ الطريق الذي يمرُّ بالعراق ليصل البحر المتوسط ثمّ بالخليج العربي من أفضل الطرق التي توصل بريطانيا بالهند.", "chapter": "c4"}, {"id": "m8q2b", "text": "الانتماء للوطن يزيد من قوة الترابط بين الأشخاص.", "chapter": "c5"}, {"id": "m8q2c", "text": "كثرة تعرجات نهر دجلة ما بين شمال بغداد والكوت.", "chapter": "c1"}, {"id": "m8q2d", "text": "لا يمكن لكل إنسان أن يعيش حياة سليمة من دون نظافة.", "chapter": "c6"}, {"id": "m8q2e", "text": "تتميّز المنطقة الجبلية بكونها أحد مصادر المياه في وطننا العراق.", "chapter": "c1"}, {"id": "m8q2f", "text": "يُعدّ نظام الطابو أحد أبرز إصلاحات (مدحت باشا).", "chapter": "c3"}]}, {"n": "س3", "instruction": "أ) املأ الفراغات الآتية بما يناسبها", "items": [{"id": "m8q3a", "text": "إتّسم الوضع السياسي في العراق قبيل الحرب العالمية الثانية بـ ............ .", "chapter": "c4"}, {"id": "m8q3b", "text": "من أنواع العلاقات الاجتماعية .......... و ............ .", "chapter": "c5"}, {"id": "m8q3c", "text": "النباتات الحولية هي نباتات فصلية تنمو خلال الموسم الملائم لها مثل ........... .", "chapter": "c1"}, {"id": "m8q3d", "text": "في عام ١٨٤٠ أُسس في بغداد شركة للملاحة في نهر دجلة وكانت لها باخرتان أحدهما تدعى ............ .", "chapter": "c4"}]}, {"n": "س3", "instruction": "ب) ارسم خريطة العراق موضّحاً عليها", "items": [{"id": "m8q3e", "text": "ارسم خريطة العراق موضّحاً عليها: محافظة دهوك، هور الحمّار، هضبة الجزيرة، محافظة الأنبار", "chapter": "c1", "type": "map", "places": ["محافظة دهوك", "هور الحمّار", "هضبة الجزيرة", "محافظة الأنبار"]}]}, {"n": "س4", "instruction": "أ)", "items": [{"id": "m8q4a", "text": "ماذا نقصد بـ (التجارة الداخلية)؟ وما العوامل التي ساعدت على نشاطها؟ عدّدها فقط.", "chapter": "c2"}]}, {"n": "س4", "instruction": "ب) أجب عن (واحد) ممّا يأتي", "items": [{"id": "m8q4b", "text": "اكتب عن أهمية طلب العلم والمعرفة في المجتمع.", "chapter": "c6"}, {"id": "m8q4c", "text": "منحت الدولة العثمانية امتيازات للتجار الإنكليز، وضّح هذه الامتيازات.", "chapter": "c4"}]}, {"n": "س5", "instruction": "أجب عن (واحد) ممّا يأتي (20 درجة)", "items": [{"id": "m8q5a", "text": "تُعدّ معركة الشعيبة من المعارك الحاسمة في تأريخ العراق وذلك لأسباب عديدة، اذكر هذه الأسباب.", "chapter": "c4"}, {"id": "m8q5b", "text": "ما أهمية السياحة والاصطياف؟ عدد مع الشرح.", "chapter": "c2"}]}, {"n": "س6", "instruction": "أ)", "items": [{"id": "m8q6a", "text": "وضّح بالتفصيل حقوق الإنسان من حيث موضوعها.", "chapter": "c6"}]}, {"n": "س6", "instruction": "ب)", "items": [{"id": "m8q6b", "text": "أين تتركز زراعة الرز في العراق؟ وما أهم أنواعه؟", "chapter": "c2"}]}]}, {"id": "m9", "year": "2024-2025", "round": "الدور الأول", "page": 202, "questions": [{"n": "س1", "instruction": "عرف (خمساً) ممّا يأتي (20 درجة)", "items": [{"id": "m9q1a", "text": "المنطقة الجبلية", "chapter": "c1"}, {"id": "m9q1b", "text": "الطقس", "chapter": "c1"}, {"id": "m9q1c", "text": "المحاصيل الغذائية", "chapter": "c2"}, {"id": "m9q1d", "text": "التوعية المرورية", "chapter": "c6"}, {"id": "m9q1e", "text": "مدحت باشا", "chapter": "c3"}, {"id": "m9q1f", "text": "العقداء الأربعة", "chapter": "c4"}, {"id": "m9q1g", "text": "المواطنة", "chapter": "c5"}]}, {"n": "س2", "instruction": "أ) ضع كلمة (صح) أمام العبارة الصحيحة وكلمة (خطأ) أمام العبارة غير الصحيحة لكل من العبارات الآتية", "items": [{"id": "m9q2a", "text": "الأسباب الاقتصادية هي من أهم أسباب الهجرة نظراً لارتفاع نسبة البطالة وقلة فرص العمل.", "chapter": "c2"}, {"id": "m9q2b", "text": "تُطلق تسمية الذهب الأسود على النفط الخام لأنّه يُعدّ من أهم الثروات الطبيعية في العالم.", "chapter": "c2"}, {"id": "m9q2c", "text": "يُقصد بالتركيب البيئي للسكان هو تقسيم السكان إلى ذكور وإناث وإيجاد النسبة بينهما.", "chapter": "c2"}, {"id": "m9q2d", "text": "تنتشر زراعة النخيل في العراق في المنطقة الجبلية.", "chapter": "c2"}, {"id": "m9q2e", "text": "احتل السلطان (سليمان القانوني) بغداد عام ١٥٣٤ بعد انتصاره على الصفويين.", "chapter": "c3"}]}, {"n": "س2", "instruction": "ب) ارسم خريطة العراق موضّحاً عليها نهري دجلة والفرات، وثلاث من المواقع الآتية", "items": [{"id": "m9q2f", "text": "ارسم خريطة العراق موضّحاً عليها نهري دجلة والفرات، وثلاث من المواقع الآتية: سهل السندي، شط العرب، مصفى الدورة، سد وبحيرة الموصل، زراعة فستق الحقل", "chapter": "c1", "type": "map", "places": ["سهل السندي", "شط العرب", "مصفى الدورة", "سد وبحيرة الموصل", "زراعة فستق الحقل"]}]}, {"n": "س3", "instruction": "علل (خمساً) ممّا يأتي (20 درجة)", "items": [{"id": "m9q3a", "text": "تتعرض الهضبة الصحراوية الغربية لعوامل التعرية الشديدة.", "chapter": "c1"}, {"id": "m9q3b", "text": "يفضّل السكان عادة السكن في المناطق السهلية.", "chapter": "c2"}, {"id": "m9q3c", "text": "بالرغم من وجود العديد من المسطحات المائية التي تحيط بوطننا العراق إلاّ أنّ تأثيرها يكاد يكون محدوداً.", "chapter": "c1"}, {"id": "m9q3d", "text": "تُعد ثورة العشرين في العراق حدثاً مهماً في تأريخه المعاصر.", "chapter": "c4"}, {"id": "m9q3e", "text": "دعت بريطانيا عام ١٨٥٧ إلى مدّ سكة حديد الفرات في العراق.", "chapter": "c4"}, {"id": "m9q3f", "text": "فكّرت بريطانيا من خلال شركة الهند الشرقيه الإستفادة من نهري دجلة والفرات في النقل المائي في القرن التاسع عشر.", "chapter": "c4"}]}, {"n": "س4", "instruction": "أ) أجب عن فرعين ممّا يأتي", "items": [{"id": "m9q4a", "text": "ما أهم صفات درجات الحرارة في العراق؟", "chapter": "c1"}]}, {"n": "س4", "instruction": "ب) أجب عن فرعين ممّا يأتي", "items": [{"id": "m9q4b", "text": "ماذا تضمّنت معاهدة السلم في مضيق الدردنيل عام ١٨٠٩ بين بريطانيا والدولة العثمانية؟", "chapter": "c4"}]}, {"n": "س4", "instruction": "جـ) أجب عن فرعين ممّا يأتي", "items": [{"id": "m9q4c", "text": "عرّف (السياحة)، وتكلم بإيجاز عن السياحة الأثرية في العراق.", "chapter": "c2"}]}, {"n": "س5", "instruction": "أكمل (خمساً) من العبارات الآتية بما يناسبها (20 درجة)", "items": [{"id": "m9q5a", "text": "العلاقات الاجتماعية تقسم إلى .......... و ........... .", "chapter": "c5"}, {"id": "m9q5b", "text": "اقترح الجنرال (سمطس) من اتحاد جنوب أفريقيا نظام ........... .", "chapter": "c4"}, {"id": "m9q5c", "text": "تقرر في الاجتماع ووفقاً للقانون الأساسي العراقي إعلان فيصل ملكاً على العراق باسم الملك ............ ووضعه تحت وصاية خاله الأمير ............ .", "chapter": "c4"}, {"id": "m9q5d", "text": "........... هي الأشكال السطحية التي تتكون منها القشرة الأرضية من جبال وتلال وهضاب وسهول ووديان.", "chapter": "c1"}, {"id": "m9q5e", "text": "الأقاليم المناخية في العراق هي إقليم مناخ البحر المتوسط وإقليم ........... و ............ .", "chapter": "c1"}, {"id": "m9q5f", "text": "الأهوار الكبيرة في جنوب العراق هي الأهوار الوسطى وهور ........... و ............ .", "chapter": "c1"}]}, {"n": "س6", "instruction": "أ) أجب عن فرعين ممّا يأتي", "items": [{"id": "m9q6a", "text": "معركة الرارنجية من أهم المعارك التي شهدتها ثورة العشرين، تكلم عنها بإيجاز.", "chapter": "c4"}]}, {"n": "س6", "instruction": "ب) أجب عن فرعين ممّا يأتي", "items": [{"id": "m9q6b", "text": "عدّد فقط أهم مشاريع السيطرة والخزن المقامة على نهر الفرات.", "chapter": "c1"}]}, {"n": "س6", "instruction": "جـ) أجب عن فرعين ممّا يأتي", "items": [{"id": "m9q6c", "text": "إنّ شبكة الإنترنيت عالم مفتوح وواسع لا تحكمه إي قيود ولا شروط، ما هي سلبيات الإنترنيت؟ عدّدها فقط.", "chapter": "c6"}]}]}],ANS={"m1q1a": "النبات الذي ينمو دون تدخل الإنسان في إنباته.", "m1q1b": "المياه الموجودة في باطن الأرض وتظهر على السطح طبيعياً كالينابيع أو بحفر الآبار.", "m1q2a": "المناخ الصحراوي", "m1q2b": "15", "m1q2g": "ينبع من جنوب شرقي تركيا من منبعين: بطمان صو وبوتان صو، ويجري في مناطق وعرة ويدخل العراق عند فيشخابور. أول روافده: الخابور.", "m1q3a": "لانبساط الأرض وقلة الانحدار.", "m1q3b": "لسيادة الضغط العالي المداري وقلة الرطوبة النسبية.", "m1q6b": "سد حديثة، سد وبحيرة الحبانية، سدة الرمادي، سدة الهندية، سدة الكوفة.", "m2q1a": "أحد أهم أودية الهضبة الصحراوية الغربية.", "m2q1b": "حالة الجو (حرارة وضغط ورياح وأمطار) لمكان محدد ولمدة قصيرة.", "m2q1c": "من الأهوار الكبيرة، تسمى أهوار القرنة، مساحتها 3235 كم² وتتغذى من دجلة عبر جدولي البتيرة والمجر الكبير.", "m2q2a": "خطأ: ضمن المنطقة الجبلية.", "m2q2b": "صح", "m2q3a": "لتراكم الثلوج على قممها ووفرة أمطارها ووجود الروافد المغذية لدجلة.", "m2q5a": "البحر المتوسط", "m2q5c": "الفرات", "m2q5f": "نهر الفرات", "m2q5g": "نهر دجلة", "m2q5h": "رافد الزاب الصغير", "m2q5i": "نهر الفرات", "m2q5j": "نهر دجلة", "m2q5k": "رافد ديالى", "m3q1a": "وصف حالة الجو من حيث عناصره لمكان محدد ولفترة طويلة.", "m3q1b": "النهر الممتد من القرنة إلى الخليج العربي، يتكون من التقاء دجلة والفرات وطوله 190 كم.", "m3q3a": "لأنه المسؤول عن تحديد زاوية سقوط أشعة الشمس وطول النهار.", "m3q3b": "لقلة انحدار الأرض وبطء جريان الماء.", "m3q4a": "مسطحات مائية تغطي المناطق المنخفضة وسط وجنوب السهل الرسوبي. أهميتها: خزانات طبيعية تدرأ الفيضان، زراعة الحبوب، ثروة نباتية وحيوانية، أهمية سياحية.", "m3q5e": "الحولية", "m3q6a": "نهر الفرات", "m3q6b": "نهر دجلة", "m3q6c": "رافد الزاب الصغير", "m3q6d": "رافد ديالى", "m3q6e": "رافد العظيم", "m3q6f": "نهر دجلة", "m4q1b": "من الأهوار الكبيرة، تسمى أهوار القرنة وتتغذى من دجلة عبر البتيرة والمجر الكبير.", "m4q2a": "الجنوبي الغربي", "m4q2g": "السهوب: في المنطقة المتموجة، انتقالي، أمطاره أكثر من 300 ملم، صيفه 38–40°. الصحراوي: في السهل والهضبة الغربية، الأوسع، أمطاره 50–200 ملم، صيفه 44–48°.", "m4q4a": "خطأ: البحر المتوسط.", "m4q4b": "خطأ: على نهر دجلة.", "m4q5a": "لثرواته المتنوعة وموقعه المتميز ضمن الهلال الخصيب، وكونه جسراً يوصل قارات العالم القديم، وعلى أقصر طريق بري بين المحيط الهندي والبحر المتوسط، وأهميته للطيران.", "m4q6a": "تكوّن من ترسبات دجلة والفرات والكارون والكرخة في الالتواء المقعر. يتميز بقلة الانحدار وانبساط الأرض ووجود الأهوار.", "m5q1a": "حالة الجو لمكان محدد ولمدة قصيرة.", "m5q2a": "صح", "m5q4b": "10% (ملزمة الأستاذ نبيل) — وفي ملزمة الأستاذ أنور 15% ⚠️ راجعي الكتاب.", "m5q4c": "الحولية", "m5q4g": "المتوسط: في الجبال، بارد ممطر شتاءً مع ثلوج، أمطاره 750–1000 ملم، صيفه معتدل. الصحراوي: السهل والهضبة الغربية، حار قليل المطر (50–200 ملم)، صيفه 44–48°.", "m5q5b": "لتراكم الثلوج على قممها ووفرة أمطارها ووجود الروافد المغذية لدجلة.", "m5q5c": "لأنها تعوض نقص مياه الأمطار والمياه السطحية.", "m5q6a": "رافد ديالى", "m5q6b": "نهر الفرات", "m5q6c": "نهر دجلة", "m5q6d": "نهر الفرات", "m5q6e": "رافد الزاب الصغير", "m5q6f": "نهر الفرات", "m6q1d": "نباتات صحراوية دائمة كيفت نفسها لمقاومة الجفاف والحرارة مثل الأثل والسدر والشوك.", "m6q1e": "بحيرة سد الموصل على نهر دجلة شمال مدينة الموصل، بسعة خزن 11 مليار م³.", "m6q2a": "خطأ: إلى جدولي الغراف والدجيلة.", "m6q3a": "البحر المتوسط", "m6q3d": "جافة (كالعاقول) ورطبة (كالكعوب)", "m6q5a": "المتوسط: في الجبال، ثلوج وأمطار 750–1000 ملم وصيف 30–35°. الصحراوي: الأوسع، صيف 44–48° وأمطار 50–200 ملم.", "m6q6c": "سد حديثة، سد وبحيرة الحبانية، سدة الرمادي، سدة الهندية، سدة الكوفة.", "m7q1a": "الأشكال السطحية للقشرة الأرضية من جبال وتلال وهضاب وسهول ووديان.", "m7q2b": "لأنها تعوض نقص مياه الأمطار والمياه السطحية.", "m7q3a": "ذنائب الفرات", "m7q3c": "المناخ", "m7q4c": "خطأ: على نهر دجلة.", "m7q4e": "صح", "m7q6a": "رافد الزاب الصغير", "m7q6b": "رافد ديالى", "m7q6c": "رافد العظيم", "m7q6d": "نهر الفرات", "m7q6e": "نهر الفرات", "m8q1a": "وصف حالة الجو من حيث عناصره لمكان محدد ولفترة طويلة.", "m8q1b": "نطاق الحشائش والأعشاب في المنطقة المتموجة ضمن مناخ السهوب.", "m8q2c": "لقلة انحدار الأرض وبطء جريان الماء.", "m8q2e": "لتراكم الثلوج على قممها ووفرة أمطارها ووجود الروافد المغذية لدجلة.", "m8q3c": "الخباز والحلبة والبابونج", "m9q1a": "القسم الشمالي والشمالي الشرقي من العراق، تشغل 6% من مساحته وتمتد كهلال.", "m9q1b": "حالة الجو لمكان محدد ولمدة قصيرة.", "m9q3a": "لقلة الغطاء النباتي وسيادة الجفاف.", "m9q3c": "لبعدها عن العراق ووجود سلاسل جبلية تعترض طريقها.", "m9q4a": "ترتفع صيفاً في الوسط والجنوب مع مدى يومي كبير، وتعتدل في الشمال لارتفاعه، وتنخفض شتاءً لا سيما شمالاً وقد تصل دون الصفر وترتفع جنوباً.", "m9q5d": "التضاريس", "m9q5e": "السهوب / الصحراوي", "m9q5f": "الحويزة / الحمّار", "m9q6b": "سد حديثة، سد وبحيرة الحبانية، سدة الرمادي، سدة الهندية، سدة الكوفة.", "m1q1c": "تقسيم السكان إلى ذكور وإناث وإيجاد النسبة بينهم.", "m1q2c": "الذرة الصفراء", "m1q2d": "الأنبار", "m1q3c": "لارتفاع الخصوبة وتحسن الأوضاع الصحية والاقتصادية والمعيشية.", "m1q5b": "صح", "m1q5c": "خطأ: بالأماكن الطبيعية.", "m1q5f": "لأن صادراته تتركز على النفط الخام. خصائص تجارته: تغير نوعية السلع، الانفتاح وتنوع المصادر، اختلال الميزان التجاري.", "m1q6c": "بغداد، البصرة، الموصل، أربيل، السليمانية (والنجف).", "m2q2c": "خطأ: بالأماكن الطبيعية.", "m2q3b": "لارتفاع الخصوبة وتحسن الأوضاع الصحية والاقتصادية والمعيشية.", "m2q3c": "بسبب موقعه الجغرافي والاستراتيجي ومناخه الجاف وسمائه الصافية.", "m2q4a": "لتركز الصادرات على النفط الخام. الخصائص: تغير نوعية السلع، الانفتاح وتنوع المصادر، اختلال الميزان التجاري.", "m2q4c": "في نينوى وصلاح الدين (المشراق والفتحة). يستعمل للثقاب والمفرقعات ومعادلة قلوية التربة وحامض الكبريتيك.", "m2q5b": "العنبر", "m2q5d": "النفط والغاز الطبيعي", "m2q6a": "الطرق التقليدية، قلة التخصيصات، ضعف المنافسة، التملح، شحة المياه.", "m2q6c": "مراكز المدن تجذب بفرص العمل والخدمات، والمراقد المقدسة تجذب للزيارة أو السكن فيزداد النشاط والعمران.", "m3q1c": "التغير في حجم السكان زيادة أو نقصاناً خلال مدة محددة.", "m3q3c": "لأنها الغذاء الرئيس للسكان ومادة أولية لكثير من الصناعات.", "m3q4c": "صناعات تحول المواد الأولية إلى منتجات وسيطة أو نهائية. منها: الغذائية، النسيجية، الإنشائية، الكيمياوية.", "m3q5a": "الأنبار", "m3q5b": "الصيفية", "m3q5c": "البيئي", "m3q5d": "بزركان", "m3q5f": "نينوى وصلاح الدين", "m4q1c": "من أجود أنواع الرز، تكثر زراعته في الفرات الأوسط لا سيما الشامية والمشخاب.", "m4q2b": "عكاشات", "m4q2c": "بابل", "m4q4c": "صح", "m4q4f": "الطرق التقليدية، قلة التخصيصات، ضعف المنافسة، التملح والتغدق، شحة المياه.", "m4q5b": "لأنه مادة أولية للمنسوجات، وبذوره للزيوت، وعلف للحيوانات.", "m4q5c": "صح", "m5q1c": "دراسة خصائص السكان من حيث تقسيمهم إلى ذكور وإناث أو فئات عمرية أو غيرها.", "m5q1e": "صناعات تحول المواد الأولية إلى منتجات وسيطة أو نهائية.", "m5q1f": "محاصيل تدخل في صناعة الزيوت النباتية وهي أيضاً غذاء للسكان.", "m5q2b": "خطأ: أحادي الجانب يعتمد على النفط.", "m5q2c": "خطأ: الفوسفات لتحضير الفسفور وحامض الفسفوريك، أما حامض الكبريتيك فمن الكبريت.", "m5q2f": "التضاريس: السكان يفضلون السهول. المناخ والمياه: يتركزون قرب النهرين بسبب الجفاف، وفي الهضبة حول المياه الجوفية.", "m5q4a": "النجف", "m5q4f": "المائي", "m5q5a": "لأنها توفر العملة الصعبة خاصة من السياح الأجانب.", "m6q2b": "صح", "m6q2c": "خطأ: التغير في حجم السكان. أما توزيعهم بين الريف والحضر فهو التركيب البيئي.", "m6q2g": "اقتصادية (عملة صعبة)، ثقافية (تعارف الشعوب)، ترفيهية، إعلامية.", "m6q3b": "السليمانية", "m6q3e": "غذاء للسكان، مواد أولية للصناعة، مصدر دخل، سماد عضوي، ووسيلة نقل.", "m6q5c": "الذرة الصفراء: صيفي. الشعير: شتوي.", "m7q1b": "التغير في حجم السكان زيادة أو نقصاناً خلال مدة محددة.", "m7q1c": "محصول صيفي متعدد الاستعمالات: منسوجات قطنية، وزيت من بذوره، وعلف.", "m7q2a": "خطأ بحسب الملزمة: تتركز في المناطق الشمالية. (ويزرع فستق الحقل في الوسط.)", "m7q3b": "أبو فلوس", "m7q4b": "خطأ: طرق النقل البرية.", "m7q5a": "الأمن الغذائي، دخل للفلاحين، أعلاف، مواد أولية للصناعة، الإسهام في الدخل الوطني.", "m8q4a": "مبادلة السلع والمنتجات بين المحافظات. العوامل: الموقع الجغرافي، تخصص المنتجات، تباين توزيع السكان.", "m8q5b": "اقتصادية: عملة صعبة. ثقافية: تعارف الشعوب. ترفيهية: تنشيط الأماكن والصناعات الشعبية. إعلامية: جذب السياح من الخارج.", "m8q6b": "في السهل الرسوبي (النجف ثم الديوانية). أنواعه: العنبر، النعيمة، الحويزاوي، النكازة.", "m9q1c": "محاصيل تشكل الغذاء الرئيس للسكان كالحبوب والفواكه والخضروات.", "m9q2a": "صح", "m9q2b": "صح", "m9q2c": "خطأ: هذا التركيب النوعي. البيئي: التوزيع بين الحضر والريف.", "m9q2d": "خطأ: في السهل الرسوبي.", "m9q3b": "لسهولة التنقل وخصوبة التربة وإمكانية الزراعة والنشاطات الاقتصادية.", "m9q4c": "السياحة: حركة السكان من يوم إلى سنة للراحة أو التسوق أو الزيارة أو العلاج. الأثرية: زيارة مواقع الحضارات السومرية والبابلية والآشورية والإسلامية كبابل وأور والحضر والملوية.", "m1q4b": "نظام الطابو، التجنيد الإلزامي، المدارس الحديثة، جريدة زوراء، تحديث المواصلات والمدن.", "m1q6a": "ازدادت المعارضة لضعف الدولة والتدخلات الأجنبية، وأبرزها انتفاضة كربلاء 1604 وانتفاضة بغداد 1832 بقيادة المفتي عبد الغني آل جميل.", "m2q1d": "من أشهر الولاة المصلحين، تولى ولاية بغداد 1869–1872 بصلاحيات واسعة.", "m2q3d": "بسبب ضعف الدولة العثمانية في إدارة شؤون البلاد.", "m2q5e": "الرشيدية العسكرية", "m3q1d": "من أشهر الولاة المصلحين، تولى ولاية بغداد 1869–1872 بصلاحيات واسعة.", "m3q2d": "صح", "m4q1e": "السلطان العثماني الذي انتصر على الصفويين في جالديران 1514 واحتل تبريز.", "m4q2d": "الرشيدية العسكرية", "m4q5e": "لضمان ولاء السكان العراقيين له.", "m5q1b": "قبائل نزحت من أواسط آسيا واستوطنت شمال غربي الأناضول وسموا نسبة إلى جدهم عثمان بن أرطغرل.", "m5q3b": "تمويل الخزينة العثمانية، تزايد المعارضة، حكم أسر محلية لنفسها، التدخل الأوروبي، الشعور بضرورة الإصلاح.", "m5q4d": "زوراء", "m6q1c": "السلطان العثماني الذي احتل بغداد سنة 1534 بعد انتصاره على الصفويين.", "m8q1c": "قبائل نزحت من أواسط آسيا واستوطنت الأناضول وسموا نسبة إلى عثمان بن أرطغرل.", "m8q2f": "صح", "m9q1e": "من أشهر الولاة المصلحين، تولى ولاية بغداد 1869–1872.", "m9q2e": "صح", "m1q1d": "معركة جالديران: انتصر فيها السلطان العثماني سليم الأول على الصفويين سنة 1514 واحتل عاصمتهم تبريز.", "m1q1e": "العقداء الأربعة: من أبرز قادة الجيش العراقي الذين عارضوا زجه في الحرب العالمية الثانية مع بريطانيا، وهم صلاح الدين الصباغ وفهمي سعيد ومحمود سلمان وكامل شبيب.", "m1q2e": "الرارنجية.", "m1q3d": "صح. لأنها مثلت مرحلة من نضال الشعب ضد المحتل لنيل الحرية والاستقلال.", "m1q5e": "صح.", "m2q1e": "معركة الشعيبة: معركة في نيسان 1915 بين البريطانيين والعثمانيين ومعهم المتطوعون العراقيون، انتصر فيها البريطانيون وانسحب العثمانيون إلى الناصرية.", "m2q2d": "صح. بسبب مواقفه الوطنية المعادية لبريطانيا.", "m2q4b": "وجود حكومة مستقلة وإدارة قادرة على تسيير الدولة، والقدرة على حفظ وحدتها واستقلالها، وحفظ الأمن، ووجود موارد مالية كافية، وقوانين وتنظيم قضائي يضمن العدل للجميع.", "m2q6b": "من أسباب تأسيس الدولة العراقية الحديثة، وأثبتت فشل الإدارة البريطانية المباشرة، ووحدت الشعب بكل فئاته، وكشفت نضجه السياسي، وأضعفت مركز بريطانيا، وألهمت الثورات العربية.", "m3q1e": "جمعية العهد العراقية: جمعية سرية تأسست في دمشق 1919، طالبت باستقلال العراق وحكم ملكي دستوري يرأسه أحد أنجال الشريف حسين، ولها فرعان في بغداد والبصرة.", "m3q2b": "خطأ. الذي توفي في سويسرا هو الملك فيصل الأول.", "m3q2e": "خطأ. الانتداب البريطاني على العراق وشرق الأردن وفلسطين، والفرنسي على سوريا ولبنان.", "m3q3d": "صح.", "m3q3e": "صح.", "m3q4b": "تدهور الاقتصاد، والضرائب الباهظة، وسوء الإدارة العسكرية والسخرة، وتسلط الإدارة الأجنبية، وخيبة الأمل من السياسة البريطانية، ودور رجال الدين، ونفي الوطنيين.", "m3q5g": "لأنه مؤهل لإدارة دولة حديثة، ومقبول لمشاركته العراقيين في الثورة العربية 1916، ولتحسين سمعة بريطانيا، ولإسقاط فرنسا حكمه في سوريا.", "m3q6g": "قانون أساسي خلال ثلاث سنوات، واحتفاظ بريطانيا بقوة عسكرية، وإدارتها العلاقات الخارجية، وعدم التنازل عن الأراضي العراقية، وإلغاء الامتيازات الأجنبية.", "m4q1d": "الانتداب: نوع من الاستعمار يشبه الاحتلال في أهدافه ومضامينه، اقترحه الجنرال سمطس لوضع الشعوب المنفصلة عن الدولة العثمانية تحت إشراف دولة كبرى.", "m4q2e": "رشيد عالي الكيلاني.", "m4q3b": "للسيطرة على رأس الخليج العربي وإبعاد العثمانيين، ومنعهم من إعادة تنظيم قواتهم، واستعادة هيبة بريطانيا، وحماية مصالحها ومصافي النفط. (راجعي في كتابكِ أرقام الخسائر فهي غير مذكورة هنا).", "m4q4d": "صح.", "m4q6b": "انتصر فيها الثوار وكبدوا البريطانيين خسائر كبيرة وغنموا سلاحاً ومدفعاً دمروا به الباخرة فاير فلاي، وأثارت حماس العشائر للانضمام إلى الثورة.", "m5q2e": "خطأ. اتسم بعدم الاستقرار.", "m5q5d": "صح.", "m5q5e": "صح.", "m5q6g": "من أسباب تأسيس الدولة العراقية، وأثبتت فشل الإدارة البريطانية المباشرة، ووحدت الشعب، وكشفت نضجه السياسي، وأضعفت مركز بريطانيا.", "m6q1f": "جالديران: معركة انتصر فيها سليم الأول على الصفويين سنة 1514 واحتل تبريز.", "m6q2d": "صح.", "m6q4b": "قانون أساسي خلال ثلاث سنوات، وبقاء قوة عسكرية بريطانية، وإدارة العلاقات الخارجية، وعدم التنازل عن أراضي العراق، وإلغاء الامتيازات الأجنبية.", "m6q6b": "توفي الملك غازي في 4 نيسان 1939 إثر اصطدام سيارته بعمود كهرباء قرب قصر الزهور. اتهم الرأي العام بريطانيا بتدبير الحادث لمواقفه الوطنية. وتلا مجلس الوزراء وصيته بوصاية ابن عمه عبد الإله على ابنه الصغير، فنودي بفيصل الثاني ملكاً.", "m7q1d": "جمعية العهد العراقية: جمعية سرية تأسست في دمشق 1919 طالبت باستقلال العراق وحكم ملكي دستوري.", "m7q2d": "خطأ. سليمان العسكري هاجم في الشعيبة، ولم ينسحب نحوها بل انسحبت قواته إلى الناصرية بعد الهزيمة.", "m7q3d": "ميسلون.", "m7q4d": "صح.", "m7q5b": "كان للكرد دور بارز، ففي كفري منع الفلاحون وصول الإمدادات البريطانية وأنزلوا العلم البريطاني وأقاموا حكومة كردية مؤقتة، وفي أربيل قطع الثوار الاتصال تمهيداً لحكومة محلية، وامتدت الثورة إلى مناطق أخرى وجرت معارك قرب الزاب الكبير كبدت البريطانيين خسائر.", "m7q5c": "حكومة مستقلة وإدارة منظمة، وحفظ الوحدة والاستقلال، وحفظ الأمن، وموارد مالية كافية، وقوانين وقضاء عادل.", "m8q1f": "جمعية العهد العراقية: جمعية سرية تأسست في دمشق 1919 طالبت باستقلال العراق.", "m8q3a": "عدم الاستقرار.", "m8q5a": "لأنها حطمت معنويات الجيش العثماني بعد خسائره وانتحار قائده، وكشفت سوء تخطيطه ونقص سلاحه ومؤنه، وأكدت للعراقيين عدم قدرته على التصدي للبريطانيين.", "m9q1f": "العقداء الأربعة: صلاح الدين الصباغ وفهمي سعيد ومحمود سلمان وكامل شبيب، عارضوا زج الجيش في الحرب مع بريطانيا.", "m9q3d": "صح.", "m9q5b": "الانتداب.", "m9q5c": "فيصل الثاني، عبد الإله.", "m9q6a": "وقعت في الرستمية بين الحلة والكفل، انتصر فيها الثوار على البريطانيين وغنموا أسلحة ومدفعاً ضربوا به الباخرة فاير فلاي، وأثارت حماس العشائر.", "m1q3e": "بسبب ازدياد مصالحها في المنطقة اقتصادياً واستراتيجياً.", "m1q5a": "خطأ. هو هدف توسعي لألمانيا.", "m2q3e": "بسبب أهميتها الاقتصادية لبريطانيا.", "m3q2c": "صح.", "m4q5d": "بسبب الاستكشافات الجغرافية التي أعقبها اندفاع رؤوس الأموال إلى المناطق الجديدة.", "m6q2f": "لأنه طريق يختصر المسافة بين بريطانيا والهند ويصلح للملاحة بالسفن البخارية التي تحمل البضائع بكلفة أقل ووقت أقصر، وقد بينت رحلة جسني أهميته.", "m6q3c": "الدولة العثمانية (أثناء وجود التجارة الإنكليزية أو مرورها بالأراضي العثمانية).", "m6q5b": "الهند، وسميت «درة التاج البريطاني» لأهميتها الاقتصادية لبريطانيا.", "m7q1e": "درة التاج البريطاني: تسمية أطلقتها بريطانيا على الهند، أكبر مستعمراتها، لأهميتها الاقتصادية.", "m7q2e": "بسبب الاستكشافات الجغرافية التي أعقبها اندفاع رؤوس الأموال إلى المناطق الجديدة.", "m8q2a": "لأنه أقصر الطرق (قبل افتتاح قناة السويس).", "m8q3d": "لندن (والأخرى دجلة).", "m8q4c": "رفع السفن الإنكليزية أعلامها والمتاجرة في الموانئ العثمانية، وتحديد الرسوم على بضائعهم، وإنشاء وكالة تجارية في البصرة، ووجود ممثل تجاري بريطاني يتمتع بالحصانة في بغداد والبصرة.", "m9q3e": "بسبب ازدياد مصالحها في المنطقة اقتصادياً واستراتيجياً.", "m9q3f": "لأن السفن البخارية تحمل البضائع بتكاليف نقل قليلة ومدة سفر أقل.", "m9q4b": "حرية التجارة البريطانية داخل الدولة العثمانية والأراضي التابعة لها، وإلزام الدولة العثمانية بحماية هذه التجارة.", "m4q1a": "شهرزور: سهل من أهم سهول المنطقة الجبلية يقع في محافظة السليمانية، ومن أهم مناطق الزراعة والاستيطان.", "m6q1b": "الهلال الخصيب: المنطقة التي يقع ضمنها العراق، ويشرف العراق على القسم الشرقي من الدول العربية فيها.", "m7q2c": "لأنه يزخر بالمواقع الأثرية لحضارات مختلفة: السومرية والبابلية والآشورية والإسلامية.", "m1q2f": "الثقة المتبادلة.", "m1q5d": "صح.", "m2q1f": "المواطنة: كلمة مشتقة من الوطن تعبر عن المكان الذي يعيش فيه الإنسان وتتحدد بموجبها الحقوق والواجبات.", "m2q5l": "روابط اجتماعية بين أفراد تربطهم صلات عائلية كالوالدين وأبنائهما، وصفاتها الود والمحبة والتعاطف والتماسك والتعاون والتضحية.", "m3q1f": "المواطنة: كلمة مشتقة من الوطن تعبر عن المكان الذي يعيش فيه الإنسان وتتحدد بموجبها الحقوق والواجبات.", "m4q1f": "الانتماء: حالة يشعر فيها الشخص بانضمامه إلى مجموعة معينة تربطه بها علاقة تنعكس إيجاباً على سلوكه.", "m4q4e": "صح.", "m5q4e": "المواطنة.", "m6q2e": "صح.", "m6q5d": "العلاقات الأسرية، والعلاقة مع الجيران، والعلاقات بين الأصدقاء، والعلاقات بين أفراد المجتمع.", "m7q2f": "صح. لحمايتهم من الأخطاء التي قد يسببها أصدقاء السوء.", "m7q4g": "غير محسومة من الملزمتين: ملزمة أنور تذكر أن هدف الترويج للأفكار السيئة هو «تضليل الشباب». راجعي العبارة في كتابكِ.", "m7q6f": "القيم: معايير ومبادئ وضوابط أخلاقية توجه سلوك الفرد. القيم الوطنية: مبادئ تحدد سلوك المواطن في مجتمعه وتتمثل بالمواطنة وحب الوطن والانتماء.", "m8q1d": "الواجبات: كل ما يتعين على الإنسان فعله في شؤونه الخاصة أو تجاه وطنه في كل مجالات الحياة.", "m8q2b": "صح.", "m8q3b": "الرسمية وغير الرسمية.", "m9q1g": "المواطنة: كلمة مشتقة من الوطن تعبر عن المكان الذي يعيش فيه الإنسان وتتحدد بموجبها الحقوق والواجبات.", "m9q5a": "رسمية وغير رسمية.", "m1q1f": "حقوق الإنسان: مجموعة من المبادئ الأخلاقية أو المعايير الاجتماعية التي تصف السلوك البشري وتترجم بحقوق أساسية لا يجوز المساس بها.", "m1q3f": "صح. لأنه أساس بناء كل مجتمع ووسيلة لرفاهية الإنسان.", "m2q2e": "صح.", "m2q3f": "صح. لأنه أساس بناء المجتمع.", "m3q2a": "صح. بسبب التطور الصناعي وما يرافقه من ملوثات.", "m3q3f": "صح.", "m3q5h": "نتغلب به على مصاعب الحياة، وبفضله اخترعت الكهرباء والسيارات، وهو أساس بناء المجتمع ووسيلة الرفاهية وطريق النجاح ومعرفة الحقوق والواجبات.", "m4q2f": "الضوضائي.", "m4q6c": "غسل اليدين 20 ثانية، ونظافة المرافق الصحية، وعدم لمس الوجه بيد غير نظيفة، واستعمال المناديل عند العطاس، واستعمال المطهر.", "m5q1d": "البيئة: المكان الذي تعيش فيه الكائنات الحية مع العناصر غير الحية كالماء والهواء والتربة.", "m5q2d": "صح.", "m5q5f": "صح.", "m5q6h": "الطاقة النظيفة، وسن القوانين، ونشر الوعي، ومعالجة مياه الصرف، وزراعة الأشجار.", "m6q1a": "التوعية المرورية: أن يكون جميع مستعملي الطرق على علم تام بقواعد المرور من أجل سلامتهم.", "m6q6a": "من حيث المستفيدين: فردية كحق الحياة والفكر والتعليم والعمل، وجماعية تخص المجتمع كالخدمات العامة.", "m7q1f": "السلامة المرورية: اتباع الإجراءات الوقائية للحد من الحوادث المرورية.", "m7q3e": "فردية وجماعية.", "m7q4f": "صح.", "m7q6g": "العلم ضرورة لا يستغنى عنها، نتغلب به على المصاعب وبفضله اخترعت الكهرباء والسيارات، وهو أساس بناء المجتمع ووسيلة الرفاهية وطريق النجاح ومعرفة الحقوق والواجبات.", "m8q1e": "البيئة: المكان الذي تعيش فيه الكائنات الحية مع العناصر غير الحية.", "m8q2d": "صح. لأنها مصدر صحته وسلامته.", "m8q4b": "العلم ضرورة لكل مجتمع، نتغلب به على المصاعب، وهو أساس البناء ووسيلة الرفاهية وطريق النجاح ومعرفة الحقوق والواجبات.", "m8q6a": "مدنية وسياسية (الحياة والدين والرأي والمشاركة)، واقتصادية واجتماعية (العمل والسكن والصحة والملكية)، وبيئية وتنموية (بيئة نظيفة وتنمية).", "m9q1d": "التوعية المرورية: معرفة جميع مستعملي الطرق بقواعد المرور من أجل سلامتهم.", "m9q6c": "ضياع الوقت، والاختراق والتجسس، ومشاكل صحية، والترويج للأفكار السيئة، وتشويه الحقائق."};
+const OR={c1:["رتبي روافد دجلة من الشمال إلى الجنوب",["الخابور","الزاب الكبير","الزاب الصغير","العظيم","ديالى"]],
+c2:["رتبي مراحل النفط من الحقل إلى المستهلك",["استخراج النفط الخام","نقله بالأنابيب","تصفيته في المصافي","استعمال المشتقات"]],
+c3:["رتبي الأحداث من الأقدم إلى الأحدث",["معركة جالديران","احتلال بغداد على يد سليمان القانوني","انتفاضة كربلاء","انتفاضة بغداد","تولي مدحت باشا","خروج العثمانيين"]],
+c4:["رتبي الأحداث من الأقدم إلى الأحدث",["احتلال البصرة","احتلال بغداد","ثورة العشرين","تتويج فيصل الأول","دخول عصبة الأمم","وفاة الملك غازي"]]};
+const CL={c1:["صنّفي: على دجلة وروافده أم على الفرات؟",{"دجلة وروافده":["سد الموصل","سد دوكان","سد حمرين"],"الفرات":["سد حديثة","سدة الهندية","سدة الكوفة"]}],
+c2:["صنّفي المحاصيل",{"صيفية":["الرز","القطن","السمسم"],"شتوية":["القمح","الشعير"]}],
+c3:["صنّفي آثار نظام الطابو",{"إيجابية":["الحد من النزاعات العشائرية","الاستقرار وتحسين المعيشة"],"سلبية":["تحول رؤساء العشائر إلى كبار الملاكين","تحول أفراد العشيرة إلى فلاحين لديهم"]}],
+c4:["صنّفي أسباب ثورة العشرين",{"داخلية":["الضرائب الباهظة","السخرة وسوء الإدارة","نفي الوطنيين"],"خارجية":["الثورة العربية","الثورة المصرية","وعود تقرير المصير"]}],
+c5:["صنّفي العلاقات الاجتماعية",{"رسمية":["التلميذ وإدارة المدرسة","الموظف ودائرته"],"غير رسمية":["الأسرة","الجيران","الأقارب"]}],
+c6:["صنّفي حقوق الإنسان",{"مدنية وسياسية":["حق الدين والعقيدة","المشاركة السياسية"],"اقتصادية واجتماعية":["حق العمل","حق السكن"],"بيئية وتنموية":["بيئة نظيفة","التنمية"]}]};
+const $=s=>document.querySelector(s);
+const app={appendChild:e=>$("#main").appendChild(e)};
+let S={};try{S=JSON.parse(localStorage.laraSoc||"{}")}catch(e){}
+const save=()=>{try{localStorage.laraSoc=JSON.stringify(S)}catch(e){}};
+S.done=S.done||{};S.min=S.min||{};
+let c=0,tab="l";
+const btn=(t,f,cl="btn-glass")=>`<button class="${cl}" onclick="${f}">${t}</button>`;
+function el(h){const d=document.createElement('div');d.innerHTML=h;return d.firstElementChild}
+function add(h,p){const e=el(h);(p||$("#main")).appendChild(e);return e}
+function mbtn(label,fn,cls,p){const b=add(`<button class="btn-glass ${cls==='on'?'btn-primary':cls||''}">${label}</button>`,p);b.onclick=()=>fn(b);return b}
+const shuf=a=>a.map(v=>[Math.random(),v]).sort((p,q)=>p[0]-q[0]).map(p=>p[1]);
+const CH=DATA.map(d=>({id:d.id,i:d.icon,t:d.title,unit:d.unit,topics:d.topics,time:d.timeline,
+ L:d.topics.flatMap(t=>t.points.map(p=>[p.h,p.t,p.s,p.imp,t.title])),
+ Q:[...d.quiz.mcq.map(q=>[q.q,q.o,0]),...d.quiz.tf.map(q=>["صح أم خطأ؟ "+q.q,["صح","خطأ"],q.a?0:1,q.why])],
+ W:[...d.quiz.fill.map(q=>[q.q,q.a]),...d.quiz.essay.map(q=>[q.type+": "+q.q,q.a])]}));
+const TABS={l:"📖 الشرح",d:"🗺️ الخرائط",t:"📝 اختبار الفصل",w:"🏆 الوزاري",f:"🗂️ بطاقات",x:"🔁 أخطائي",h:"🕰️ الخط الزمني"};
+const done=h=>h.L.length?Math.round(100*h.L.filter(l=>S.done[h.id+l[0]]).length/h.L.length):0;
+function side(){$("#side").innerHTML=btn("🏠 الرئيسية","home()","chapter-nav-item")+btn("🏆 الوزاري الشامل","ministry()","chapter-nav-item")+CH.map((h,i)=>btn(`${h.i} ${h.t}`,`open_(${i})`,"chapter-nav-item")).join("")}
+function top_(){closeModal();scrollTo(0,0)}
+function home(){top_();$("#main").innerHTML=`<section class="hero-card glass"><div class="hero-badge">✨ النسخة التفاعلية الشاملة • منهج العراق</div><h1 class="hero-title"><span>ملزمة لارا</span> لمادة اجتماعيات الثالث المتوسط</h1><p class="hero-desc">الجغرافية والتاريخ والتربية الوطنية، مع «اشرح لي ببساطة» وخرائط متحركة واختبارات وأسئلة وزارية.</p></section><div class="chapters-grid">${CH.map((h,i)=>`<div class="ch-card glass" onclick="open_(${i})"><div class="ch-card-top"><div class="ch-card-icon">${h.i}</div><span class="ch-card-tag">${h.unit}</span></div><h3>${h.t}</h3><div class="ch-card-footer"><span>${h.L.length} موضوعاً • فهمتِ ${done(h)}%</span><span>${S["s"+i]!=null?"اختبارك "+S["s"+i]+"%":"ابدئي"}</span></div></div>`).join("")}<div class="ch-card glass" onclick="maps()"><div class="ch-card-top"><div class="ch-card-icon">🗺️</div><span class="ch-card-tag">تفاعلي</span></div><h3>خرائط العراق المجسّمة</h3><div class="ch-card-footer"><span>تدوير وتكبير وتأشير</span></div></div></div>`}
+function open_(i,t="l"){top_();c=i;tab=t;const h=CH[c];$("#main").innerHTML=`<div class="ch-header glass"><div class="ch-header-info"><div class="ch-header-icon">${h.i}</div><h2>${h.t}</h2></div>${btn("🏠 كل الفصول","home()")}</div><div class="tabs-bar glass-subtle">${Object.entries(TABS).filter(([k])=>(k!="h"||h.time.length)&&(k!="d"||h.unit=="الجغرافية")).map(([k,v])=>btn(v,`open_(${c},'${k}')`,"tab-btn"+(k==t?" active":""))).join("")}</div><div id="body"></div>`;
+ const b=$("#body");
+ if(t=="l")learn(h,b);
+ else if(t=="d")figures(b);
+ else if(t=="f")b.innerHTML=[...h.W,...h.L.filter(l=>l[3])].map(w=>`<div class="info-card glass" onclick="this.lastChild.hidden^=1"><h3>${w[0]}</h3><p hidden>${w[1]}</p></div>`).join("");
+ else if(t=="h")b.innerHTML=h.time.map(x=>`<div class="info-card glass" onclick="this.lastChild.hidden^=1"><h3><span class="btn-glass btn-primary">${x.year}</span> ${x.title}</h3><p hidden>${x.t}</p></div>`).join("");
+ else if(t=="w")chapterMin(h,b);
+ else{const all=[...h.Q.map((q,j)=>["Q",j]),...h.W.map((q,j)=>["W",j])];if(OR[h.id])all.push(["O",0]);if(CL[h.id])all.push(["C",0]);
+  const ids=t=="x"?all.filter(([k,j])=>S[c+k+j]):all;ids.length?quiz(ids):b.innerHTML=`<div class="info-card glass"><h3>لا توجد أخطاء محفوظة 🌟</h3></div>`}}
+function learn(h,b){let only=false;const prog=add('<div class="info-card glass"><h3></h3><div class="bar"><i></i></div></div>',b),up=()=>{prog.firstChild.textContent="تقدمكِ في الفصل "+done(h)+"%";prog.querySelector("i").style.width=done(h)+"%"};
+ const f=mbtn("⭐ المهم للوزاري فقط",x=>{only=!only;x.classList.toggle("btn-primary",only);draw_()},"",b);const list=add("<div></div>",b);
+ function draw_(){list.innerHTML="";let last;h.L.forEach(([title,text,simple,imp,topic])=>{if(only&&!imp)return;if(topic!=last){last=topic;add(`<h2 class="topic">${topic}</h2>`,list)}
+  const card=add(`<div class="info-card glass"><h3>${imp?"⭐ ":""}${title}</h3><p>${text}</p><div class="diagram-controls"></div><div class="simple-box">${simple}</div></div>`,list),r=card.children[2],key=h.id+title;
+  mbtn("💡 اشرح لي ببساطة",()=>card.lastChild.classList.toggle("open"),"",r);
+  if(window.speechSynthesis)mbtn("🔊 استمعي",()=>{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(title+". "+text);u.lang="ar";speechSynthesis.speak(u)},"",r);
+  mbtn(S.done[key]?"✅ فهمتها":"فهمتها؟",x=>{if(S.done[key])delete S.done[key];else S.done[key]=1;save();x.textContent=S.done[key]?"✅ فهمتها":"فهمتها؟";up()},"",r)})}
+ up();draw_()}
+/* ---- وزاري ---- */
+function minCards(list,box,marks,res){list.forEach(it=>{const card=add(`<div class="info-card glass"><p></p></div>`,box),a=ANS[it.id];card.firstChild.textContent=(it.tag?it.tag+" • ":"")+it.text;
+ if(it.places){add(`<p>المواقع: ${it.places.join("، ")}</p>`,card);mbtn("🗺️ تدرّبي على الخريطة",()=>maps(),"",card);return}
+ if(!a){add("<p><small>جواب هذا السؤال يُضاف مع فصله.</small></p>",card);return}
+ add('<textarea class="answer-box" rows="2" placeholder="اكتبي جوابكِ"></textarea>',card);
+ mbtn("👁️ الجواب",x=>{x.remove();add('<div class="simple-box open"></div>',card).textContent=a;const r=add('<div class="diagram-controls"></div>',card);
+  const y=mbtn("✅ صح",()=>set(1),"",r),n=mbtn("❌ خطأ",()=>set(0),"",r),set=v=>{marks[it.id]=v;y.classList.toggle("btn-primary",!!v);n.classList.toggle("btn-primary",!v);res()}},"",card)})}
+function scorer(box,key){const marks={},bar=el('<div class="score-banner glass sticky"><h2></h2></div>');const res=()=>{const v=Object.values(marks),ok=v.filter(Boolean).length,p=v.length?Math.round(100*ok/v.length):0;bar.firstChild.textContent=v.length?`النتيجة: ${ok} من ${v.length} (${p}%)`:"قيّمي أجوبتكِ لتظهر النتيجة";if(v.length&&key){S.min[key]=p;save()}};res();return{marks,res,show:()=>box.appendChild(bar)}}
+function chapterMin(h,b){const list=MIN.flatMap(m=>m.questions.flatMap(q=>q.items.filter(i=>i.chapter==h.id).map(i=>({...i,tag:m.year+" "+m.round}))));
+ const s=scorer(b);minCards(list,b,s.marks,s.res);list.length?s.show():add('<div class="info-card glass"><h3>لا توجد أسئلة لهذا الفصل</h3></div>',b)}
+function ministry(){top_();$("#main").innerHTML=`<section class="hero-card glass"><div class="hero-badge">🏆 الوزاري</div><h1 class="hero-title"><span>الأسئلة الوزارية</span></h1><p class="hero-desc">النماذج كما وردت في ملزمة الأستاذ نبيل. الأجوبة أُعدّت من محتوى الملزمتين وليست أجوبة وزارية رسمية.</p>${btn("🎲 امتحان شامل من كل الفصول","exam()","btn-glass btn-primary")}</section><div class="chapters-grid">${MIN.map((m,k)=>`<div class="ch-card glass" onclick="model(${k})"><div class="ch-card-top"><div class="ch-card-icon">📜</div><span class="ch-card-tag">${m.round}</span></div><h3>${m.year}</h3><div class="ch-card-footer"><span>${S.min[m.id]!=null?"نتيجتكِ "+S.min[m.id]+"%":"ابدئي"}</span></div></div>`).join("")}</div>`}
+function model(k){top_();const m=MIN[k],b=$("#main");b.innerHTML=`<div class="ch-header glass"><div class="ch-header-info"><div class="ch-header-icon">📜</div><h2>${m.year} • ${m.round}</h2></div>${btn("↩️ كل النماذج","ministry()")}</div>`;
+ const s=scorer(b,m.id);m.questions.forEach(q=>{add(`<h2 class="topic">${q.n}: ${q.instruction}</h2>`,b);minCards(q.items,b,s.marks,s.res)});s.show()}
+function maps(){top_();$("#main").innerHTML=`<div class="ch-header glass"><div class="ch-header-info"><div class="ch-header-icon">🗺️</div><h2>خرائط العراق التفاعلية</h2></div>${btn("🏠 الرئيسية","home()")}</div>`;figures($("#main"))}
+/* ---- نوافذ ---- */
+function modal(h){$("#mb").innerHTML=h;$("#modal").classList.add("open")}
+function closeModal(){$("#modal").classList.remove("open")}
+function chapters(){modal(CH.map((h,i)=>btn(`${h.i} ${h.t}`,`open_(${i})`,"option-btn")).join(""))}
+function search(){modal('<input class="search-input" placeholder="ابحثي عن كلمة" oninput="find(this.value)"><div id="res"></div>')}
+function find(q){q=q.trim();$("#res").innerHTML=q?CH.flatMap((h,i)=>h.L.filter(l=>(l[0]+l[1]).includes(q)).map(l=>`<div class="info-card glass" onclick="open_(${i})"><h3>${h.i} ${l[0]}</h3><p>${l[1]}</p></div>`)).join("")||"لا توجد نتائج":""}
+function theme(){const d=document.documentElement;d.dataset.theme=d.dataset.theme=="dark"?"":"dark"}
+function exam(){top_();const items=CH.flatMap((h,i)=>shuf([...h.Q.map((q,j)=>({i,k:"Q",j})),...h.W.map((q,j)=>({i,k:"W",j}))]).slice(0,8));
+ const all=build(items,"all"),m=$("#main");let n=0,score=0;
+ (function next(){scrollTo(0,0);if(n==all.length){m.innerHTML=`<div class="score-banner glass"><h2>نتيجتك: ${score} من ${n} (${Math.round(score/n*100)}%)</h2>${btn("إعادة الامتحان","exam()")}${btn("🏠 الرئيسية","home()")}</div>`;return}
+ ask(m,all[n],`🎲 الامتحان الشامل • سؤال ${n+1} من ${all.length} • درجتك ${score}`,ok=>{if(ok)score++},()=>{n++;next()})})()}
+const KINDS={all:"🎲 متنوع",mc:"🔘 اختيارات",tf:"✔️ صح وخطأ",fill:"✏️ الفراغ",match:"🔗 توصيل",order:"🔢 ترتيب",cls:"🗃️ تصنيف",arr:"🧩 ركّبي الجواب",write:"📝 كتابي"};
+let kind="all";
+const mix=a=>a.map(v=>[Math.random(),v]).sort((p,q)=>p[0]-q[0]).map(p=>p[1]);
+const item=(i,k,j)=>k=="O"?OR[CH[i].id]:k=="C"?CL[CH[i].id]:CH[i][k][j];
+const answer=q=>q.k=="Q"?item(q.i,q.k,q.j)[1][item(q.i,q.k,q.j)[2]]:item(q.i,q.k,q.j)[1];
+const clean=w=>w.replace(/[.،؛:()]/g,"");
+const longWords=t=>t.split(/\s+/).map(clean).filter(w=>w.length>=5);
+function wrongs(q){const right=answer(q);if(q.k=="Q")return item(q.i,q.k,q.j)[1].filter(o=>o!=right);
+return mix(CH[q.i].W.map(w=>w[1]).filter(a=>a!=right)).slice(0,2)}
+function kindsFor(q){if(q.k=="O")return["order"];if(q.k=="C")return["cls"];
+const a=answer(q);if(a=="صح"||a=="خطأ")return["mc"];const k=["mc","tf","write"];
+if(q.k=="W"){if(longWords(a).length)k.push("fill");const n=a.split(/\s+/).length;if(n>=3&&n<=12&&!/[،؛:]|\.\s/.test(a))k.push("arr")}return k}
+// يبني قائمة أسئلة من العناصر حسب النوع المختار
+function build(items,want){
+const groups=list=>{const out=[];const by={};list.forEach(q=>(by[q.i+q.k]=by[q.i+q.k]||[]).push(q));
+Object.values(by).forEach(g=>{g=mix(g);while(g.length){const part=[],rest=[];g.forEach(q=>(part.length<4&&!part.some(p=>answer(p)==answer(q))?part:rest).push(q));g=rest;if(part.length>1)out.push({type:"match",i:part[0].i,parts:part})}});return out};
+const single=items.filter(q=>(q.k=="Q"||q.k=="W")&&!["صح","خطأ"].includes(answer(q)));
+if(want=="match")return mix(groups(single));
+if(want!="all")return mix(items.filter(q=>kindsFor(q).includes(want)).map(q=>({...q,type:want})));
+const used={};
+const out=mix(items).map(q=>{const k=mix(kindsFor(q)).sort((a,b)=>(used[a]||0)-(used[b]||0))[0];used[k]=(used[k]||0)+1;return{...q,type:k}});
+const byCh={};groups(single).forEach(g=>byCh[g.i]=byCh[g.i]||g);
+return mix([...out,...Object.values(byCh)])}
+// يعرض سؤالاً واحداً ثم يستدعي finish(صحيح؟) و next
+function ask(box,q,head,finish,next){
+const el=(tag,cls,text)=>{const e=document.createElement(tag);e.className=cls;if(text!=null)e.textContent=text;return e};
+box.innerHTML=`<div class="question-card glass"><small>${head} • ${KINDS[q.type]}</small><p class="question-text"></p><div class="options-list"></div></div>`;
+const title=box.querySelector(".question-text"),a=box.querySelector(".options-list");
+const put=e=>(a.append(e),e);
+const button=(t,f,cls="option-btn")=>{const e=el("button",cls,t);e.onclick=()=>f(e);return put(e)};
+let over=false;
+const end=(ok,note,bad)=>{if(over)return;over=true;
+a.querySelectorAll("button,textarea").forEach(e=>e.disabled=true);
+const marks=q.parts||[q];marks.forEach(p=>{const key=p.i+p.k+p.j;(q.parts?!bad.has(p):ok)?delete S[key]:S[key]=1});save();finish(ok);
+const why=q.k=="Q"&&CH[q.i].Q[q.j][3];put(el("div","q-feedback show "+(ok?"ok":"err"),(ok?"أحسنتِ! 🌟 ":"مو صحيح. ")+(note||"")+(why?" — "+why:"")));button("التالي ←",next,"btn-glass btn-primary")};
+const choices=(list,right,note)=>{const es=mix(list).map(o=>[o,button(o,e=>{if(over)return;const ok=o==right;e.classList.add(ok?"correct":"wrong");es.find(z=>z[0]==right)[1].classList.add("correct");end(ok,note)})])};
+if(q.type=="match"){title.textContent="وصّلي كل سؤال بجوابه (اضغطي السؤال ثم الجواب)";let sel,left=q.parts.length;const bad=new Set;
+const ls=mix(q.parts),rs=mix(q.parts);
+const lb=ls.map(p=>button("❓ "+item(p.i,p.k,p.j)[0],e=>{lb.forEach(b=>b.style.outline="");e.style.outline="3px solid var(--accent)";sel=[p,e]}));
+put(el("p","", "الأجوبة:"));
+rs.forEach(p=>button(answer(p),e=>{if(!sel)return;const[s,se]=sel;if(answer(s)==answer(p)){se.disabled=e.disabled=true;se.style.outline="";se.classList.add("correct");e.classList.add("correct");sel=null;if(!--left)end(!bad.size,bad.size?"وصّلتِ الكل بعد محاولات خاطئة.":"",bad)}else{bad.add(s);e.classList.add("wrong");setTimeout(()=>e.classList.remove("wrong"),600)}}));return}
+const x=item(q.i,q.k,q.j);
+if(q.type=="order"||q.type=="arr"){const right=q.type=="order"?x[1]:x[1].split(/\s+/);
+title.textContent=q.type=="order"?x[0]:"ركّبي الجواب من الكلمات: "+x[0];
+const line=put(el("div","answer-box")),pool=put(el("div",""));pool.style.cssText="display:flex;flex-wrap:wrap;gap:8px";const got=[];
+const draw_=()=>{line.textContent=got.length?got.map(g=>g.textContent).join(q.type=="order"?" ← ":" "):"اضغطي بالترتيب الصحيح"};
+let start=mix(right);if(start.join()==right.join())start.reverse();
+start.forEach(w=>{const b=el("button","btn-glass",w);b.onclick=()=>{got.push(b);b.disabled=true;draw_()};pool.append(b)});draw_();
+button("↩️ تراجع",()=>{const b=got.pop();if(b)b.disabled=false;draw_()},"btn-glass");
+button("تحقّقي",()=>{if(got.length<right.length){line.textContent="أكملي كل الأجزاء أولاً";setTimeout(draw_,900);return}end(got.map(g=>g.textContent).join("|")==right.join("|"),"الترتيب الصحيح: "+right.join(q.type=="order"?" ← ":" "))},"btn-glass btn-primary");return}
+if(q.type=="cls"){title.textContent=x[0];const names=Object.keys(x[1]),rows=[];
+mix(names.flatMap(n=>x[1][n].map(v=>[v,n]))).forEach(([v,n])=>{const row=put(el("div","info-card glass"));row.append(el("p","",v));const wrap=el("div","diagram-controls");row.append(wrap);const r={n,pick:null,row};rows.push(r);
+names.forEach(name=>{const b=el("button","btn-glass",name);b.onclick=()=>{r.pick=name;wrap.querySelectorAll("button").forEach(z=>z.classList.toggle("btn-primary",z==b))};wrap.append(b)})});
+button("تحقّقي",e=>{if(rows.some(r=>!r.pick)){e.textContent="صنّفي كل العناصر ثم اضغطي هنا";return}rows.forEach(r=>r.row.style.outline="3px solid var("+(r.pick==r.n?"--success":"--danger")+")");const miss=rows.filter(r=>r.pick!=r.n);end(!miss.length,miss.map(r=>r.row.firstChild.textContent+": "+r.n).join(" • "))},"btn-glass btn-primary");return}
+const right=answer(q),note="الجواب: "+right;
+if(q.type=="mc"){title.textContent=x[0];choices([right,...wrongs(q)],right)}
+else if(q.type=="tf"){const truth=Math.random()<.5,shown=truth?right:mix(wrongs(q))[0];title.textContent=x[0];put(el("p","answer-box","الجواب المقترح: "+shown));choices(["✔️ صح","❌ خطأ"],truth?"✔️ صح":"❌ خطأ",note)}
+else if(q.type=="fill"){const w=mix(longWords(right).sort((p,r)=>r.length-p.length).slice(0,3))[0];
+title.textContent="أكملي الفراغ: "+x[0];put(el("p","answer-box",right.replace(w,"ـــــــــ")));
+const others=mix([...new Set(CH.flatMap((h,i)=>i==q.i?h.W.flatMap(z=>longWords(z[1])):[]))].filter(o=>!right.includes(o))).slice(0,3);choices([w,...others],w,note)}
+else{title.textContent=x[0];const t=put(el("textarea","answer-box"));t.rows=3;t.placeholder="اكتبي جوابكِ هنا";
+button("قارني مع الجواب النموذجي",e=>{e.remove();put(el("p","answer-box",note));const y=button("✅ جوابي صحيح",()=>{y.remove();n.remove();end(true)}),n=button("❌ جوابي ناقص أو خطأ",()=>{y.remove();n.remove();end(false,note)})},"btn-glass btn-primary")}}
+function quiz(ids){const b=$("#body"),items=ids.map(([k,j])=>({i:c,k,j}));
+const usable=Object.keys(KINDS).filter(k=>k=="all"||build(items,k).length);if(!usable.includes(kind))kind="all";
+b.innerHTML='<div class="diagram-controls" id="kinds" style="margin-bottom:14px"></div><div id="qbox"></div>';
+usable.forEach(k=>{const e=document.createElement("button");e.className="btn-glass"+(k==kind?" btn-primary":"");e.textContent=KINDS[k];e.onclick=()=>{kind=k;quiz(ids)};$("#kinds").append(e)});
+const list=build(items,kind).slice(0,20),box=$("#qbox");let n=0,score=0;
+(function next(){if(n==list.length){const p=Math.round(score/n*100);if(tab=="t"&&kind=="all"){S["s"+c]=p;save()}box.innerHTML=`<div class="score-banner glass"><h2>نتيجتك: ${score} من ${n} (${p}%)</h2>${btn("إعادة بأسئلة جديدة",`open_(${c},tab)`)}</div>`;return}
+ask(box,list[n],`سؤال ${n+1} من ${list.length}`,ok=>{if(ok)score++},()=>{n++;next()})})()}
+const P=s=>s.split(' ').map(p=>p.split(',').map(Number));
+const OUT=P('42.36,37.11 43,37.35 44.2,37.25 44.8,37.15 44.9,36.7 45.4,36 46.1,35.8 46.2,35.1 45.6,34.6 45.4,34 46.1,33.1 47.4,32.4 47.8,31.8 47.7,31 48,30.5 48.55,29.95 48,30 47.7,30.1 46.55,29.1 44.7,29.2 42,31.1 39.2,32.15 38.8,33.4 41,34.4 41.3,35.5 41.3,36.4');
+const REG=[
+ {n:'الهضبة الصحراوية الغربية',c:'#e0c47e',h:.55,d:'55% من العراق، نحو 270,000 كم²، ارتفاعها 300–900 م. وديانها: حوران والأبيض والخر.',p:OUT},
+ {n:'المنطقة المتموجة',c:'#a9c46a',h:1.1,d:'15% من العراق. تلال (حمرين ومكحول) وهضاب (الموصل وكركوك) وسهول (أربيل والحويجة).',p:P('41.3,36.4 42.36,37.11 43.6,36.6 44.6,35.9 46.2,35.1 45.6,34.6 44.6,34.5 43.5,34.8 42.5,35.6 41.3,35.7')},
+ {n:'المنطقة الجبلية',c:'#b9774b',h:2.6,d:'6% من العراق. جبال عالية (2100–3600 م) وأعلاها هلكرد، وبسيطة (1400–2100 م).',p:P('42.36,37.11 43,37.35 44.2,37.25 44.8,37.15 44.9,36.7 45.4,36 46.1,35.8 46.2,35.1 45.4,35.3 44.6,35.9 43.6,36.6')},
+ {n:'السهل الرسوبي',c:'#4fb58a',h:.2,d:'24% من العراق، تكوّن من ترسبات دجلة والفرات. منبسط وقليل الانحدار.',p:P('43.3,33.5 43.9,34.3 45.4,34 46.1,33.1 47.4,32.4 47.8,31.8 47.7,31 48,30.5 48.55,29.95 47.8,30.2 46.8,30.9 45.3,31.4 44.2,32.2 43.6,32.9')}];
+const LINES=[
+ {n:'نهر دجلة',d:'طوله نحو 1900 كم. يدخل عند فيشخابور وروافده: الخابور، الزاب الكبير، الزاب الصغير، العظيم، ديالى.',p:P('42.36,37.11 42.6,36.9 43.13,36.34 43.3,36 43.4,35.45 43.6,34.9 43.87,34.2 44.2,33.8 44.4,33.3 44.9,32.9 45.8,32.5 46.6,32.1 47.15,31.85 47.55,31.4 47.43,31')},
+ {n:'نهر الفرات',d:'طوله 2940 كم. يدخل عند حصيبة، ويتفرع عند سدة الهندية.',p:P('41,34.4 42,34.45 42.4,34.14 42.8,33.64 43.3,33.42 43.78,33.35 44.1,32.9 44.27,32.55 44.4,32 44.9,31.6 45.3,31.3 46.26,31.05 46.9,30.95 47.43,31')},
+ {n:'شط العرب',d:'من القرنة إلى الخليج العربي، طوله 190 كم.',p:P('47.43,31 47.8,30.5 48.2,30.3 48.55,29.95')},
+ {n:'الخابور',d:'أول روافد دجلة داخل العراق.',p:P('43.3,37.2 42.8,37.15 42.36,37.11')},
+ {n:'الزاب الكبير',d:'أهم الروافد، 33% من مياه دجلة.',p:P('44.3,37.2 44,36.7 43.6,36.2 43.3,36')},
+ {n:'الزاب الصغير',d:'ينبع من إيران ويلتقي دجلة جنوب الشرقاط. عليه سد دوكان وسدة دبس.',p:P('45.5,36.1 44.95,35.95 44.1,35.7 43.4,35.3')},
+ {n:'العظيم',d:'الرافد الوحيد النابع من داخل العراق.',p:P('44.9,35.2 44.6,34.6 44.25,33.95')},
+ {n:'ديالى',d:'يلتقي دجلة جنوب بغداد. عليه دربندخان وحمرين.',p:P('46,35.3 45.7,35.1 45.1,34.6 44.9,34 44.55,33.22')}];
+const PTS=[
+ ['city','بغداد',44.4,33.3,'العاصمة، في وسط العراق.'],['city','الموصل',43.13,36.34,'مركز نينوى، على دجلة.'],['city','البصرة',47.8,30.5,'على شط العرب.'],['city','أربيل',44,36.19,'يفصل سهلها بين هضبتي الموصل وكركوك.'],['city','السليمانية',45.44,35.56,'فيها سهلا شهرزور ورانية.'],['city','دهوك',43,36.87,'فيها سهل السندي وفيشخابور.'],['city','كركوك',44.39,35.47,'فيها سهل الحويجة وهضبة كركوك.'],['city','الرمادي',43.3,33.42,'مركز الأنبار.'],['city','الكوت',45.82,32.5,'فيها سدة الكوت.'],['city','العمارة',47.15,31.85,'تتفرع عندها جداول إلى الأهوار.'],['city','السماوة',45.28,31.32,'مركز المثنى.'],
+ ['peak','جبل هلكرد',44.87,36.75,'أعلى قمة في العراق 3600 م.'],['peak','جبل سنجار',41.8,36.37,'جبل في غربي نينوى.'],['peak','تلال حمرين',44.8,34.4,'من تلال المنطقة المتموجة.'],['peak','وادي حوران',41,33,'من أهم وديان الهضبة الغربية.'],
+ ['dam','سد الموصل',42.82,36.63,'على دجلة، سعته 11 مليار م³.'],['dam','سد دوكان',44.95,35.95,'على الزاب الصغير.'],['dam','سد دربندخان',45.7,35.11,'على رافد ديالى.'],['dam','سد حمرين',45,34.3,'على رافد ديالى.'],['dam','سد حديثة',42.37,34.2,'على الفرات.'],['dam','سدة سامراء',43.85,34.2,'على دجلة (ليست على الفرات).'],['dam','سدة الكوت',45.82,32.5,'على دجلة.'],['dam','سدة الهندية',44.27,32.72,'على الفرات، في بابل.'],
+ ['water','بحيرة الثرثار',43.4,34,'من أكبر مشاريع الخزن على دجلة.'],['water','بحيرة الحبانية',43.45,33.25,'جنوب الرمادي، تخزن مياه الفرات.'],['water','بحيرة الرزازة',43.7,32.75,'منخفض في الهضبة الغربية.'],['water','الأهوار الوسطى',46.9,31.3,'3235 كم² وتتغذى من دجلة.'],['water','هور الحويزة',47.65,31.5,'بين البصرة وميسان.'],['water','هور الحمّار',47,30.75,'بين البصرة وذي قار.']];
+const NB=[['تركيا',43.3,37.75],['إيران',46.9,34.2],['الكويت',47.4,29.35],['السعودية',43.6,29.6],['الأردن',38.9,32.7],['سوريا',40.3,35.4],['الخليج العربي',49,29.5]];
+const ICON={city:['#fff','●'],peak:['#ff9d5c','▲'],dam:['#ffd93d','◆'],water:['#4fc3ff','≈']};
+const XY=(lo,la)=>[(lo-38.4)*52,(38-la)*62];
+
+function figures(host){
+ const r=add('<div class="row" style="justify-content:center"></div>',host),w=add('<div></div>',host);
+ const mk=(l,f)=>mbtn(l,b=>{[...r.children].forEach(x=>x.classList.remove('btn-primary'));b.classList.add('btn-primary');w.innerHTML='';f(w)},'',r);
+ const a=mk('🧭 الخريطة',map2d);mk('⛰️ مجسّم 3D',map3d);mk('🎯 اختبري نفسك',mapQuiz);a.click();
+ add('<p class="mu">رسوم تعليمية تقريبية، وليست بدقة الأطلس. اسحبي للتحريك، وقرّبي بإصبعين أو بالأزرار. أسماء المدن والسدود تظهر عند التكبير.</p>',host)}
+
+/* pointer gestures: drag, pinch, tap */
+function gestures(e,move,zoom,tap){const ps=new Map();let dist=0,start=null,moved=0;
+ e.onpointerdown=v=>{e.setPointerCapture(v.pointerId);ps.set(v.pointerId,[v.clientX,v.clientY]);if(ps.size===1){start=[v.clientX,v.clientY,v.target];moved=0}else moved=99;dist=0};
+ e.onpointermove=v=>{const o=ps.get(v.pointerId);if(!o)return;const n=[v.clientX,v.clientY];ps.set(v.pointerId,n);
+  if(ps.size===2){const[a,b]=[...ps.values()],d=Math.hypot(a[0]-b[0],a[1]-b[1]);if(dist)zoom(d/dist);dist=d}else{moved+=Math.abs(n[0]-o[0])+Math.abs(n[1]-o[1]);move(n[0]-o[0],n[1]-o[1])}};
+ e.onpointerup=v=>{ps.delete(v.pointerId);dist=0;if(!ps.size&&start&&moved<8)tap(v,start[2])};e.onpointercancel=v=>{ps.delete(v.pointerId);dist=0};
+ e.onwheel=v=>{v.preventDefault();zoom(v.deltaY<0?1.12:.89)}}
+
+function svgMap(onPick,opt){const NS='http://www.w3.org/2000/svg';const s=document.createElementNS(NS,'svg');s.setAttribute('viewBox','0 0 590 600');s.setAttribute('class','fig');s.style.height='min(62vh,560px)';s.style.direction='ltr';
+ const g=document.createElementNS(NS,'g');s.appendChild(g);
+ const n=(t,a,txt)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);if(txt)e.textContent=txt;g.appendChild(e);return e};
+ const path=(p,z)=>'M'+p.map(q=>XY(...q).join(',')).join('L')+(z?'Z':'');
+ const items={};const reg=(e,name,d)=>{e.dataset.name=name;items[name]={e,d};e.style.cursor='pointer'};
+ REG.forEach(x=>reg(n('path',{d:path(x.p,1),fill:x.c,stroke:'#fff','stroke-width':1}),x.n,x.d));
+ LINES.forEach(x=>{const main=x.n.includes('دجلة')||x.n.includes('الفرات');n('path',{d:path(x.p),fill:'none',stroke:'#1668d8','stroke-width':main?4:2.5});reg(n('path',{d:path(x.p),fill:'none',stroke:'transparent','stroke-width':14}),x.n,x.d)});
+ PTS.forEach(([k,name,lo,la,d])=>{const[x,y]=XY(lo,la);const e=n('circle',{cx:x,cy:y,r:k==='water'?9:6,fill:ICON[k][0],stroke:'#123','stroke-width':1.5});e.dataset.kind=k;reg(e,name,d);if(opt.labels){const t=n('text',{x,y:y-9,'text-anchor':'middle'},name);t.dataset.kind=k;t.dataset.cy=y}});
+ if(opt.labels){NB.forEach(([t,lo,la])=>{const[x,y]=XY(lo,la);n('text',{x,y,'text-anchor':'middle'},t)})}
+ let tx=0,ty=0,k=1,rot=0;const ap=()=>g.setAttribute('transform',`translate(${tx} ${ty}) translate(295 300) rotate(${rot}) scale(${k}) translate(-295 -300)`);
+ const lab=()=>g.querySelectorAll('text[data-kind]').forEach(t=>{t.style.display=k>=1.8||t.textContent==='بغداد'?'':'none';t.style.fontSize=(22/k)+'px';t.setAttribute('y',+t.dataset.cy-12/k)});
+ const zoom=f=>{k=Math.min(8,Math.max(.6,k*f));ap();lab()};lab();
+ gestures(s,(dx,dy)=>{const m=s.getScreenCTM().a;tx+=dx/m;ty+=dy/m;ap()},zoom,(v,t)=>{if(t&&t.dataset.name)onPick(t.dataset.name,items[t.dataset.name])});
+ s.ctl={zoom,rotate:d=>{rot+=d;ap()},reset:()=>{tx=ty=rot=0;k=1;ap();lab()},items};return s}
+
+function controls(w,c){const r=add('<div class="row" style="justify-content:center;margin-top:8px"></div>',w);mbtn('➕',()=>c.zoom(1.3),'',r);mbtn('➖',()=>c.zoom(.77),'',r);mbtn('↻ تدوير',()=>c.rotate(15),'',r);mbtn('↺',()=>c.rotate(-15),'',r);mbtn('⟲ إعادة',()=>c.reset(),'',r);return r}
+const info=(t,n,d)=>{t.hidden=false;t.innerHTML=`<h3>📍 ${n}</h3><div>${d}</div>`};
+
+function map2d(w){let labels=true,sel;const host=add('<div></div>',w),tip=el('<div class="card tip">اضغطي على أي جزء في الخريطة ليظهر اسمه وشرحه.</div>');
+ function draw(){host.innerHTML='';const s=svgMap((n,o)=>{if(sel){sel.style.filter=''}sel=o.e;o.e.style.filter='drop-shadow(0 0 6px #fff)';info(tip,n,o.d)},{labels});host.appendChild(s);
+  const r=controls(host,s.ctl);mbtn(labels?'🏷️ إخفاء الأسماء':'🏷️ إظهار الأسماء',()=>{labels=!labels;draw()},'',r)}
+ draw();w.appendChild(tip)}
+
+function mapQuiz(w){const all=[...REG.map(x=>x.n),...LINES.slice(0,3).map(x=>x.n),...PTS.filter(p=>p[0]!=='city').map(p=>p[1])];
+ let list=shuf(all).slice(0,10),i=0,score=0,tries=0;const q=add('<div class="card"></div>',w),tip=el('<div class="card tip" hidden></div>');
+ const ask=()=>{q.innerHTML=i<list.length?`<h3>${i+1}/${list.length} · اضغطي على: ${list[i]}</h3><div class="mu">🔵 ماء · 🟡 سد · 🟠 جبل أو وادٍ · ⚪ مدينة · الدرجة ${score}</div>`:`<h3>🎉 نتيجتك ${score} من ${list.length}</h3>`};
+ const s=svgMap((n,o)=>{if(i>=list.length)return;if(n===list[i]){if(!tries)score++;info(tip,'✅ '+n,o.d);i++;tries=0;ask()}else{tries++;info(tip,'❌ هذا '+n,tries>1?'تلميح: المطلوب يومض الآن.':'حاولي مرة ثانية.');if(tries>1){const t=s.ctl.items[list[i]].e;t.animate?.([{opacity:1},{opacity:.15},{opacity:1}],{duration:600,iterations:3})}}},{labels:false});
+ w.appendChild(s);controls(w,s.ctl);w.appendChild(tip);mbtn('🔄 جولة جديدة',()=>{list=shuf(all).slice(0,10);i=score=tries=0;tip.hidden=true;ask()},'',w);ask()}
+
+function inside(x,y,p){let c=false;for(let i=0,j=p.length-1;i<p.length;j=i++){const[a,b]=p[i],[d,e]=p[j];if((b>y)!==(e>y)&&x<(d-a)*(y-b)/(e-b)+a)c=!c}return c}
+function map3d(w){const cv=add('<canvas class="fig" style="height:min(60vh,500px)"></canvas>',w),x=cv.getContext('2d');let yaw=0,pitch=.95,zm=1,labels=true,auto=false,cells=[],drawn=[];const S=.18;
+ const regAt=(lo,la)=>inside(lo,la,OUT)?([REG[3],REG[2],REG[1]].find(r=>inside(lo,la,r.p))||REG[0]):null;
+ const height=(lo,la,r)=>{let h=r.h;if(r===REG[2])h=1.6+Math.max(0,la-35.5+(lo-44)*.5)*.9+Math.sin(lo*11)*Math.cos(la*13)*.45;else if(r===REG[1])h+=Math.sin(lo*9)*Math.sin(la*11)*.3;else if(r===REG[0])h+=Math.max(0,(33.5-lo*.0-la))*0+Math.max(0,43-lo)*.12;return h};
+ for(let lo=38.8;lo<48.6;lo+=S)for(let la=29.1;la<37.4;la+=S){const r=regAt(lo+S/2,la+S/2);if(r)cells.push({lo,la,r,h:Math.max(.1,height(lo+S/2,la+S/2,r))*.32})}
+ const tip=el('<div class="card tip">اسحبي لتدوير المجسّم، واضغطي على أي منطقة لمعرفتها.</div>');
+ function draw(){if(!cv.isConnected)return;const W=cv.clientWidth,H=cv.clientHeight,d=devicePixelRatio||1;cv.width=W*d;cv.height=H*d;x.setTransform(d,0,0,d,0,0);
+  const sc=Math.min(W,H)/9*zm,cy=Math.cos(yaw),sy=Math.sin(yaw),cp=Math.cos(pitch),sp=Math.sin(pitch);
+  const pr=(lo,la,h)=>{const a=(lo-43.6)*.87,b=la-33.2,u=a*cy-b*sy,v=a*sy+b*cy;return[W/2+u*sc,H/2-(v*cp+h*sp)*sc,v*sp-h*cp]};
+  const faces=[];for(const c of cells){const{lo,la,h,r}=c,s=S,k=[[lo,la],[lo+s,la],[lo+s,la+s],[lo,la+s]],top=k.map(q=>pr(...q,h)),bot=k.map(q=>pr(...q,0));
+   for(let i=0;i<4;i++){const j=(i+1)%4,f=[top[i],top[j],bot[j],bot[i]];faces.push({f,z:(f[0][2]+f[1][2]+f[2][2]+f[3][2])/4+.001,c:r.c,dk:i%2?.35:.22,r})}
+   faces.push({f:top,z:(top[0][2]+top[1][2]+top[2][2]+top[3][2])/4,c:r.c,dk:0,r})}
+  faces.sort((a,b)=>b.z-a.z);drawn=faces;
+  for(const F of faces){x.beginPath();F.f.forEach((p,i)=>i?x.lineTo(p[0],p[1]):x.moveTo(p[0],p[1]));x.closePath();x.fillStyle=F.c;x.fill();x.strokeStyle=F.c;x.stroke();if(F.dk){x.fillStyle=`rgba(0,0,0,${F.dk})`;x.fill()}}
+  x.lineWidth=2.5;x.strokeStyle='#1668d8';for(const l of LINES.slice(0,3)){x.beginPath();l.p.forEach((q,i)=>{const r=regAt(...q),p=pr(...q,r?Math.max(.1,height(...q,r))*.32+.02:.05);i?x.lineTo(p[0],p[1]):x.moveTo(p[0],p[1])});x.stroke()}x.lineWidth=1;
+  if(labels){x.font='bold 12px sans-serif';x.textAlign='center';x.direction='rtl';for(const[n,lo,la,h]of[['المنطقة الجبلية',44.4,36.7,1.3],['المتموجة',43.3,35.6,.7],['السهل الرسوبي',46,31.9,.45],['الهضبة الغربية',41.3,32.6,.6]]){const p=pr(lo,la,h),g=pr(lo,la,.1);x.strokeStyle='#fff';x.beginPath();x.moveTo(p[0],p[1]);x.lineTo(g[0],g[1]);x.stroke();const t=x.measureText(n).width+14;x.fillStyle='rgba(10,15,40,.8)';x.fillRect(p[0]-t/2,p[1]-18,t,20);x.fillStyle='#fff';x.fillText(n,p[0],p[1]-4)}}}
+ const zoom=f=>{zm=Math.min(5,Math.max(.6,zm*f));draw()};
+ gestures(cv,(dx,dy)=>{yaw+=dx*.01;pitch=Math.min(1.45,Math.max(.25,pitch-dy*.006));draw()},zoom,v=>{const b=cv.getBoundingClientRect(),px=v.clientX-b.left,py=v.clientY-b.top;for(let i=drawn.length-1;i>=0;i--){if(inside(px,py,drawn[i].f)){info(tip,drawn[i].r.n,drawn[i].r.d);return}}});
+ const r=controls(w,{zoom,rotate:d=>{yaw+=d*Math.PI/180;draw()},reset:()=>{yaw=0;pitch=.95;zm=1;draw()}});
+ mbtn('🎠 دوران تلقائي',b=>{auto=!auto;b.classList.toggle('btn-primary',auto);const step=()=>{if(!auto||!cv.isConnected)return;yaw+=.012;draw();requestAnimationFrame(step)};step()},'',r);
+ mbtn('🏷️ التأشيرات',()=>{labels=!labels;draw()},'',r);w.appendChild(tip);requestAnimationFrame(draw)}
+const PAL=[["أزرق","#0284c7","#6366f1"],["وردي","#db2777","#f472b6"],["بنفسجي","#7c3aed","#a855f7"],["أخضر","#059669","#14b8a6"],["برتقالي","#ea580c","#f59e0b"],["أحمر","#dc2626","#fb7185"]];
+function paint(a,b){const r=document.documentElement.style;r.setProperty("--accent",a);r.setProperty("--accent-2",b);[a,b,a,b].forEach((v,i)=>r.setProperty("--bg-blob-"+(i+1),v+"66"));try{localStorage.laraColor=JSON.stringify([a,b])}catch(e){}}
+function colors(){modal('<h3>🎨 اختاري اللون</h3>'+PAL.map(([n,a,b])=>`<button class="sw" title="${n}" aria-label="${n}" style="background:linear-gradient(135deg,${a},${b})" onclick="paint('${a}','${b}')"></button>`).join("")+'<p>أو لونك الخاص: <input type="color" value="#db2777" oninput="paint(this.value,this.value)"></p>')}
+try{const k=JSON.parse(localStorage.laraColor||"null");if(k)paint(...k)}catch(e){}
+side();home();
+</script></body></html>
