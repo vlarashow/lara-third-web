@@ -193,7 +193,7 @@
   const BASE = 'https://www.gstatic.com/firebasejs/13.5.1/';
 
   const style = document.createElement('style');
-  style.textContent = `html:not(.lg-ok) body>*:not(#lg){display:none!important}
+  style.textContent = `html:not(.lg-ok) body>*:not(#lg):not(#terms){display:none!important}
 #lg,#lgPanel{position:fixed;inset:0;z-index:999;overflow:auto;padding:24px;background:#0b1120;color:#f8fafc;font-family:Cairo,system-ui,sans-serif;direction:rtl}
 html.lg-ok #lg{display:none}
 .lgBox{max-width:420px;margin:6vh auto;display:flex;flex-direction:column;gap:10px;text-align:center}
@@ -215,7 +215,7 @@ html.lg-ok #lg{display:none}
     const actions = el('div', { className: 'lgBox' });
     document.body.append(el('div', { id: 'lg' }, el('div', { className: 'lgBox' },
       el('h2', { textContent: '🔒 للمسجلين في لارا فقط' }), msg, actions,
-      el('a', { href: LARA_URL, textContent: 'ليس لديك حساب؟ سجّل في موقع لارا' }))));
+      el('a', { href: LARA_URL, textContent: 'ليس لديك حساب؟ سجّل في موقع لارا' }), btn('📜 السياسات والشروط', () => document.getElementById('terms')?.showModal()))));
 
     const [appM, A, F] = await Promise.all(['app', 'auth', 'firestore'].map(n => import(`${BASE}firebase-${n}.js`)));
     const app = appM.getApps()[0] || appM.initializeApp(CONFIG);
@@ -228,6 +228,10 @@ html.lg-ok #lg{display:none}
     const read = async (...p) => { const s = await F.getDoc(ref(...p)); return s.exists() ? s.data() : null; };
     const list = async (...p) => (await F.getDocs(F.collection(db, ...p))).docs.map(d => ({ id: d.id, data: d.data() }));
 
+    F.onSnapshot(ref('libraryMeta', 'terms'), d => {
+      const box = document.getElementById('termsBody'), t = d.data()?.text;
+      if (box && t) { box.textContent = t; box.style.whiteSpace = 'pre-wrap'; box.dataset.custom = '1'; }
+    }, () => {});
     const fail = () => { msg.textContent = 'تعذّر الدخول. تحقق من البيانات وحاول مجدداً.'; };
     const form = [email, pass,
       btn('دخول', () => A.signInWithEmailAndPassword(auth, email.value.trim(), pass.value).catch(fail)),
@@ -342,10 +346,14 @@ html.lg-ok #lg{display:none}
     const save = async () => { await F.setDoc(ref('site', 'library'), { books: BOOKS }); refreshBooks(); };
     F.onSnapshot(ref('site', 'library'), s => {
       if (s.exists()) BOOKS.splice(0, BOOKS.length, ...s.data().books);
-      refreshBooks(); manage();
+      refreshBooks(); manage(); fillSubjects?.();
     }, () => {});
 
     const dlg = el('dialog'); document.body.append(dlg);
+    const staff = admin || !!(await read('libraryTeam', user.uid).catch(() => null));
+    const team = new Map();
+    F.onSnapshot(F.collection(db, 'libraryTeam'), s => { team.clear(); for (const d of s.docs) team.set(d.id, d.data().name); }, console.error);
+    var fillSubjects;
     const show = (title, ...k) => { dlg.replaceChildren(el('h3', { textContent: title }), ...k, btn('إغلاق', () => dlg.close())); if (!dlg.open) dlg.showModal(); };
     let config = {};
     const setConfig = async v => { await F.setDoc(ref('libraryMeta', 'config'), v, { merge: true }); };
@@ -359,7 +367,7 @@ html.lg-ok #lg{display:none}
         const v = { ...b, status: st.value }; for (const n of inputs) v[n.name] = n.value.trim();
         if (!v.title) return alert('اكتب الاسم');
         if (/^\s*(javascript|data):/i.test(v.url)) return alert('رابط غير مسموح');
-        BOOKS[i ?? BOOKS.length] = v; await save(); manage();
+        v.id ||= 'b' + Date.now(); BOOKS[i ?? BOOKS.length] = v; await save(); if (dlg.dataset.view === 'books') manage(); else dlg.close();
       }));
     }
     function manage() {
@@ -370,6 +378,30 @@ html.lg-ok #lg{display:none}
         btn(b.pinned ? 'إلغاء تثبيت الجميع' : '📌 للجميع', () => { b.pinned = !b.pinned; return save(); }),
         btn('🗑️', () => { if (confirm('حذف الملزمة؟')) { BOOKS.splice(i, 1); return save(); } }))));
     }
+    if (admin) { editBook = i => { dlg.dataset.view = ''; form(i); }; refreshBooks(); }
+    function teamPanel() {
+      dlg.dataset.view = '';
+      const q = el('input', { className: 'search-input', placeholder: 'بريد العضو أو اسم المستخدم', style: 'display:block;width:100%' });
+      show('فريق دعم المكتبة', q, btn('إضافة', async () => {
+        const v = q.value.trim().replace(/^@/, '').toLowerCase(); if (!v) return;
+        const s = await F.getDocs(F.collection(db, 'users'));
+        const d = s.docs.find(d => [d.data().email, d.data().username].some(x => String(x || '').toLowerCase() === v));
+        if (!d) return alert('لا يوجد حساب بهذه البيانات');
+        const n = d.data().displayName || d.data().username || 'عضو';
+        await F.setDoc(ref('libraryTeam', d.id), { name: n }); team.set(d.id, n); teamPanel();
+      }), ...[...team].map(([id, n]) => el('div', {}, el('strong', { textContent: n + ' ' }),
+        btn('إزالة', async () => { await F.deleteDoc(ref('libraryTeam', id)); team.delete(id); teamPanel(); }))));
+    }
+    function editTerms() {
+      dlg.dataset.view = '';
+      const box = document.getElementById('termsBody');
+      const t = el('textarea', { className: 'search-input', rows: 14, style: 'display:block;width:100%;border-radius:12px' });
+      t.value = box.dataset.custom ? box.textContent : [...box.children].flatMap(c => c.matches('ol,ul') ? [...c.children].map(li => '• ' + li.textContent) : c.textContent).join('\n');
+      show('تعديل السياسات', t, btn('حفظ', async () => {
+        if (!t.value.trim()) return alert('النص فارغ');
+        await F.setDoc(ref('libraryMeta', 'terms'), { text: t.value.trim() }); dlg.close();
+      }));
+    }
     async function reports() {
       const s = await F.getDocs(F.collection(db, 'libraryReports'));
       show('البلاغات', ...(s.empty ? [el('p', { textContent: 'لا توجد بلاغات' })] : s.docs.map(d => el('div', {}, el('p', { textContent: d.data().text || '(صورة)' }),
@@ -378,16 +410,17 @@ html.lg-ok #lg{display:none}
     }
     async function menu() {
       dlg.dataset.view = '';
-      const count = async c => (await F.getDocs(F.collection(db, c))).size;
+      const count = async c => (await F.getCountFromServer(F.collection(db, c))).data().count;
       const [u, p, r] = await Promise.all(['users', 'libraryPosts', 'libraryReports'].map(count));
       show('⚙️ إعدادات المشرف', el('p', { textContent: `الحسابات: ${u} · المشاركات: ${p} · البلاغات: ${r}` }),
         btn('👥 الحسابات', () => { dlg.close(); return openPanel(); }),
         btn('📚 الملازم', () => { dlg.dataset.view = 'books'; dlg.showModal(); manage(); }),
-        btn('🚩 البلاغات', reports),
+        btn('🚩 البلاغات', reports), btn('🧑‍🤝‍🧑 فريق الدعم', teamPanel), btn('📜 تعديل السياسات', editTerms),
         btn(config.postsLocked ? '🔓 تشغيل النشر' : '🔒 إيقاف النشر', async () => { await setConfig({ postsLocked: !config.postsLocked }); config.postsLocked = !config.postsLocked; await menu(); }),
         btn('📢 الإعلان', async () => { const t = prompt('نص الإعلان (فارغ للإزالة):', config.announce || ''); if (t !== null) await setConfig({ announce: t.trim() }); }));
     }
     if (admin) document.querySelector('header').append(btn('⚙️ المشرف', menu));
+    else if (staff) document.querySelector('header').append(btn('🚩 البلاغات', () => { dlg.dataset.view = ''; return reports(); }));
 
     const news = el('div', { className: 'glass empty', hidden: true, style: 'padding:10px;margin-bottom:12px' });
     document.querySelector('main').prepend(news);
@@ -418,31 +451,31 @@ html.lg-ok #lg{display:none}
     const docs = s => s.docs.map(d => ({ ...d.data(), id: d.id, ref: d.ref })).sort((a, b) => (b.createdAt?.seconds || 0) - (a.createdAt?.seconds || 0));
     let notices = [], tickets = [];
     const dot = () => {
-      const k = admin ? tickets.filter(t => !t.reply).length : notices.filter(n => !n.read).length + tickets.filter(t => t.reply && !t.seen).length;
+      const k = staff ? tickets.filter(t => !t.reply).length : notices.filter(n => !n.read).length + tickets.filter(t => t.reply && !t.seen).length;
       help.textContent = '🛟 الدعم' + (k ? ` (${k})` : '');
     };
     F.onSnapshot(F.collection(db, 'libraryNotices', user.uid, 'items'), s => { notices = docs(s); dot(); }, console.error);
     const mine = F.collection(db, 'libraryTickets');
-    F.onSnapshot(admin ? mine : F.query(mine, F.where('uid', '==', user.uid)), s => { tickets = docs(s); dot(); }, console.error);
+    F.onSnapshot(staff ? mine : F.query(mine, F.where('uid', '==', user.uid)), s => { tickets = docs(s); dot(); }, console.error);
     async function support() {
       dlg.dataset.view = '';
       const box = t => el('div', { className: 'glass empty', style: 'padding:8px;text-align:start' }, el('p', { textContent: t }));
       const list = tickets.map(t => {
-        const b = box(`${admin ? t.name + ': ' : 'رسالتك: '}${t.text}${t.reply ? '\nرد المشرف: ' + t.reply : ''}`);
+        const b = box(`${staff ? t.name + ': ' : 'رسالتك: '}${t.text}${t.reply ? '\nرد الدعم: ' + t.reply : ''}`);
         b.firstChild.style.whiteSpace = 'pre-wrap';
-        if (admin) b.append(btn('رد', async () => { const r = prompt('ردك:')?.trim(); if (r) { await F.updateDoc(t.ref, { reply: r, seen: false }); await support(); } }),
+        if (staff) b.append(btn('رد', async () => { const r = prompt('ردك:')?.trim(); if (r) { await F.updateDoc(t.ref, { reply: r, seen: false }); await support(); } }),
           btn('حذف', async () => { await F.deleteDoc(t.ref); dlg.close(); }));
         return b;
       });
       const input = el('textarea', { className: 'search-input', rows: 3, maxLength: 1000, placeholder: 'اكتب رسالتك للدعم...', style: 'display:block;width:100%;border-radius:12px' });
       show('🛟 الدعم', ...notices.map(n => box('⚠️ ' + n.text + (n.both ? ' (في المكتبة ولارا)' : ''))),
-        ...(admin ? [] : [input, btn('إرسال', async () => {
+        ...(staff ? [] : [input, btn('إرسال', async () => {
           const t = input.value.trim(); if (!t) return;
           await F.addDoc(mine, { uid: user.uid, name, text: t, reply: '', seen: true, createdAt: F.serverTimestamp() });
           input.value = ''; alert('وصلت رسالتك');
         })]), ...list, ...(list.length || notices.length ? [] : [el('p', { textContent: 'لا توجد رسائل' })]));
       for (const n of notices) if (!n.read) F.updateDoc(n.ref, { read: true }).catch(console.error);
-      if (!admin) for (const t of tickets) if (t.reply && !t.seen) F.updateDoc(t.ref, { seen: true }).catch(console.error);
+      if (!staff) for (const t of tickets) if (t.reply && !t.seen) F.updateDoc(t.ref, { seen: true }).catch(console.error);
     }
 
     /* مشاركة الآراء: نفس مشاركات موقع لارا */
@@ -451,16 +484,18 @@ html.lg-ok #lg{display:none}
     if (admin || profile?.isVerified) sub.append(badge());
     document.querySelector('header .brand-icon').replaceWith(el('span', { className: 'me', onclick: () => viewProfile(user.uid, { authorName: name }) }, avatar(photo, name), el('b', { textContent: name })));
     let image = '';
-    const text = el('textarea', { className: 'search-input', placeholder: 'اكتب رأيك هنا...', rows: 3, style: 'max-width:none;border-radius:16px;flex:none' });
+    const text = el('textarea', { className: 'search-input', placeholder: 'اكتب رأيك هنا...', rows: 3, maxLength: 2000, style: 'max-width:none;border-radius:16px;flex:none' });
     const file = el('input', { type: 'file', accept: 'image/*', onchange: async () => {
       image = ''; preview.hidden = true; if (!file.files[0]) return;
-      const bmp = await createImageBitmap(file.files[0]), r = Math.min(1, 900 / Math.max(bmp.width, bmp.height));
+      const bmp = await createImageBitmap(file.files[0]), r = Math.min(1, 700 / Math.max(bmp.width, bmp.height));
       const c = el('canvas', { width: bmp.width * r, height: bmp.height * r });
-      c.getContext('2d').drawImage(bmp, 0, 0, c.width, c.height); image = c.toDataURL('image/jpeg', 0.7); preview.firstChild.src = image; preview.hidden = false;
+      c.getContext('2d').drawImage(bmp, 0, 0, c.width, c.height); image = c.toDataURL('image/jpeg', 0.6); if (image.length > 300000) { image = file.value = ''; return alert('الصورة كبيرة جداً'); } preview.firstChild.src = image; preview.hidden = false;
     } });
     const clearImage = () => { image = file.value = ''; preview.hidden = true; };
     const preview = el('div', { hidden: true }, el('img', { style: 'max-height:120px;border-radius:12px' }), btn('✖ إزالة', clearImage));
-    const subject = el('select', { className: 'search-input', style: 'flex:none' }, ...['عام', ...BOOKS.map(b => b.title)].map(t => el('option', { textContent: t })));
+    const subject = el('select', { className: 'search-input', style: 'flex:none' }, el('option', { textContent: 'عام', value: 'عام' }));
+    fillSubjects = () => { const v = subject.value; subject.replaceChildren(...['عام', ...BOOKS].map(b => el('option', { textContent: b.title || b, value: b.id || b.title || b }))); subject.value = v || 'عام'; };
+    fillSubjects();
     const posts = el('div', { style: 'display:flex;flex-direction:column;gap:12px' });
     document.querySelector('main').append(el('section', { id: 'opinions', hidden: true, style: 'display:flex;flex-direction:column;gap:10px' },
       el('h2', { textContent: '💬 مشاركة الآراء' }), subject, text, file, preview,
@@ -472,11 +507,16 @@ html.lg-ok #lg{display:none}
 
     const head = x => el('div', {}, el('span', { className: 'who', onclick: () => viewProfile(x.uid, x) }, avatar(x.uid === user.uid ? photo : x.authorPhoto, x.authorName), el('strong', { textContent: x.authorName || 'مستخدم' })),
       ...(x.isAuthorAdmin || x.isAuthorVerified || (x.uid === user.uid && profile?.isVerified) ? [badge()] : []),
-      el('small', { textContent: `${x.authorUsername ? ' @' + x.authorUsername : ''}${x.isAuthorAdmin ? ' · مشرف' : ''} · ${x.createdAtText || ''}` }));
+      el('small', { textContent: `${x.authorUsername ? ' @' + x.authorUsername : ''}${x.isAuthorAdmin ? ' · مشرف' : team.has(x.uid) ? ' · دعم المكتبة' : ''} · ${x.createdAtText || ''}` }));
     const body = x => el('p', { textContent: x.text || '', style: 'white-space:pre-wrap;overflow-wrap:anywhere' });
     const open = new Set();
-    F.onSnapshot(F.collection(db, 'libraryPosts'), snap => {
-      const all = snap.docs.map(d => ({ ...d.data(), id: d.id }))
+    let size = 15, stop, recent = [], pinned = [];
+    const more = btn('عرض المزيد', () => { size += 15; listen(); });
+    posts.after(more);
+    const postsRef = F.collection(db, 'libraryPosts');
+    const failed = () => { posts.textContent = 'تعذّر تحميل المشاركات'; };
+    function render() {
+      const all = [...new Map([...recent, ...pinned].map(p => [p.id, p])).values()]
         .sort((a, b) => (!!b.pinned - !!a.pinned) || ((b.createdAt?.seconds || 0) - (a.createdAt?.seconds || 0)));
       posts.replaceChildren(...all.map(p => {
         const replies = el('div');
@@ -485,17 +525,17 @@ html.lg-ok #lg{display:none}
           const list = s.docs.map(d => ({ ...d.data(), id: d.id })).sort((a, b) => (a.createdAt?.seconds || 0) - (b.createdAt?.seconds || 0));
           const input = el('input', { className: 'search-input', placeholder: 'اكتب ردك...' });
           replies.replaceChildren(...list.map(r => el('div', {}, head(r), body(r),
-            ...(admin || r.uid === user.uid ? [btn('حذف الرد', async () => { await F.deleteDoc(ref('libraryPosts', p.id, 'replies', r.id)); await load(); })] : []))),
+            ...(staff || r.uid === user.uid ? [btn('حذف الرد', async () => { await F.deleteDoc(ref('libraryPosts', p.id, 'replies', r.id)); await load(); })] : []))),
             input, btn('إرسال', async () => {
               const t = input.value.trim(); if (!t || !await allowed()) return;
               await F.addDoc(F.collection(db, 'libraryPosts', p.id, 'replies'), { ...author(), text: t }); await load();
             }));
         };
-        const card = el('article', { className: 'glass book-card' }, ...(p.pinned ? [el('span', { textContent: '📌 مثبّت' })] : []), head(p), el('span', { className: 'badge', textContent: p.subject || 'عام' }), body(p));
+        const card = el('article', { className: 'glass book-card' }, ...(p.pinned ? [el('span', { textContent: '📌 مثبّت' })] : []), head(p), el('span', { className: 'badge', textContent: BOOKS.find(b => b.id === p.subject)?.title || p.subject || 'عام' }), body(p));
         if (String(p.image).startsWith('data:image/')) card.append(el('img', { src: p.image, style: 'max-width:100%;border-radius:14px' }));
         const bar = el('div', {}, btn('الردود', () => { open.add(p.id); return load(); }));
-        if (admin) bar.append(btn(p.pinned ? 'إلغاء التثبيت' : '📌 تثبيت', () => F.setDoc(ref('libraryPosts', p.id), { pinned: !p.pinned }, { merge: true })));
-        if (admin || p.uid === user.uid) bar.append(btn('حذف', () => confirm('حذف المشاركة؟') && F.deleteDoc(ref('libraryPosts', p.id))));
+        if (staff) bar.append(btn(p.pinned ? 'إلغاء التثبيت' : '📌 تثبيت', () => F.setDoc(ref('libraryPosts', p.id), { pinned: !p.pinned }, { merge: true })));
+        if (staff || p.uid === user.uid) bar.append(btn('حذف', () => confirm('حذف المشاركة؟') && F.deleteDoc(ref('libraryPosts', p.id))));
         if (p.uid !== user.uid) bar.append(btn('🚩 إبلاغ', async () => {
           await F.setDoc(ref('libraryReports', p.id + '_' + user.uid), { postId: p.id, by: user.uid, text: (p.text || '').slice(0, 300) }); alert('وصل بلاغك للمشرف');
         }));
@@ -503,7 +543,14 @@ html.lg-ok #lg{display:none}
         if (open.has(p.id)) load().catch(() => {});
         return card;
       }));
-    }, () => { posts.textContent = 'تعذّر تحميل المشاركات'; });
+    }
+    const data = s => s.docs.map(d => ({ ...d.data(), id: d.id }));
+    function listen() {
+      stop?.();
+      stop = F.onSnapshot(F.query(postsRef, F.orderBy('createdAt', 'desc'), F.limit(size)), s => { recent = data(s); more.hidden = s.size < size; render(); }, failed);
+    }
+    listen();
+    F.onSnapshot(F.query(postsRef, F.where('pinned', '==', true)), s => { pinned = data(s); render(); }, failed);
 
     const tab = (label, op) => btn(label, () => {
       document.getElementById('opinions').hidden = !op;
@@ -542,7 +589,33 @@ html.lg-ok #lg{display:none}
     <section class="grid" id="booksGrid"></section>
   </main>
 
-  <footer>مكتبة ويب مستقلة — تفتح جميع المواد مباشرة في المتصفح</footer>
+  <footer>
+    <p><strong>مكتبة لارا</strong> © <span id="year">2026</span> — جميع الحقوق محفوظة</p>
+    <button type="button" class="glass-btn" onclick="document.getElementById('terms').showModal()">📜 السياسات والشروط</button>
+  </footer>
+
+  <dialog id="terms" style="max-height:80vh;overflow:auto;line-height:1.8">
+    <div id="termsBody">
+    <h3>سياسات وشروط مكتبة لارا</h3>
+    <ol>
+      <li>الدخول لأصحاب الحسابات المسجلة في موقع لارا، وأنت مسؤول عن حماية حسابك.</li>
+      <li>المحتوى للدراسة الشخصية، ولا يجوز نسخه أو بيعه أو إعادة نشره دون إذن.</li>
+      <li>يُمنع في الآراء والردود: الإساءة، والتنمر، والمحتوى المخل، والإعلانات، وتسريب الأسئلة والغش، ونشر معلومات أو صور الآخرين دون إذنهم.</li>
+      <li>للمشرف حذف المشاركات وإيقاف النشر أو تعطيل الحساب أو حذفه عند المخالفة.</li>
+    </ol>
+    <h3>الخصوصية</h3>
+    <ul>
+      <li>نستخدم من حسابك في لارا: الاسم واسم المستخدم والبريد والصورة وحالة التوثيق.</li>
+      <li>نحفظ مشاركاتك وصورها وردودك وبلاغاتك والمواد التي ثبّتها.</li>
+      <li>مشاركاتك واسمك وصورتك تظهر لمستخدمي المكتبة، والمشرف يطّلع على البلاغات ويدير الحسابات.</li>
+      <li>تُستخدم خدمات Google (Firebase و reCAPTCHA) لتسجيل الدخول وحفظ البيانات.</li>
+      <li>لطلب حذف بياناتك تواصل مع المشرف عبر موقع لارا.</li>
+    </ul>
+    <p>قد تتغير المواد أو الشروط، واستمرارك في الاستخدام يعني موافقتك. راجع المعلومات المهمة مع كتابك ومدرسك.</p>
+    </div>
+    <form method="dialog"><button class="glass-btn">إغلاق</button></form>
+  </dialog>
+  <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
 
   <script>
     // لإضافة أي كتاب أو ملزمة جديدة، انسخ عنصراً من القائمة أدناه وعدّل البيانات والرابط
@@ -552,7 +625,7 @@ html.lg-ok #lg{display:none}
         grade: "ثالث متوسط",
         desc: "ملزمة تفاعلية شاملة (قواعد، قطع، إنشاء، مفردات، وبنك أسئلة متنوع).",
         icon: "EN",
-        color: "linear-gradient(135deg, #0f766e, #)",
+        color: "linear-gradient(135deg, #0f766e, #115e59)",
         url: "./third-english/",
         status: "جاهز"
       },
@@ -573,17 +646,7 @@ html.lg-ok #lg{display:none}
         color: "linear-gradient(135deg, #c05621, #9c4221)",
         url: "./third-physics/",
         status: "جاهز"
-      },
-      
-      {
-        title: "احياء — ثالث متوسط",
-        grade: "ثالث متوسط",
-        desc: "القوانين والمسائل الوزارية مع اختبارات قصيرة.",
-        icon: "🫀",
-        color: "linear-gradient(135deg, #c05621, #9c4221)",
-        url: "./third-alive/",
-        status: "جاهز"
-    }
+      }
     ];
 
     const grades = ["الكل", ...new Set(BOOKS.map(b => b.grade))];
@@ -606,14 +669,16 @@ html.lg-ok #lg{display:none}
       });
     }
 
-    let myPins = new Set(), savePins = () => {};
+    let myPins = new Set(), savePins = () => {}, editBook = null;
     booksGrid.addEventListener("click", e => {
+      const ed = e.target.closest("[data-edit]"); if (ed) return editBook?.(Number(ed.dataset.edit));
       const t = e.target.closest("[data-pin]"); if (!t) return;
       myPins.has(t.dataset.pin) ? myPins.delete(t.dataset.pin) : myPins.add(t.dataset.pin);
       savePins(); renderBooks();
     });
     const esc = s => String(s ?? "").replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
     function renderBooks() {
+      BOOKS.forEach(b => b.id ||= b.title);
       const q = searchInput.value.trim().toLowerCase();
       const filtered = BOOKS.filter(b => {
         if (activeGrade !== "الكل" && b.grade !== activeGrade) return false;
@@ -626,16 +691,17 @@ html.lg-ok #lg{display:none}
         return;
       }
 
-      filtered.sort((a, b) => myPins.has(b.title) - myPins.has(a.title) || !!b.pinned - !!a.pinned);
+      filtered.sort((a, b) => myPins.has(b.id) - myPins.has(a.id) || !!b.pinned - !!a.pinned);
       booksGrid.innerHTML = filtered.map(b => `
         <article class="glass book-card">
           <div class="book-top">
             <div class="book-cover" style="background:${esc(b.color)};">${esc(b.icon)}</div>
             <span class="badge">${esc(b.status)}</span>
-            <button type="button" class="glass-btn ${myPins.has(b.title) ? "active" : ""}" data-pin="${esc(b.title)}">📌 ${myPins.has(b.title) ? "مثبّت لي" : "تثبيت"}</button>
+            <button type="button" class="glass-btn ${myPins.has(b.id) ? "active" : ""}" data-pin="${esc(b.id)}">📌 ${myPins.has(b.id) ? "مثبّت لي" : "تثبيت"}</button>
           </div>
           <h2>${esc(b.title)}</h2>
           <p>${esc(b.desc)}</p>
+          ${editBook ? `<button type="button" class="glass-btn" data-edit="${BOOKS.indexOf(b)}">✏️ تعديل المادة</button>` : ""}
           <div class="card-footer">
             <span class="badge">${esc(b.grade)}</span>
             ${b.status === "جاهز"
