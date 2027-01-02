@@ -1,1 +1,1795 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>ملزمة لارا - رياضيات ثالث متوسط</title><link rel="preconnect" href="https://fonts.googleapis.com" /><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin /><link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" /><style>
+    /* =====================================================================
+       ملزمة لارا - نظام التصميم الزجاجي (iOS Glassmorphism Design System)
+       ===================================================================== */
+    :root {
+      /* Light Glass Mode */
+      --bg-base: #eef2ff;
+      --bg-blob-1: rgba(56, 189, 248, 0.45);
+      --bg-blob-2: rgba(167, 139, 250, 0.45);
+      --bg-blob-3: rgba(244, 114, 182, 0.35);
+      --bg-blob-4: rgba(52, 211, 153, 0.35);
 
+      --glass-bg: rgba(255, 255, 255, 0.62);
+      --glass-bg-strong: rgba(255, 255, 255, 0.82);
+      --glass-bg-subtle: rgba(255, 255, 255, 0.38);
+      --glass-border: rgba(255, 255, 255, 0.78);
+      --glass-shadow: 0 12px 36px rgba(31, 38, 135, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+      --glass-shadow-sm: 0 6px 20px rgba(31, 38, 135, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.85);
+
+      --text-primary: #0f172a;
+      --text-secondary: #334155;
+      --text-muted: #64748b;
+
+      --accent: #0284c7;
+      --accent-2: #6366f1;
+      --accent-glow: rgba(14, 165, 233, 0.35);
+      --success: #059669;
+      --success-bg: rgba(16, 185, 129, 0.15);
+      --danger: #dc2626;
+      --danger-bg: rgba(239, 68, 68, 0.14);
+      --warning: #d97706;
+      --warning-bg: rgba(245, 158, 11, 0.16);
+
+      --radius-lg: 24px;
+      --radius-md: 18px;
+      --radius-sm: 12px;
+      --radius-pill: 999px;
+
+      --header-h: 72px;
+      --bottom-nav-h: 74px;
+      --transition: 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    [data-theme="dark"] {
+      --bg-base: #070b19;
+      --bg-blob-1: rgba(14, 165, 233, 0.25);
+      --bg-blob-2: rgba(139, 92, 246, 0.26);
+      --bg-blob-3: rgba(236, 72, 153, 0.2);
+      --bg-blob-4: rgba(16, 185, 129, 0.18);
+
+      --glass-bg: rgba(15, 23, 42, 0.58);
+      --glass-bg-strong: rgba(15, 23, 42, 0.86);
+      --glass-bg-subtle: rgba(30, 41, 59, 0.42);
+      --glass-border: rgba(255, 255, 255, 0.14);
+      --glass-shadow: 0 16px 42px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+      --glass-shadow-sm: 0 8px 24px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+
+      --text-primary: #f8fafc;
+      --text-secondary: #cbd5e1;
+      --text-muted: #94a3b8;
+
+      --accent: #38bdf8;
+      --accent-2: #818cf8;
+      --accent-glow: rgba(56, 189, 248, 0.32);
+      --success: #34d399;
+      --success-bg: rgba(16, 185, 129, 0.2);
+      --danger: #f87171;
+      --danger-bg: rgba(239, 68, 68, 0.2);
+      --warning: #fbbf24;
+      --warning-bg: rgba(245, 158, 11, 0.2);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-family: 'Cairo', system-ui, -apple-system, sans-serif;
+    }
+
+    body {
+      background-color: var(--bg-base);
+      color: var(--text-primary);
+      min-height: 100vh;
+      overflow-x: hidden;
+      transition: background-color 0.4s ease, color 0.4s ease;
+      line-height: 1.7;
+    }
+
+    /* Animated Ambient Background Blobs */
+    .ambient-bg {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      overflow: hidden;
+      pointer-events: none;
+    }
+    .blob {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(72px);
+      animation: floatBlob 18s infinite alternate ease-in-out;
+      will-change: transform;
+    }
+    .blob-1 { width: 42vw; height: 42vw; min-width: 280px; min-height: 280px; top: -10%; right: -8%; background: var(--bg-blob-1); }
+    .blob-2 { width: 38vw; height: 38vw; min-width: 260px; min-height: 260px; bottom: -10%; left: -6%; background: var(--bg-blob-2); animation-delay: -5s; }
+    .blob-3 { width: 30vw; height: 30vw; min-width: 220px; min-height: 220px; top: 38%; left: 32%; background: var(--bg-blob-3); animation-delay: -9s; }
+    .blob-4 { width: 28vw; height: 28vw; min-width: 200px; min-height: 200px; bottom: 20%; right: 15%; background: var(--bg-blob-4); animation-delay: -13s; }
+
+    @keyframes floatBlob {
+      0% { transform: translate(0, 0) scale(1); }
+      50% { transform: translate(28px, -24px) scale(1.08); }
+      100% { transform: translate(-22px, 26px) scale(0.95); }
+    }
+
+    /* Glass Utility Classes */
+    .glass {
+      background: var(--glass-bg);
+      backdrop-filter: blur(22px) saturate(165%);
+      -webkit-backdrop-filter: blur(22px) saturate(165%);
+      border: 1px solid var(--glass-border);
+      box-shadow: var(--glass-shadow);
+    }
+    .glass-strong {
+      background: var(--glass-bg-strong);
+      backdrop-filter: blur(28px) saturate(180%);
+      -webkit-backdrop-filter: blur(28px) saturate(180%);
+      border: 1px solid var(--glass-border);
+      box-shadow: var(--glass-shadow);
+    }
+    .glass-subtle {
+      background: var(--glass-bg-subtle);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid var(--glass-border);
+      box-shadow: var(--glass-shadow-sm);
+    }
+
+    /* iOS Style Glass Buttons */
+    .btn-glass {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 0.9rem;
+      color: var(--text-primary);
+      background: var(--glass-bg);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid var(--glass-border);
+      box-shadow: var(--glass-shadow-sm);
+      border-radius: var(--radius-pill);
+      padding: 9px 18px;
+      cursor: pointer;
+      transition: transform var(--transition), box-shadow var(--transition), background var(--transition), border-color var(--transition);
+      user-select: none;
+    }
+    .btn-glass:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 26px rgba(14, 165, 233, 0.2), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+      border-color: var(--accent);
+    }
+    .btn-glass:active { transform: scale(0.96); }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      box-shadow: 0 8px 24px var(--accent-glow), inset 0 1px 0 rgba(255, 255, 255, 0.4);
+    }
+    .btn-primary:hover {
+      color: #fff;
+      box-shadow: 0 12px 30px var(--accent-glow), inset 0 1px 0 rgba(255, 255, 255, 0.5);
+    }
+
+    .btn-icon {
+      width: 42px;
+      height: 42px;
+      padding: 0;
+      border-radius: 50%;
+    }
+
+    /* Floating Top Header */
+    .top-header {
+      position: fixed;
+      top: 12px;
+      left: 12px;
+      right: 12px;
+      height: var(--header-h);
+      border-radius: var(--radius-lg);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 18px;
+      z-index: 100;
+      gap: 12px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      cursor: pointer;
+      min-width: 0;
+    }
+    .brand-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      font-size: 1.35rem;
+      box-shadow: 0 6px 18px var(--accent-glow);
+      flex-shrink: 0;
+    }
+    .brand-text { min-width: 0; }
+    .brand-title {
+      font-size: 1.05rem;
+      font-weight: 800;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      line-height: 1.25;
+    }
+    .brand-subtitle {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      font-weight: 600;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+    .search-trigger-label { display: none; }
+    @media (min-width: 640px) {
+      .search-trigger-label { display: inline; }
+    }
+
+    /* Main Layout Container */
+    .app-layout {
+      padding: calc(var(--header-h) + 30px) 16px calc(var(--bottom-nav-h) + 34px);
+      max-width: 1280px;
+      margin: 0 auto;
+    }
+
+    @media (min-width: 1024px) {
+      .app-layout {
+        display: grid;
+        grid-template-columns: 290px minmax(0, 1fr);
+        gap: 24px;
+        padding-bottom: 40px;
+      }
+    }
+
+    /* Desktop Sidebar */
+    .sidebar {
+      display: none;
+    }
+    @media (min-width: 1024px) {
+      .sidebar {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+        position: sticky;
+        top: calc(var(--header-h) + 28px);
+        max-height: calc(100vh - var(--header-h) - 50px);
+        overflow-y: auto;
+        padding: 16px;
+        border-radius: var(--radius-lg);
+      }
+    }
+    .sidebar::-webkit-scrollbar { width: 5px; }
+    .sidebar::-webkit-scrollbar-thumb { background: var(--glass-border); border-radius: 10px; }
+
+    .sidebar-title {
+      font-size: 0.85rem;
+      font-weight: 800;
+      color: var(--text-muted);
+      padding: 0 8px 6px;
+      border-bottom: 1px solid var(--glass-border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .chapter-nav-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      width: 100%;
+      text-align: right;
+      padding: 11px 12px;
+      border-radius: var(--radius-md);
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--text-secondary);
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 0.88rem;
+      cursor: pointer;
+      transition: all var(--transition);
+    }
+    .chapter-nav-item:hover {
+      background: var(--glass-bg-subtle);
+      border-color: var(--glass-border);
+      color: var(--text-primary);
+    }
+    .chapter-nav-item.active {
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #fff;
+      box-shadow: 0 8px 20px var(--accent-glow);
+    }
+    .ch-num-badge {
+      width: 28px;
+      height: 28px;
+      border-radius: 10px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(255, 255, 255, 0.25);
+      font-size: 0.8rem;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+    .chapter-nav-item:not(.active) .ch-num-badge {
+      background: var(--glass-bg-subtle);
+      border: 1px solid var(--glass-border);
+      color: var(--accent);
+    }
+    .nav-score-dot {
+      margin-right: auto;
+      font-size: 0.7rem;
+      padding: 2px 7px;
+      border-radius: var(--radius-pill);
+      background: var(--success-bg);
+      color: var(--success);
+      font-weight: 800;
+    }
+    .chapter-nav-item.active .nav-score-dot {
+      background: rgba(255, 255, 255, 0.25);
+      color: #fff;
+    }
+
+    /* Mobile Bottom Glass Nav */
+    .bottom-nav {
+      position: fixed;
+      bottom: 12px;
+      left: 12px;
+      right: 12px;
+      height: var(--bottom-nav-h);
+      border-radius: var(--radius-lg);
+      display: flex;
+      align-items: center;
+      justify-content: space-around;
+      z-index: 100;
+      padding: 6px;
+    }
+    @media (min-width: 1024px) {
+      .bottom-nav { display: none; }
+    }
+    .bottom-nav-btn {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      height: 100%;
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-family: inherit;
+      font-size: 0.72rem;
+      font-weight: 700;
+      border-radius: var(--radius-md);
+      cursor: pointer;
+      transition: all var(--transition);
+    }
+    .bottom-nav-btn.active {
+      color: var(--accent);
+      background: var(--glass-bg-subtle);
+    }
+    .bottom-nav-btn span.ico { font-size: 1.25rem; line-height: 1; }
+
+    /* Hero / Home View */
+    .hero-card {
+      border-radius: var(--radius-lg);
+      padding: 28px 24px;
+      margin-bottom: 22px;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 14px;
+      border-radius: var(--radius-pill);
+      background: var(--glass-bg-subtle);
+      border: 1px solid var(--glass-border);
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--accent);
+      margin-bottom: 12px;
+    }
+    .hero-title {
+      font-size: clamp(1.45rem, 3.2vw, 2.2rem);
+      font-weight: 900;
+      line-height: 1.3;
+      margin-bottom: 10px;
+    }
+    .hero-title span {
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .hero-desc {
+      color: var(--text-secondary);
+      font-size: 0.96rem;
+      max-width: 720px;
+      margin-bottom: 18px;
+    }
+    .hero-stats {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .stat-pill {
+      padding: 8px 16px;
+      border-radius: var(--radius-pill);
+      font-size: 0.82rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    /* Chapters Grid */
+    .chapters-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 16px;
+    }
+    .ch-card {
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      cursor: pointer;
+      transition: transform var(--transition), box-shadow var(--transition), border-color var(--transition);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      position: relative;
+      overflow: hidden;
+    }
+    .ch-card:hover {
+      transform: translateY(-5px);
+      border-color: var(--accent);
+      box-shadow: 0 18px 40px rgba(14, 165, 233, 0.2);
+    }
+    .ch-card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .ch-card-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+      background: linear-gradient(135deg, rgba(14,165,233,0.18), rgba(99,102,241,0.18));
+      border: 1px solid var(--glass-border);
+    }
+    .ch-card-tag {
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: var(--radius-pill);
+      background: var(--glass-bg-subtle);
+      border: 1px solid var(--glass-border);
+      color: var(--text-muted);
+    }
+    .ch-card-tag.done {
+      background: var(--success-bg);
+      color: var(--success);
+      border-color: transparent;
+    }
+    .ch-card h3 {
+      font-size: 1.08rem;
+      font-weight: 800;
+    }
+    .ch-card p {
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+      flex: 1;
+    }
+    .ch-card-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      font-weight: 700;
+      padding-top: 8px;
+      border-top: 1px solid var(--glass-border);
+    }
+
+    /* Chapter Detail View */
+    .ch-header {
+      border-radius: var(--radius-lg);
+      padding: 22px;
+      margin-bottom: 18px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+    .ch-header-info {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .ch-header-icon {
+      width: 56px;
+      height: 56px;
+      border-radius: 18px;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #fff;
+      font-size: 1.8rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 8px 22px var(--accent-glow);
+      flex-shrink: 0;
+    }
+    .ch-header h2 {
+      font-size: 1.35rem;
+      font-weight: 900;
+      line-height: 1.3;
+    }
+    .ch-header p {
+      font-size: 0.86rem;
+      color: var(--text-secondary);
+    }
+
+    /* Chapter Tabs (iOS Segmented Glass Control) */
+    .tabs-bar {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding: 8px;
+      border-radius: var(--radius-pill);
+      margin-bottom: 20px;
+      scrollbar-width: none;
+    }
+    .tabs-bar::-webkit-scrollbar { display: none; }
+    .tab-btn {
+      flex-shrink: 0;
+      padding: 9px 18px;
+      border-radius: var(--radius-pill);
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--text-secondary);
+      font-family: inherit;
+      font-size: 0.86rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all var(--transition);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .tab-btn:hover { color: var(--text-primary); }
+    .tab-btn.active {
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #fff;
+      box-shadow: 0 6px 18px var(--accent-glow);
+    }
+
+    /* Content Cards */
+    .section-title {
+      font-size: 1.1rem;
+      font-weight: 800;
+      margin: 18px 0 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .cards-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .info-card {
+      border-radius: var(--radius-md);
+      padding: 18px;
+      transition: transform var(--transition), border-color var(--transition);
+    }
+    .info-card.highlight-pulse {
+      animation: highlightPulse 2s ease;
+    }
+    @keyframes highlightPulse {
+      0%, 100% { border-color: var(--glass-border); box-shadow: var(--glass-shadow); }
+      50% { border-color: var(--accent); box-shadow: 0 0 0 4px var(--accent-glow); }
+    }
+    .info-card-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 8px;
+      flex-wrap: wrap;
+    }
+    .card-badge {
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 3px 10px;
+      border-radius: var(--radius-pill);
+      background: rgba(14, 165, 233, 0.14);
+      color: var(--accent);
+    }
+    .card-badge.purple { background: rgba(99, 102, 241, 0.14); color: var(--accent-2); }
+    .card-badge.amber { background: var(--warning-bg); color: var(--warning); }
+    .card-badge.green { background: var(--success-bg); color: var(--success); }
+
+    .info-card h4 {
+      font-size: 1.02rem;
+      font-weight: 800;
+      color: var(--text-primary);
+    }
+    .info-card .card-body {
+      font-size: 0.94rem;
+      color: var(--text-secondary);
+      line-height: 1.8;
+    }
+    .formula-box {
+      direction: ltr;
+      text-align: center;
+      font-family: 'Cairo', monospace;
+      font-size: 1.2rem;
+      font-weight: 800;
+      padding: 14px;
+      margin: 10px 0;
+      border-radius: var(--radius-sm);
+      background: var(--glass-bg-subtle);
+      border: 1px dashed var(--accent);
+      color: var(--accent);
+      letter-spacing: 0.5px;
+    }
+
+    /* Simple Explanation Expandable Box */
+    .simple-btn {
+      margin-top: 12px;
+      font-size: 0.82rem;
+      padding: 6px 14px;
+    }
+    .simple-box {
+      display: none;
+      margin-top: 12px;
+      padding: 14px;
+      border-radius: var(--radius-sm);
+      background: rgba(16, 185, 129, 0.1);
+      border: 1px solid rgba(16, 185, 129, 0.3);
+      font-size: 0.9rem;
+      color: var(--text-primary);
+      animation: fadeSlide 0.3s ease;
+    }
+    .simple-box.open { display: block; }
+    .simple-box strong { color: var(--success); }
+
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(-6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Comparison Table */
+    .table-wrap {
+      overflow-x: auto;
+      border-radius: var(--radius-md);
+    }
+    table.glass-table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 460px;
+      font-size: 0.9rem;
+    }
+    table.glass-table th, table.glass-table td {
+      padding: 12px 14px;
+      text-align: right;
+      border-bottom: 1px solid var(--glass-border);
+    }
+    table.glass-table th {
+      background: rgba(14, 165, 233, 0.12);
+      color: var(--accent);
+      font-weight: 800;
+    }
+    table.glass-table tr:last-child td { border-bottom: none; }
+
+    /* Interactive SVG Diagram Engine */
+    .diagram-card {
+      border-radius: var(--radius-lg);
+      padding: 18px;
+      margin-bottom: 18px;
+    }
+    .diagram-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    .diagram-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .diagram-controls .btn-glass {
+      padding: 6px 12px;
+      font-size: 0.82rem;
+    }
+    .diagram-stage {
+      position: relative;
+      width: 100%;
+      height: 360px;
+      border-radius: var(--radius-md);
+      background: var(--glass-bg-subtle);
+      border: 1px solid var(--glass-border);
+      overflow: hidden;
+      cursor: grab;
+      touch-action: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .diagram-stage:active { cursor: grabbing; }
+    .diagram-viewport {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transform-origin: center center;
+      transition: transform 0.12s ease-out;
+    }
+    .diagram-viewport svg {
+      width: 100%;
+      height: 100%;
+      max-width: 560px;
+      max-height: 340px;
+      overflow: visible;
+    }
+    .hotspot {
+      cursor: pointer;
+    }
+    .hotspot-pulse {
+      animation: pulseRing 2s infinite;
+      transform-origin: center;
+    }
+    @keyframes pulseRing {
+      0% { opacity: 0.8; }
+      50% { opacity: 0.25; }
+      100% { opacity: 0.8; }
+    }
+    .diagram-popover {
+      position: absolute;
+      bottom: 12px;
+      left: 12px;
+      right: 12px;
+      padding: 12px 16px;
+      border-radius: var(--radius-md);
+      display: none;
+      z-index: 10;
+      animation: fadeSlide 0.25s ease;
+    }
+    .diagram-popover.open { display: block; }
+    .diagram-popover-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 4px;
+    }
+    .diagram-popover-head strong { color: var(--accent); font-size: 0.96rem; }
+    .diagram-popover p { font-size: 0.86rem; color: var(--text-secondary); }
+
+    /* Quiz & Ministerial Questions UI */
+    .quiz-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 14px 18px;
+      border-radius: var(--radius-md);
+      margin-bottom: 16px;
+    }
+    .timer-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 14px;
+      border-radius: var(--radius-pill);
+      background: var(--warning-bg);
+      color: var(--warning);
+      font-weight: 800;
+      font-size: 0.9rem;
+      direction: ltr;
+    }
+    .timer-pill.danger { background: var(--danger-bg); color: var(--danger); }
+    .progress-bar-wrap {
+      width: 100%;
+      height: 8px;
+      background: var(--glass-bg-subtle);
+      border-radius: var(--radius-pill);
+      overflow: hidden;
+      margin-bottom: 16px;
+    }
+    .progress-bar-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--accent), var(--accent-2));
+      border-radius: var(--radius-pill);
+      transition: width 0.35s ease;
+    }
+    .question-card {
+      border-radius: var(--radius-md);
+      padding: 20px;
+      margin-bottom: 16px;
+    }
+    .question-text {
+      font-size: 1.02rem;
+      font-weight: 800;
+      margin-bottom: 14px;
+    }
+    .options-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .option-btn {
+      width: 100%;
+      text-align: right;
+      padding: 12px 16px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--glass-border);
+      background: var(--glass-bg-subtle);
+      color: var(--text-primary);
+      font-family: inherit;
+      font-size: 0.92rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all var(--transition);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .option-btn:hover:not(:disabled) {
+      border-color: var(--accent);
+      background: rgba(14, 165, 233, 0.1);
+    }
+    .option-btn.correct {
+      background: var(--success-bg);
+      border-color: var(--success);
+      color: var(--success);
+    }
+    .option-btn.wrong {
+      background: var(--danger-bg);
+      border-color: var(--danger);
+      color: var(--danger);
+    }
+    .q-feedback {
+      margin-top: 12px;
+      padding: 10px 14px;
+      border-radius: var(--radius-sm);
+      font-size: 0.88rem;
+      font-weight: 600;
+      display: none;
+    }
+    .q-feedback.show { display: block; }
+    .q-feedback.ok { background: var(--success-bg); color: var(--success); }
+    .q-feedback.err { background: var(--danger-bg); color: var(--danger); }
+
+    /* Modals (Search, Calculator, Mobile Chapters Drawer) */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(7, 11, 25, 0.55);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      z-index: 200;
+      display: none;
+      align-items: flex-start;
+      justify-content: center;
+      padding: 24px 14px;
+      overflow-y: auto;
+    }
+    .modal-overlay.open { display: flex; }
+    .modal-box {
+      width: 100%;
+      max-width: 720px;
+      border-radius: var(--radius-lg);
+      padding: 22px;
+      margin-top: 20px;
+      animation: fadeSlide 0.25s ease;
+      max-height: calc(100vh - 70px);
+      display: flex;
+      flex-direction: column;
+    }
+    .modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--glass-border);
+    }
+    .modal-head h3 { font-size: 1.15rem; font-weight: 900; display: flex; align-items: center; gap: 8px; }
+    .modal-body {
+      overflow-y: auto;
+      flex: 1;
+      padding-left: 4px;
+    }
+
+    /* Search Input */
+    .search-input-wrap {
+      position: relative;
+      margin-bottom: 14px;
+    }
+    .search-input {
+      width: 100%;
+      padding: 13px 44px 13px 16px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--glass-border);
+      background: var(--glass-bg-subtle);
+      color: var(--text-primary);
+      font-family: inherit;
+      font-size: 0.96rem;
+      font-weight: 600;
+      outline: none;
+      transition: border-color var(--transition), box-shadow var(--transition);
+    }
+    .search-input:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 4px var(--accent-glow);
+    }
+    .search-input-icon {
+      position: absolute;
+      right: 16px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 1.1rem;
+      pointer-events: none;
+    }
+    .search-result-item {
+      padding: 12px 14px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--glass-border);
+      background: var(--glass-bg-subtle);
+      margin-bottom: 10px;
+      cursor: pointer;
+      transition: all var(--transition);
+    }
+    .search-result-item:hover {
+      border-color: var(--accent);
+      transform: translateX(-3px);
+    }
+    .search-result-item mark {
+      background: rgba(250, 204, 21, 0.45);
+      color: inherit;
+      padding: 0 3px;
+      border-radius: 4px;
+    }
+
+    /* Calculator Form */
+    .calc-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 12px;
+      margin: 12px 0;
+    }
+    .field-group { display: flex; flex-direction: column; gap: 5px; }
+    .field-group label { font-size: 0.82rem; font-weight: 700; color: var(--text-secondary); }
+    .field-input, .field-select {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--glass-border);
+      background: var(--glass-bg-subtle);
+      color: var(--text-primary);
+      font-family: inherit;
+      font-size: 0.92rem;
+      font-weight: 700;
+      outline: none;
+    }
+    .field-input:focus, .field-select:focus { border-color: var(--accent); }
+    .calc-output {
+      margin-top: 14px;
+      padding: 16px;
+      border-radius: var(--radius-md);
+      background: rgba(14, 165, 233, 0.1);
+      border: 1px solid var(--accent);
+      display: none;
+    }
+    .calc-output.show { display: block; }
+    .calc-step {
+      font-size: 0.9rem;
+      margin: 6px 0;
+      padding: 6px 10px;
+      border-radius: 8px;
+      background: var(--glass-bg-subtle);
+    }
+    .calc-final {
+      font-size: 1.15rem;
+      font-weight: 900;
+      color: var(--accent);
+      margin-top: 10px;
+      text-align: center;
+      direction: ltr;
+    }
+
+    /* Floating Calculator Button */
+    .fab-calc {
+      position: fixed;
+      bottom: 94px;
+      left: 18px;
+      z-index: 95;
+      width: 54px;
+      height: 54px;
+      border-radius: 50%;
+      font-size: 1.4rem;
+      box-shadow: 0 10px 28px var(--accent-glow);
+    }
+    @media (min-width: 1024px) {
+      .fab-calc { bottom: 24px; left: 24px; }
+    }
+
+    /* Toast Message */
+    .toast {
+      position: fixed;
+      bottom: 100px;
+      right: 50%;
+      transform: translateX(50%) translateY(20px);
+      padding: 10px 20px;
+      border-radius: var(--radius-pill);
+      font-size: 0.86rem;
+      font-weight: 700;
+      z-index: 300;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.3s ease;
+    }
+    .toast.show { opacity: 1; transform: translateX(50%) translateY(0); }
+
+    /* Unit Conversions Grid */
+    .conv-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+      gap: 10px;
+      margin-top: 10px;
+    }
+    .conv-card {
+      padding: 12px;
+      border-radius: var(--radius-sm);
+      text-align: center;
+    }
+    .conv-card .sym { font-size: 1.1rem; font-weight: 900; color: var(--accent); direction: ltr; }
+    .conv-card .val { font-size: 0.85rem; color: var(--text-secondary); margin-top: 4px; direction: ltr; font-weight: 700; }
+
+    /* Score Banner */
+    .score-banner {
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      text-align: center;
+      margin-bottom: 18px;
+    }
+    .score-circle {
+      width: 110px;
+      height: 110px;
+      border-radius: 50%;
+      margin: 0 auto 12px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #fff;
+      font-size: 1.6rem;
+      font-weight: 900;
+      box-shadow: 0 10px 28px var(--accent-glow);
+    }
+    .score-circle small { font-size: 0.72rem; font-weight: 600; opacity: 0.9; }
+  
+:root{--bg-base:#fb923c;--bg-blob-1:rgba(253,224,71,.55);--bg-blob-2:rgba(234,88,12,.5);--bg-blob-3:rgba(244,63,94,.28);--bg-blob-4:rgba(254,215,170,.6);
+--glass-bg:rgba(255,255,255,.68);--glass-bg-subtle:rgba(255,255,255,.52);--text-primary:#2b1205;--text-secondary:#4a230f;--text-muted:#6b3a20;--accent:#c2410c;--accent-2:#9a3412;--accent-glow:rgba(124,45,18,.35)}
+[data-theme="dark"]{--bg-base:#3b1604;--bg-blob-1:rgba(249,115,22,.34);--bg-blob-2:rgba(180,83,9,.36);--bg-blob-3:rgba(190,18,60,.22);--bg-blob-4:rgba(251,191,36,.16);
+--glass-bg:rgba(30,12,4,.55);--glass-bg-strong:rgba(35,15,6,.9);--glass-bg-subtle:rgba(30,12,4,.4);--text-primary:#fff7ed;--text-secondary:#fed7aa;--text-muted:#fdba74;--accent:#fb923c;--accent-2:#f97316}
+/* Liquid Glass */
+.btn-glass,.option-btn,.bottom-nav-btn{position:relative;border-radius:999px;backdrop-filter:blur(10px) saturate(200%);-webkit-backdrop-filter:blur(10px) saturate(200%);box-shadow:inset 1.5px 1.5px 1px rgba(255,255,255,.75),inset -1px -1px 1px rgba(255,255,255,.4),inset 0 -8px 16px rgba(255,255,255,.14),0 6px 18px rgba(80,30,0,.18);transition:transform .45s cubic-bezier(.3,2,.5,1),filter .2s,background-color .2s}
+.btn-glass{background:linear-gradient(160deg,rgba(255,255,255,.5),rgba(255,255,255,.12) 55%,rgba(255,255,255,.3))}
+.option-btn{border-radius:22px}
+.btn-glass:hover,.option-btn:not(:disabled):hover{transform:translateY(-2px)}
+.btn-glass:active,.option-btn:not(:disabled):active,.bottom-nav-btn:active{transform:scale(.92);filter:brightness(1.12);transition-duration:.08s}
+.btn-primary{background:linear-gradient(160deg,#ea580c,#9a3412);color:#fff}
+button:focus-visible{outline:3px solid var(--text-primary);outline-offset:2px}
+.diagram-stage{height:min(46vh,420px);min-height:270px}
+.diagram-viewport{width:100%;transition:transform .25s ease-out;will-change:transform}
+.diagram-stage.moving .diagram-viewport{transition:none}
+.diagram-viewport svg{width:100%;height:auto}
+.dg-label{font:800 15px Cairo,sans-serif;fill:#431407;stroke:#fff7ed;stroke-width:5px;paint-order:stroke;opacity:0;pointer-events:none;transition:opacity .25s}
+.show-labels .dg-label{opacity:1}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* v3: glass buttons + navigation */
+.btn-glass,.option-btn{isolation:isolate;border:0;background:linear-gradient(180deg,rgba(255,255,255,.62),rgba(255,255,255,.22) 48%,rgba(255,255,255,.38));box-shadow:0 10px 24px rgba(90,30,0,.24),inset 0 0 14px rgba(255,255,255,.45)}
+.btn-glass::before,.option-btn::before,.bottom-nav::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1.5px;background:linear-gradient(135deg,#fff,rgba(255,255,255,.15) 35%,rgba(255,255,255,.1) 65%,#fff);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none}
+.btn-glass{min-height:44px}
+.btn-primary{background:linear-gradient(180deg,#f97316,#c2410c 55%,#ea580c);color:#fff}
+[data-theme="dark"] .btn-glass:not(.btn-primary),[data-theme="dark"] .option-btn{background:linear-gradient(180deg,rgba(255,255,255,.2),rgba(255,255,255,.05) 50%,rgba(255,255,255,.12));box-shadow:0 10px 24px rgba(0,0,0,.4),inset 0 0 12px rgba(255,255,255,.14)}
+.option-btn.correct{background:var(--success-bg);box-shadow:0 0 0 2px var(--success)}
+.option-btn.wrong{background:var(--danger-bg);box-shadow:0 0 0 2px var(--danger)}
+@media (max-width:1023px){
+.bottom-nav{border-radius:999px;left:14px;right:14px;bottom:calc(10px + env(safe-area-inset-bottom));padding:6px;gap:4px;border:0;background:var(--glass-bg);backdrop-filter:blur(24px) saturate(200%);-webkit-backdrop-filter:blur(24px) saturate(200%);box-shadow:0 14px 34px rgba(90,30,0,.32)}
+.bottom-nav-btn{border-radius:999px;box-shadow:none;backdrop-filter:none}
+.bottom-nav-btn.active{color:#fff;background:linear-gradient(180deg,#f97316,#c2410c);box-shadow:inset 0 1px 1px rgba(255,255,255,.6),0 4px 12px rgba(154,52,18,.45)}
+}
+.tabs-bar{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:6px;padding:8px;border-radius:26px;overflow:visible}
+.tab-btn{min-height:46px;border-radius:18px;background:rgba(255,255,255,.22)}
+.tab-btn.active{background:linear-gradient(180deg,#f97316,#c2410c);color:#fff;box-shadow:inset 0 1px 1px rgba(255,255,255,.6),0 6px 14px rgba(154,52,18,.4)}
+.ch-pager{display:flex;justify-content:space-between;gap:10px;margin-top:18px}
+.q-feedback div,.review div{margin-top:4px}
+.review{padding:14px;border-radius:18px;margin-bottom:12px}
+.dg-toggle{width:100%;margin-top:12px}
+.dg-list{display:none;margin-top:10px}
+.show-labels .dg-list{display:grid;gap:8px}
+.dg-item{padding:10px 14px;border-radius:18px;cursor:pointer}
+.dg-item.on{outline:3px solid var(--accent)}
+.dg-num{font:900 14px Cairo,sans-serif;fill:#431407;pointer-events:none;opacity:0}
+.show-labels .dg-num{opacity:1}
+.answer-box{width:100%;padding:10px 14px;border-radius:16px;border:1px solid var(--glass-border);background:var(--glass-bg-strong);color:var(--text-primary);font:inherit;margin-bottom:8px}
+.self{display:none}.revealed .self{display:grid}.revealed .show-model{display:none}.model{font-weight:700;margin:8px 0}
+
+.fig{touch-action:none;width:100%;border-radius:24px;background:#0f1c3a;border:1px solid var(--glass-border);display:block;user-select:none;-webkit-user-select:none}
+.fig text{font-size:11px;fill:#fff;paint-order:stroke;stroke:#000a;stroke-width:3px;pointer-events:none}
+.row,#main .diagram-controls{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+.card{background:var(--glass-bg);border:1px solid var(--glass-border);box-shadow:var(--glass-shadow);border-radius:24px;padding:14px 16px;margin:10px 0}
+.topic{margin:18px 4px 8px;font-size:1.1rem}
+.bar{height:10px;border-radius:9px;background:var(--glass-bg-strong);overflow:hidden;margin-top:8px}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--accent),var(--accent-2))}
+.sticky{position:sticky;bottom:96px;z-index:4;background:var(--glass-bg-strong)}
+[hidden]{display:none!important}
+.mu{opacity:.75;font-size:.85rem}
+
+    .an{width:100%;display:block;margin:8px auto;direction:ltr;touch-action:none;user-select:none}
+    svg.an{height:auto;overflow:visible}
+    .an text{fill:var(--text-primary);font:700 15px Cairo,sans-serif;text-anchor:middle;pointer-events:none}
+    .an text.sm{font-size:11px;fill:var(--text-muted)}
+    .an .ax{stroke:var(--text-secondary);stroke-width:2}
+    .an .gr{stroke:var(--text-muted);stroke-width:1;opacity:.22}
+    .an .hl{stroke:var(--accent);stroke-width:9;stroke-linecap:round;stroke-dasharray:14 6;animation:flow 1s linear infinite}
+    .an .bx{fill:var(--glass-bg-strong);stroke:var(--accent);stroke-width:3}
+    .an .pt{fill:var(--text-primary)}
+    .an .grab{cursor:grab;touch-action:none}
+    .an .pulse{animation:pulse 1.2s ease-in-out infinite}
+    @keyframes flow{to{stroke-dashoffset:-20}}
+    @keyframes pulse{50%{opacity:.35}}
+    .readout{text-align:center;font-weight:700;padding:10px;border-radius:var(--radius-md);background:var(--glass-bg-subtle);margin:8px 0;line-height:2}
+    .sl{display:flex;align-items:center;gap:10px;font-weight:700;margin:6px 0}
+    .sl span{min-width:110px}
+    .sl input{flex:1;accent-color:var(--accent)}
+    .space{display:grid;grid-template-columns:repeat(6,1fr);gap:5px;max-width:420px;margin:10px auto}
+    .space span{text-align:center;padding:6px 0;border-radius:8px;background:var(--glass-bg-subtle);transition:var(--transition);font-weight:700;font-size:.85rem}
+    .space span.on{background:var(--accent);color:#fff;transform:scale(1.08)}
+    .ex{margin-top:10px;border-inline-start:4px solid var(--accent-2);padding-inline-start:12px}
+    .ex .q{font-weight:800}
+    .step{text-align:center;padding:6px 10px;margin:6px 0;border-radius:var(--radius-sm);background:var(--glass-bg-subtle);font-weight:700;animation:stepIn .45s cubic-bezier(.22,1,.36,1)}
+    @keyframes stepIn{from{opacity:0;transform:translateY(-10px) scale(.96)}}
+    bdi{unicode-bidi:isolate}
+    .chapter-nav-item{text-align:start}
+
+    .calc .screen{background:var(--glass-bg-subtle);border:1px solid var(--glass-border);border-radius:var(--radius-md);padding:10px 14px;text-align:right;margin-bottom:10px}
+    #cExp{font-size:1.35rem;font-weight:700;white-space:nowrap;overflow-x:auto;min-height:2.2rem}
+    #cRes{font-size:1.6rem;font-weight:900;color:var(--accent);min-height:2.4rem;overflow-wrap:anywhere}
+    #cHint{font-weight:700;min-height:1.6rem}
+    .keys{display:grid;grid-template-columns:repeat(5,1fr);gap:7px}
+    .keys button{padding:0;height:46px;min-width:0;font-size:1.05rem}
+    .keys .eq{grid-row:span 2;height:auto}
+    .keys .zero{grid-column:span 2}
+    .top-header{gap:6px}
+    @media (max-width:420px){.top-header{padding:0 10px;left:8px;right:8px}.header-actions{gap:5px}.header-actions .btn-icon{width:38px;height:38px}.brand{gap:8px}.brand-icon{display:none}}
+</style></head><body><div class="ambient-bg"><div class="blob blob-1"></div><div class="blob blob-2"></div><div class="blob blob-3"></div><div class="blob blob-4"></div></div><header class="top-header glass-strong"><div class="brand" onclick="home()"><div class="brand-icon">🧮</div><div class="brand-text"><div class="brand-title">ملزمة لارا</div><div class="brand-subtitle">رياضيات ثالث متوسط</div></div></div><div class="header-actions"><button class="btn-glass btn-icon" onclick="colors()" aria-label="تعديل الألوان" title="تعديل الألوان">🎨</button><button class="btn-glass btn-icon" onclick="search()" aria-label="بحث">🔍</button><button class="btn-glass btn-icon" onclick="calc()" aria-label="حاسبة" title="الحاسبة الرياضية"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="4" y="2" width="16" height="20" rx="3"/><path d="M8 6h8M8 11h0M12 11h0M16 11h0M8 15h0M12 15h0M16 15h0M8 18h0M12 18h0M16 18h0"/></svg></button><button class="btn-glass btn-icon" onclick="theme()" aria-label="ليلي أو نهاري">🌙</button></div></header>
+<div class="app-layout"><aside class="sidebar glass" id="side"></aside><main id="main"></main></div>
+<nav class="bottom-nav glass-strong"><button class="bottom-nav-btn" onclick="home()"><span class="ico">🏠</span><span>الرئيسية</span></button><button class="bottom-nav-btn" onclick="chapters()"><span class="ico">📚</span><span>الفصول</span></button><button class="bottom-nav-btn" onclick="animations()"><span class="ico">🎬</span><span>الرسوم</span></button><button class="bottom-nav-btn" onclick="exam()"><span class="ico">🏆</span><span>امتحان شامل</span></button></nav>
+<div class="modal-overlay" id="modal" onclick="if(event.target===this)closeModal()"><div class="modal-box glass-strong"><div class="modal-head"><button class="btn-glass btn-icon" onclick="closeModal()">✕</button></div><div class="modal-body" id="mb"></div></div></div>
+<script>// نقطة: [العنوان, الشرح, التبسيط, مهم, [السؤال, خطوة, خطوة...]]
+const P=(h,t,s,imp,ex)=>({h,t,s,imp:!!imp,ex});
+const DATA=[
+{id:"m1",unit:"الجزء الأول",icon:"🔢",title:"العلاقات والمتباينات في الأعداد الحقيقية",topics:[
+{title:"[1-1] ترتيب العمليات في الأعداد الحقيقية",points:[
+P("مجموعات الأعداد","الطبيعية $N={1,2,3,…}$، الكلية $W={0,1,2,…}$، الصحيحة $Z={0,±1,±2,…}$، النسبية $Q$ (تكتب بصورة كسر $a/b$ حيث $b≠0$، ومنها العشرية المنتهية والدورية)، غير النسبية $H$ (عشرية غير منتهية وغير دورية مثل $π$ و $√2$)، والحقيقية $R=Q∪H$.","إذا استطعتِ كتابة العدد كسراً فهو نسبي، وإذا لم تستطيعي فهو غير نسبي. وكلهم معاً «الأعداد الحقيقية»."),
+P("خواص الجذور التربيعية","$√(a×b)=√a×√b$ و $√(a/b)=√a/√b$ و $√a×√a=a$ ، وعلى شكل أس: $√(aⁿ)=a^(n/2)$.","الجذر يتوزع على الضرب والقسمة، ولا يتوزع على الجمع والطرح!",1,
+["بسّطي $√50$","نحلل العدد: $50=25×2$","نوزع الجذر: $√25×√2$","الناتج: $5√2$"]),
+P("خواص الجذور التكعيبية","$∛(a×b)=∛a×∛b$ و $∛(a/b)=∛a/∛b$ و $∛(−a)=−∛a$. احفظي المكعبات: $1, 8, 27, 64, 125, 216, 343$.","الجذر التكعيبي يقبل السالب عادي: $∛(−8)=−2$.",0,
+["بسّطي $∛16$","$16=8×2$","$∛8×∛2$","الناتج: $2∛2$"]),
+P("طرق تبسيط الجمل العددية","نوزّع القوس على القوس ثم نجمع المتشابه. وإذا كان القوسان متشابهين وإشارة الوسط مختلفة: $(a−b)(a+b)=a²−b²$. ومربع الحدانية: $(a±b)²=a²±2ab+b²$.","قوسان توأمان بإشارتين مختلفتين؟ ربّعي الأول ناقص ربّعي الثاني وانتهى.",1,
+["بسّطي $(√12−√18)(√12+√18)$","القوسان متشابهان وإشارة الوسط مختلفة","$(√12)²−(√18)²$","$12−18$","الناتج: $−6$"]),
+P("تنسيب المقام (حد واحد)","إذا كان في المقام جذر واحد نضرب البسط والمقام في الجذر نفسه.","هدفنا طرد الجذر من تحت: نضرب في توأمه فوق وتحت، وقيمة الكسر لا تتغير.",1,
+["نسّبي المقام: $(7−√5)/√5$","نضرب في $√5/√5$","البسط: $7√5−5$","المقام: $√5×√5=5$","الناتج: $(7√5−5)/5$"]),
+P("تنسيب المقام (حدّان)","إذا كان المقام من حدين نضرب البسط والمقام في «العامل المُنسِّب» أي المقام نفسه بعكس إشارة الوسط.","$√a−√b$ منسِّبه $√a+√b$، فيصير المقام فرقاً بين مربعين بلا جذور.",1,
+["نسّبي المقام: $√21/(2√3−√7)$","العامل المنسّب: $2√3+√7$","المقام: $(2√3)²−(√7)²=12−7=5$","البسط: $√21(2√3+√7)=2√63+√147$","$2√63=6√7$ و $√147=7√3$","الناتج: $(6√7+7√3)/5$"]),
+P("خواص الأسس","$aⁿ×aᵐ=aⁿ⁺ᵐ$ ، $aⁿ÷aᵐ=aⁿ⁻ᵐ$ ، $(aⁿ)ᵐ=aⁿᵐ$ ، $a⁻ⁿ=1/aⁿ$ ، $a⁰=1$ (حيث $a≠0$).","ضرب = نجمع الأسس. قسمة = نطرح. قوة فوق قوة = نضرب. أس سالب = انزل للمقام.",1,
+["احسبي $9^(−3/2)$","$9=3²$","$(3²)^(−3/2)=3⁻³$","$1/3³=1/27$","$≈0.04$"]),
+P("الصورة العلمية","العدد بالصورة $a×10ⁿ$ حيث $1≤a<10$. تحريك الفارزة لليسار يعطي أساً موجباً، ولليمين أساً سالباً. للجمع والطرح نوحّد قوة العشرة أولاً.","الأس يعدّ كم خطوة قفزت الفارزة.",0,
+["احسبي $7.6×10⁻⁴ − 0.4135×10⁻³$","نوحد الأس: $0.4135×10⁻³=4.135×10⁻⁴$","$(7.6−4.135)×10⁻⁴$","$3.465×10⁻⁴ ≈ 3.47×10⁻⁴$"]),
+P("جذور تقريبية للحفظ","$√2≈1.4$ ، $√3≈1.7$ ، $√5≈2.2$ ، $√6≈2.4$ ، $√7≈2.6$ ، $√8≈2.8$ ، $√11≈3.3$ ، $√13≈3.6$. مثال حياتي: سرعة التسونامي $v=√(9.6d)$، فإذا كان العمق $d=1000$ متر فإن $v≈98$ م/ثا.","هذه القيم تنقذكِ عندما يطلب السؤال التقريب لأقرب عشرة بلا حاسبة.")]},
+{title:"[1-2] التطبيقات",points:[
+P("ما هو التطبيق؟","علاقة من المجموعة $X$ (المجال) إلى $Y$ (المجال المقابل) يرتبط فيها كل عنصر من $X$ بعنصر واحد فقط من $Y$. المدى هو مجموعة الصور الناتجة.","كل طالبة (X) لها مقعد واحد فقط. يجوز لطالبتين نفس المقعد في التطبيق، لكن لا يجوز لطالبة مقعدان أو بلا مقعد.",1),
+P("الأزواج المرتبة وقاعدة الاقتران","التطبيق يُمثَّل بأزواج مرتبة $(x,y)$ وبمخطط سهمي وبالمستوي الإحداثي. قاعدة الاقتران هي المعادلة التي ندخل فيها عناصر المجال.","القاعدة مثل ماكينة: ندخل $x$ فيخرج $y$.",0,
+["$X={4,6,8}$ والقاعدة $y=x/2$","$x=4$ يعطي $y=2$","$x=6$ يعطي $y=3$","$x=8$ يعطي $y=4$","التطبيق ${(4,2),(6,3),(8,4)}$ والمدى ${2,3,4}$"]),
+P("أنواع التطبيق","متباين: العناصر المختلفة لها صور مختلفة. شامل: المدى = المجال المقابل. تقابل: متباين وشامل معاً.","متباين = لا أحد يشارك أحداً. شامل = لا يبقى مقعد فارغ. تقابل = الاثنان.",1,
+["هل $f(x)=x²$ متباين على ${−2,−1,0,1,2}$؟","$f(1)=1$","$f(−1)=1$","$1≠−1$ لكن صورتهما واحدة","إذن ليس متبايناً"])]},
+{title:"[1-3] تركيب التطبيقات",points:[
+P("معنى التركيب","$(f∘g)(x)=f(g(x))$ ، أي نطبق $g$ أولاً ثم نطبق $f$ على الناتج. غالباً $f∘g≠g∘f$.","ابدئي من الداخل: الأقرب إلى $x$ يعمل أولاً.",1,
+["$f(x)=x²$ و $g(x)=x+1$ ، جدي $(f∘g)(2)$","أولاً $g(2)=3$","ثم $f(3)=9$","$(f∘g)(2)=9$","بينما $(g∘f)(2)=g(4)=5$"]),
+P("إيجاد قيمة x من التركيب","نكتب التركيب بدلالة $x$ ثم نساويه بالقيمة المعطاة ونحل المعادلة.","ابني الماكينتين ثم حلّي معادلة عادية.",1,
+["$f(x)=4x−3$ و $(f∘f)(x)=33$","$f(4x−3)=33$","$4(4x−3)−3=33$","$16x−15=33$","$x=3$"])]},
+{title:"[1-4] المتباينات المركبة",points:[
+P("المتباينة المركبة بـ «و»","تتكون من متباينتين وتصح فقط إذا صحّتا معاً، ومجموعة الحل هي التقاطع $S=S₁∩S₂$.","«و» = المنطقة المشتركة بين الخطين.",1,
+["حلّي $−5<2x+1≤7$","نطرح 1 من كل الأطراف: $−6<2x≤6$","نقسم على 2: $−3<x≤3$","$S={x : −3<x≤3}$"]),
+P("المتباينة المركبة بـ «أو»","تصح إذا صحّت إحداهما على الأقل، ومجموعة الحل هي الاتحاد $S=S₁∪S₂$.","«أو» = خذي المنطقتين كلتيهما.",1,
+["حلّي $3x<−6$ أو $x−1≥2$","الأولى: $x<−2$","الثانية: $x≥3$","$S={x : x<−2}∪{x : x≥3}$"]),
+P("قواعد مهمة","عند ضرب أو قسمة الأطراف على عدد سالب ينقلب رمز المتباينة. على خط الأعداد: $≤$ و $≥$ دائرة ممتلئة، و $<$ و $>$ دائرة فارغة.","السالب يقلب الدنيا! والدائرة الممتلئة تعني: العدد معنا.",1,
+["حلّي $−2x<8$","نقسم على $−2$ ونقلب الرمز","$x>−4$"])]},
+{title:"[1-5] متباينات القيمة المطلقة",points:[
+P("أصغر من ← «و»","$|g(x)|<a$ حيث $a>0$ تعني $−a<g(x)<a$.","أصغر = المسافة قصيرة = محصور في الوسط.",1,
+["حلّي $|2x−5|+3<11$","نعزل المطلق: $|2x−5|<8$","$−8<2x−5<8$","$−3<2x<13$","$−3/2<x<13/2$"]),
+P("أكبر من ← «أو»","$|g(x)|>a$ حيث $a>0$ تعني $g(x)>a$ أو $g(x)<−a$.","أكبر = بعيد = خارج الطرفين.",1,
+["حلّي $|x+4|>2$","$x+4>2$ أو $x+4<−2$","$x>−2$ أو $x<−6$"]),
+P("حالات خاصة","$|g(x)|<$ عدد سالب: لا حل $∅$. $|g(x)|>$ عدد سالب: الحل كل الأعداد الحقيقية $R$.","المطلق مسافة، والمسافة لا تكون سالبة أبداً.")]},
+{title:"[1-6] خطة حل المسألة (هامش الخطأ)",points:[
+P("اكتبي المسألة كمتباينة","الخطوات: أفهم، أخطط، أحل، أتحقق. هامش الخطأ يُكتب $|x−النسبة|≤الهامش$.","الهامش يعني: الحقيقة قريبة من الرقم، زائد أو ناقص.",0,
+["نسبة لاعبي الكرة 62% وهامش الخطأ 4 نقاط","$|x−62|≤4$","$−4≤x−62≤4$","$58≤x≤66$"])]}],
+quiz:{mcq:[
+["ناتج $(√5−√3)(√5+√3)$",["$2$","$8$","$√2$","$√15$"]],["ناتج $∛(−27)$",["$−3$","$3$","$−9$","لا يوجد"]],["منسّب المقام $√7−2$",["$√7+2$","$√7−2$","$√7$","$2−√7$"]],["$9^(1/2)×9^(1/2)$",["$9$","$3$","$81$","$18$"]],["إذا $f(x)=2x$ و $g(x)=x+3$ فإن $(f∘g)(1)$",["$8$","$5$","$6$","$4$"]],["حل $|x|<3$",["$−3<x<3$","$x<3$","$x>3$ أو $x<−3$","$∅$"]],["حل $|x−1|≥2$",["$x≥3$ أو $x≤−1$","$−1≤x≤3$","$x≥3$","$x≤3$"]],["الصورة العلمية للعدد $0.00052$",["$5.2×10⁻⁴$","$52×10⁻⁵$","$5.2×10⁴$","$5.2×10⁻³$"]],["مجموعة حل $|x+1|<−2$",["$∅$","$R$","$−3<x<1$","$x<−3$"]]],
+tf:[["$√(9+16)=√9+√16$",0,"الجذر لا يتوزع على الجمع: اليسار 5 واليمين 7."],["كل عدد نسبي هو عدد حقيقي.",1],["عند القسمة على عدد سالب ينقلب رمز المتباينة.",1],["$5⁰=0$",0,"أي عدد غير الصفر أسه صفر يساوي 1."],["التطبيق المتباين والشامل يسمى تقابلاً.",1],["$f∘g=g∘f$ دائماً.",0,"غالباً غير متساويين."]],
+fill:[["بسّطي $√75$","$5√3$"],["حل $−3x≥12$","$x≤−4$"],["بسّطي $2³×2⁻¹$","$4$"],["ما اسم مجموعة صور عناصر المجال؟","المدى"]],
+essay:[["حلّي","$6/√3$ بأبسط صورة","$6/√3=6√3/3=2√3$"],["حلّي","$1<3x−2≤10$","نضيف 2: $3<3x≤12$ ثم نقسم على 3: $1<x≤4$"],["حلّي","$|3x−6|≤9$","$−9≤3x−6≤9$ ← $−3≤3x≤15$ ← $−1≤x≤5$"]]}},
+
+{id:"m2",unit:"الجزء الأول",icon:"🧮",title:"المقادير الجبرية",topics:[
+{title:"[2-1] ضرب المقادير الجبرية",points:[
+P("حدّان × حدّين","نوزع القوس الأول على الثاني ثم نجمع الحدود المتشابهة.","كل واحد من القوس الأول يصافح كل واحد من الثاني.",1,
+["جدي $(x+2)(x−6)$","$x²−6x+2x−12$","$x²−4x−12$"]),
+P("المتطابقات الأساسية","$(a+b)²=a²+2ab+b²$ ، $(a−b)²=a²−2ab+b²$ ، $(a−b)(a+b)=a²−b²$.","مربع الحدانية: ربّعي الأول، ضعّفي الضرب، ربّعي الثاني.",1,
+["جدي $(2x−7)(2x+7)$","$(2x)²−7²$","$4x²−49$"]),
+P("حدّان × ثلاثة حدود","نوزع كالمعتاد. وحالتان خاصتان: $(a+b)(a²−ab+b²)=a³+b³$ و $(a−b)(a²+ab+b²)=a³−b³$.","إذا رأيتِ هذا الشكل فالجواب مكعبان مباشرة.",0,
+["جدي $(x+3)(x²−3x+9)$","القوس الثاني هو $a²−ab+b²$ حيث $a=x, b=3$","$x³+27$"])]},
+{title:"[2-2] التحليل بالعامل المشترك والتجميع",points:[
+P("العامل المشترك الأكبر","نأخذ أكبر عدد يقسم المعاملات، والمتغير بأصغر أس، ثم نكتب ناتج قسمة كل حد داخل القوس. التحقق بالتوزيع.","اسحبي الشيء الموجود عند الجميع خارج القوس.",1,
+["حللي $6x³+9x²−18x$","العامل المشترك $3x$","$3x(2x²+3x−6)$"]),
+P("التحليل بالتجميع","لأربعة حدود: نجمع كل حدين، نخرج عاملاً من كل قوس، ثم نخرج القوس المتشابه. وانتبهي: $(y−x)=−(x−y)$.","زوجين زوجين، حتى يظهر قوس توأم.",1,
+["حللي $4x³−8x²+5x−10$","$(4x³−8x²)+(5x−10)$","$4x²(x−2)+5(x−2)$","$(x−2)(4x²+5)$"])]},
+{title:"[2-3] التحليل بالمتطابقات",points:[
+P("الفرق بين مربعين","$a²−b²=(a+b)(a−b)$. أما $a²+b²$ فلا يتحلل.","جذر الأول وجذر الثاني، قوس بالجمع وقوس بالطرح.",1,
+["حللي $8x³y−2xy³$","العامل المشترك: $2xy(4x²−y²)$","فرق مربعين","$2xy(2x+y)(2x−y)$"]),
+P("المربع الكامل","$a²±2ab+b²=(a±b)²$. الشرط: الأول والأخير موجبان ومربعان كاملان، والأوسط $=±2×√الأول×√الأخير$.","افحصي الوسط: ضعف جذر الأول × جذر الأخير.",1,
+["حللي $x²+10x+25$","$√(x²)=x$ و $√25=5$","الوسط: $2×x×5=10x$ ✓","$(x+5)²$"])]},
+{title:"[2-4] التحليل بالتجربة",points:[
+P("x² + bx + c","نفتح قوسين، إشارة الأول إشارة الحد الأوسط، وإشارة الثاني حاصل ضرب إشارتي الأوسط والأخير. نبحث عن عددين ضربهما $c$ ومجموعهما $b$.","عددان: اضربيهما يطلع الأخير، واجمعيهما يطلع الأوسط.",1,
+["حللي $x²−9x+18$","عددان ضربهما $18$ ومجموعهما $−9$","$−3$ و $−6$","$(x−3)(x−6)$"]),
+P("ax² + bx + c","نجرّب عوامل الأول وعوامل الأخير، ونتأكد أن (ضرب الوسطين) + (ضرب الطرفين) = الحد الأوسط.","التجربة ثم الفحص من الوسط.",1,
+["حللي $6x²+17x+7$","نجرب $(2x+1)(3x+7)$","الوسطان: $3x$ والطرفان: $14x$","المجموع $17x$ ✓"])]},
+{title:"[2-5] مجموع المكعبين والفرق بينهما",points:[
+P("القانونان","$a³+b³=(a+b)(a²−ab+b²)$ و $a³−b³=(a−b)(a²+ab+b²)$.","إشارة القوس الأول نفس السؤال، والأوسط عكسها، والأخير موجب دائماً.",1,
+["حللي $8z³+27$","$(2z)³+3³$","$(2z+3)(4z²−6z+9)$"]),
+P("فرق مكعبين","نكتب كل حد على شكل مكعب ثم نطبق القانون.","حافظي على المكعبات: $1, 8, 27, 64, 125, 216$.",0,
+["حللي $y³−64$","$y³−4³$","$(y−4)(y²+4y+16)$"])]},
+{title:"[2-6] تبسيط المقادير النسبية",points:[
+P("الضرب والقسمة","نحلل كل بسط ومقام، في القسمة نقلب الكسر الثاني، نختصر العوامل المتشابهة، ثم نضرب.","حللي أولاً ثم اختصري. ممنوع اختصار حدود مجموعة!",1,
+["بسّطي $(2x−6)/(x²−x−6)$","البسط $2(x−3)$","المقام $(x−3)(x+2)$","$2/(x+2)$"]),
+P("الجمع والطرح","نحلل المقامات، نجد المضاعف المشترك الأصغر، نوحد المقامات، ثم نبسط البسط.","مثل جمع الكسور العادية لكن بالأقواس.",1,
+["بسّطي $1/(x−2) + 4/(x²−4)$","$x²−4=(x−2)(x+2)$","البسط: $(x+2)+4$","$(x+6)/(x²−4)$"])]},
+{title:"[2-7] خطة حل المسألة",points:[
+P("الخطوات الأربع","أفهم (المعطيات والمطلوب)، أخطط، أحل، أتحقق.","لا تحلي قبل أن تكتبي ماذا عندكِ وماذا تريدين.",0,
+["المساحة الجانبية لأسطوانة: $r=x−8$ و $h=x+12$","القانون $L=2πrh$","$2π(x−8)(x+12)$","$2π(x²+4x−96)$"])]}],
+quiz:{mcq:[
+["$(x+4)²$",["$x²+8x+16$","$x²+16$","$x²+4x+16$","$x²−8x+16$"]],["تحليل $x²−49$",["$(x−7)(x+7)$","$(x−7)²$","$(x+7)²$","لا يتحلل"]],["تحليل $x²+7x+12$",["$(x+3)(x+4)$","$(x+2)(x+6)$","$(x−3)(x−4)$","$(x+1)(x+12)$"]],["تحليل $x³−8$",["$(x−2)(x²+2x+4)$","$(x−2)(x²−2x+4)$","$(x−2)³$","$(x+2)(x²−2x+4)$"]],["العامل المشترك الأكبر في $12a²b−18ab²$",["$6ab$","$3ab$","$6a²b²$","$12ab$"]],["تبسيط $(x²−9)/(x+3)$",["$x−3$","$x+3$","$x−9$","$x²−3$"]],["أي مقدار مربع كامل؟",["$x²−6x+9$","$x²+6x+8$","$x²−9$","$x²+3x+9$"]],["تحليل $x²−x−20$",["$(x−5)(x+4)$","$(x+5)(x−4)$","$(x−10)(x+2)$","$(x−5)(x−4)$"]]],
+tf:[["$a²+b²=(a+b)²$",0,"ينقص الحد $2ab$."],["$(y−x)=−(x−y)$",1],["$x²+9$ لا يتحلل في الأعداد الحقيقية.",1],["$(x+2)/(x+4)=2/4$",0,"لا يجوز اختصار حدود مجموعة."],["$a³+b³=(a+b)(a²+ab+b²)$",0,"الأوسط سالب: $−ab$."]],
+fill:[["أكملي: $x²+…+36$ مربع كامل","$12x$"],["حللي $5x(x+3)−7(x+3)$","$(x+3)(5x−7)$"],["جدي $(y−5)²$","$y²−10y+25$"]],
+essay:[["حللي","$2x²−8$ تحليلاً كاملاً","$2(x²−4)=2(x−2)(x+2)$"],["حللي","$3z²−17z+10$","$(3z−2)(z−5)$"],["بسّطي","$x/(x−3) − 3/(x−3)$","$(x−3)/(x−3)=1$ حيث $x≠3$"]]}},
+
+{id:"m3",unit:"الجزء الأول",icon:"⚖️",title:"المعادلات",topics:[
+{title:"[3-1] نظام معادلتين خطيتين بمتغيرين",points:[
+P("الحل بيانياً","نرسم المستقيمين في المستوي الإحداثي، ونقطة التقاطع هي مجموعة الحل.","أين يلتقي الخطان؟ تلك النقطة تحقق المعادلتين معاً.",0,
+["$x−y=1$ و $x+y=3$","الأول يمر بـ $(0,−1)$ و $(1,0)$","الثاني يمر بـ $(0,3)$ و $(3,0)$","يتقاطعان في $(2,1)$","$S={(2,1)}$"]),
+P("الحل بالتعويض","نجعل أحد المتغيرين بدلالة الآخر من معادلة، ثم نعوضه في الثانية.","خذي تعريف $y$ من معادلة وضعيه مكانه في الأخرى.",1,
+["$y=4x$ و $y=x+6$","$4x=x+6$","$x=2$","$y=8$","$S={(2,8)}$"]),
+P("الحل بالحذف","نجعل معاملي أحد المتغيرين متساويين بالقيمة ومتعاكسين بالإشارة ثم نجمع المعادلتين.","نجعل متغيراً يُفني نفسه بالجمع.",1,
+["$2x+3y=12$ و $x−3y=−3$","نجمع: $3x=9$","$x=3$","$6+3y=12$ ← $y=2$","$S={(3,2)}$"])]},
+{title:"[3-2] المعادلة التربيعية: فرق المربعين والجذر التربيعي",points:[
+P("بالفرق بين مربعين","نجعل المعادلة بالصورة $x²−a²=0$ ثم $(x+a)(x−a)=0$ فيكون $x=±a$.","إذا ضرب قوسين يساوي صفراً فأحدهما صفر.",1,
+["حلي $4x²−25=0$","$(2x−5)(2x+5)=0$","$x=5/2$ أو $x=−5/2$"]),
+P("بخاصية الجذر التربيعي","إذا $x²=a$ و $a≥0$ فإن $x=±√a$.","لا تنسي $±$: عندنا جذران دائماً.",1,
+["حلي $(x−3)²=16$","$x−3=±4$","$x=7$ أو $x=−1$"])]},
+{title:"[3-3] الحل بالتحليل بالتجربة",points:[
+P("حلّلي ثم ساوي بالصفر","نجعل الطرف الأيمن صفراً، نحلل إلى قوسين، ثم نساوي كل قوس بالصفر.","قوسان، جوابان.",1,
+["حلي $x²−7x+12=0$","$(x−4)(x−3)=0$","$x=4$ أو $x=3$","$S={3,4}$"]),
+P("مسائل الأطوال","نفرض المجهول، نكتب المعادلة، نحل، ونهمل الجواب السالب لأن الطول لا يكون سالباً.","الأطوال دائماً موجبة.",0,
+["طول ملعب يزيد 2 م على ضعف عرضه ومساحته 480 م²","$x(2x+2)=480$","$x²+x−240=0$","$(x+16)(x−15)=0$","العرض $15$ م والطول $32$ م"])]},
+{title:"[3-4] الحل بالمربع الكامل",points:[
+P("معادلة هي مربع كامل جاهز","نحلل إلى $(a±b)²=0$ فيكون لها جذر واحد مكرر.","قوس واحد مكرر = جواب واحد.",0,
+["حلي $4x²+20x+25=0$","$(2x+5)²=0$","$x=−5/2$"]),
+P("إكمال المربع","ننقل الحد المطلق للطرف الآخر، نجعل معامل $x²$ واحداً، نضيف $(b/2)²$ للطرفين، ثم نأخذ الجذر.","نصف معامل $x$ ثم ربّعيه، وأضيفيه للطرفين.",1,
+["حلي $x²−6x−7=0$","$x²−6x=7$","نضيف $(−6/2)²=9$","$(x−3)²=16$","$x=7$ أو $x=−1$"])]},
+{title:"[3-5] القانون العام (الدستور)",points:[
+P("القانون العام","لحل $ax²+bx+c=0$ حيث $a≠0$: $x=(−b±√(b²−4ac))/(2a)$.","يحل أي معادلة تربيعية: اكتبي $a, b, c$ بإشاراتها وعوضي.",1,
+["حلي $x²−3x−5=0$","$a=1, b=−3, c=−5$","$b²−4ac=9+20=29$","$x=(3±√29)/2$"]),
+P("المميز","$Δ=b²−4ac$: إذا كان موجباً فللمعادلة جذران مختلفان، وإذا صفراً فجذر واحد مكرر، وإذا سالباً فلا حل في $R$.","المميز يخبركِ عدد الأجوبة قبل الحل.",0,
+["حلي $x²+12x−45=0$","$Δ=144+180=324$","$x=(−12±18)/2$","$x=3$ أو $x=−15$"])]},
+{title:"[3-6] المعادلات الكسرية",points:[
+P("التخلص من الكسور","نضرب طرفي المعادلة في المضاعف المشترك للمقامات، ثم نحل، ونستبعد أي جواب يجعل مقاماً صفراً.","اضربي لتختفي المقامات، ثم افحصي.",1,
+["حلي $5x+(x−2)/(3x)=2/3$","نضرب في $3x$","$15x²+x−2=2x$","$15x²−x−2=0$","$(5x−2)(3x+1)=0$","$x=2/5$ أو $x=−1/3$"])]},
+{title:"[3-7] خطة حل المسألة (كتابة المعادلة)",points:[
+P("مسألة السرعة","الزمن = المسافة ÷ السرعة. نكتب الفرق بين الزمنين معادلةً.","ارسمي جدولاً: مسافة، سرعة، زمن.",0,
+["باخرة تقطع 240 كم، لو زادت سرعتها 10 لقلّ الزمن ساعتين","$240/v − 240/(v+10)=2$","$v²+10v−1200=0$","$(v+40)(v−30)=0$","السرعة $30$ كم/ساعة"])]}],
+quiz:{mcq:[
+["حل $x²=81$",["$±9$","$9$","$−9$","$±81$"]],["حل النظام $x+y=5$ ، $x−y=1$",["$(3,2)$","$(2,3)$","$(4,1)$","$(5,0)$"]],["جذرا $x²−5x+6=0$",["$2, 3$","$−2, −3$","$1, 6$","$−1, 6$"]],["مميز $x²−4x+4=0$",["$0$","$8$","$32$","$−16$"]],["ما الذي نضيفه لإكمال مربع $x²+8x$؟",["$16$","$64$","$8$","$4$"]],["جذرا $x²+2x−15=0$",["$3, −5$","$−3, 5$","$3, 5$","$−3, −5$"]],["معادلة مميزها سالب",["لا حل لها في $R$","لها جذران","لها جذر واحد","لها ثلاثة جذور"]]],
+tf:[["$x²=25$ لها جذر واحد فقط.",0,"جذران: $5$ و $−5$."],["نقطة تقاطع المستقيمين هي حل النظام.",1],["إذا $ab=0$ فإن $a=0$ أو $b=0$.",1],["$x²+4=0$ لها حل في $R$.",0,"المربع لا يكون سالباً."],["في المعادلة الكسرية نستبعد ما يجعل المقام صفراً.",1]],
+fill:[["حل $3z²−12=0$","$z=±2$"],["في $2x²−x+7=0$ ما قيمة $b$؟","$−1$"],["العدد الموجب الذي مربعه يزيد عليه بمقدار 12","$4$"]],
+essay:[["حلي","$x²+8x+15=0$","$(x+3)(x+5)=0$ ← $x=−3$ أو $x=−5$"],["حلي بإكمال المربع","$x²+4x−3=0$","$(x+2)²=7$ ← $x=−2±√7$"],["حلي","$y=2x$ و $x+y=9$","$3x=9$ ← $x=3$ و $y=6$"]]}},
+
+{id:"m4",unit:"الجزء الثاني",icon:"📈",title:"الهندسة الإحداثية",topics:[
+{title:"[4-1] التمثيل البياني في المستوي الإحداثي",points:[
+P("المعادلة الخطية","أس المتغير فيها واحد، صورتها $ax+by+c=0$، وتمثيلها خط مستقيم.","خطية = خط مستقيم.",1),
+P("خطوات الرسم","نجعل $y$ وحدها في طرف، نعمل جدولاً، نأخذ $x=0$ و $x=1$، نعين النقطتين ونصل بينهما.","نقطتان تكفيان لرسم أي مستقيم.",1,
+["ارسمي $y−3x+5=0$","$y=3x−5$","$x=0$ يعطي $(0,−5)$","$x=1$ يعطي $(1,−2)$","نصل بين النقطتين"]),
+P("علاقة المستقيم بالمحورين","$y=k$ يوازي محور السينات ويمر بـ $(0,k)$. $x=h$ يوازي محور الصادات ويمر بـ $(h,0)$. $ax+by=0$ يمر بنقطة الأصل.","$y$ ثابت = خط نائم. $x$ ثابت = خط واقف.",1)]},
+{title:"[4-2] ميل المستقيم",points:[
+P("قانون الميل","$m=(y₂−y₁)/(x₂−x₁)$ أي التغير العمودي ÷ التغير الأفقي.","الميل = كم صعدتِ مقابل كم مشيتِ.",1,
+["ميل $A(5,7)$ و $B(−2,1)$","$m=(1−7)/(−2−5)$","$m=(−6)/(−7)$","$m=6/7$"]),
+P("أنواع الميل","موجب: يصعد من اليسار لليمين. سالب: ينزل. صفر: أفقي يوازي محور السينات. غير معرّف: عمودي يوازي محور الصادات.","تسلقي المستقيم من اليسار: صعود موجب، نزول سالب، أرض مستوية صفر، حائط غير معرّف.",1),
+P("التوازي والتعامد","المستقيمان المتوازيان ميلاهما متساويان $m₁=m₂$، والمتعامدان $m₁×m₂=−1$.","المتعامد: اقلبي الكسر وغيّري الإشارة.",1,
+["ما ميل العمود على مستقيم ميله $2/3$؟","نقلب: $3/2$","نغير الإشارة: $−3/2$"])]},
+{title:"[4-3] معادلة المستقيم",points:[
+P("بمعرفة نقطتين","$(y−y₁)/(x−x₁)=(y₂−y₁)/(x₂−x₁)$.","احسبي الميل ثم ساويه مع نقطة عامة.",1,
+["المار بـ $(−3,1)$ و $(2,−1)$","$(y−1)/(x+3)=−2/5$","$5y−5=−2x−6$","$2x+5y=−1$"]),
+P("بمعرفة الميل ونقطة","$y−y₁=m(x−x₁)$.","ميل ونقطة، عوّضي مباشرة.",1,
+["الميل $−1/2$ ويمر بـ $(1,−4)$","$y+4=(−1/2)(x−1)$","$y=(−1/2)x−7/2$"]),
+P("بمعرفة الميل والمقطع الصادي","$y=mx+k$ حيث $m$ الميل و $k$ المقطع الصادي.","إذا كانت $y$ وحدها: معامل $x$ هو الميل، والعدد الوحيد هو المقطع.",1,
+["جدي الميل والمقطع: $(1/3)y=−5x−1$","نضرب في 3","$y=−15x−3$","$m=−15$ و $k=−3$"])]},
+{title:"[4-6] النسب المثلثية",points:[
+P("أضلاع المثلث القائم","الوتر يقابل الزاوية القائمة. المقابل أمام الزاوية $θ$، والمجاور بجانبها. وفيثاغورس: $الوتر²=المقابل²+المجاور²$.","الوتر ثابت، والمقابل والمجاور يتبدلان حسب الزاوية.",1),
+P("sin و cos و tan","$sin θ=المقابل/الوتر$ ، $cos θ=المجاور/الوتر$ ، $tan θ=المقابل/المجاور$.","جا = مقابل على وتر. جتا = مجاور على وتر. ظا = مقابل على مجاور.",1,
+["مقابل $3$ ومجاور $4$","الوتر $√(9+16)=5$","$sin θ=3/5$","$cos θ=4/5$","$tan θ=3/4$"]),
+P("الزوايا الخاصة","$sin30°=1/2$ ، $cos30°=√3/2$ ، $tan30°=1/√3$ ، $sin45°=cos45°=√2/2$ ، $tan45°=1$ ، $sin60°=√3/2$ ، $cos60°=1/2$ ، $tan60°=√3$.","لاحظي: $sin30°=cos60°$ والعكس.",1),
+P("علاقات مهمة","$sin²θ+cos²θ=1$ و $tan θ=sin θ/cos θ$.","إذا عرفتِ واحدة تجدين الباقيتين.",0,
+["إذا $sin θ=3/5$ وهي حادة","$cos²θ=1−9/25=16/25$","$cos θ=4/5$","$tan θ=3/4$"])]}],
+quiz:{mcq:[
+["ميل المستقيم المار بـ $(1,2)$ و $(3,8)$",["$3$","$1/3$","$6$","$−3$"]],["المقطع الصادي للمستقيم $y=2x−7$",["$−7$","$2$","$7$","$7/2$"]],["المستقيم $y=4$",["يوازي محور السينات","يوازي محور الصادات","يمر بنقطة الأصل","ميله 4"]],["ميل العمود على $y=5x+1$",["$−1/5$","$5$","$1/5$","$−5$"]],["$sin 30°$",["$1/2$","$√3/2$","$1$","$√2/2$"]],["$tan 45°$",["$1$","$0$","$√3$","$1/2$"]],["أي مستقيم يمر بنقطة الأصل؟",["$y=3x$","$y=3x+1$","$x=2$","$y=−1$"]]],
+tf:[["ميل المستقيم العمودي صفر.",0,"العمودي ميله غير معرّف، والأفقي ميله صفر."],["المتوازيان لهما الميل نفسه.",1],["$sin²θ+cos²θ=1$",1],["الوتر أقصر أضلاع المثلث القائم.",0,"الوتر هو الأطول."],["$cos 60°=1/2$",1]],
+fill:[["معادلة ميله 2 ومقطعه الصادي 3","$y=2x+3$"],["إذا المقابل 5 والوتر 13 فإن $sin θ$","$5/13$"],["ميل $3x+y=4$","$−3$"]],
+essay:[["اكتبي معادلة","المستقيم المار بـ $(2,3)$ وميله $1$","$y−3=1(x−2)$ ← $y=x+1$"],["جدي","الميل للنقطتين $(5,7)$ و $(8,−2)$","$m=(−2−7)/(8−5)=−3$"],["احسبي","$sin30°+cos60°$","$1/2+1/2=1$"]]}},
+
+{id:"m5",unit:"الجزء الثاني",icon:"📐",title:"الهندسة والقياس",topics:[
+{title:"[5-1] المضلعات المنتظمة والمجسمات",points:[
+P("المضلع المنتظم","أضلاعه متساوية. المحيط $P=n×L$ ، والمساحة $A=(1/2)×L×H×n$ حيث $H$ العمود النازل من المركز على الضلع.","قطّعي المضلع إلى مثلثات من المركز واحسبي مساحة واحد ثم اضربي في العدد.",1,
+["خماسي: $L=2.9$ سم ، $H=2$ سم","$P=5×2.9=14.5$ سم","$A=(1/2)×2.9×2×5$","$A=14.5$ سم²"]),
+P("الهرم","الحجم $V=(1/3)×b×h$ حيث $b$ مساحة القاعدة. المساحة الجانبية لهرم منتظم = $(1/2)×محيط القاعدة×الارتفاع الجانبي$. الكلية = الجانبية + القاعدة.","الهرم ثلث المنشور الذي له نفس القاعدة والارتفاع.",1,
+["هرم قاعدته مربع ضلعه 6 وارتفاعه 4","الحجم $(1/3)×36×4=48$","الارتفاع الجانبي $√(3²+4²)=5$","الجانبية $(1/2)×24×5=60$","الكلية $96$"]),
+P("المخروط","$V=(1/3)πr²h$ ، الجانبية $πrℓ$ ، الكلية $πrℓ+πr²$ حيث $ℓ²=h²+r²$.","المخروط ثلث الأسطوانة.",1,
+["مخروط $r=3$ و $ℓ=5$","$h=√(25−9)=4$","$V=(1/3)π×9×4=12π$","الجانبية $15π$ والكلية $24π$"])]},
+{title:"[5-2] المثلثات",points:[
+P("الأضلاع والزوايا","أكبر ضلع تقابله أكبر زاوية وبالعكس. ومجموع زوايا المثلث $180°$.","الزاوية الواسعة تفتح ضلعاً أطول.",1),
+P("القطعة المتوسطة والارتفاع","المتوسطة من رأس إلى منتصف الضلع المقابل، وتتقاطع الثلاث في نقطة واحدة (مركز المثلث) تقسم كل متوسطة بنسبة $2:1$ من الرأس. الارتفاع عمود من الرأس على الضلع المقابل.","المتوسطة تنصّف، والارتفاع يعامد.",0),
+P("تشابه المثلثات","المثلثان متشابهان إذا تطابقت زاويتان، أو تناسبت الأضلاع الثلاثة، أو تناسب ضلعان وتطابقت الزاوية المحصورة.","المتشابهان نفس الشكل بحجمين مختلفين.")]},
+{title:"[5-3] التناسب والقياس في المثلثات",points:[
+P("مبرهنة التناسب المثلثي","المستقيم الموازي لأحد أضلاع المثلث والقاطع للضلعين الآخرين يقسمهما إلى قطع متناسبة.","خط موازٍ للقاعدة = نفس النسبة على الجانبين. جربيها في الرسوم المتحركة!",1,
+["$BE∥CD$ و $AB=2$ و $BC=8$ على ضلع، و $AE=3$ على الآخر","$AB/BC=AE/ED$","$2/8=3/ED$","$ED=12$"]),
+P("النسبة على خط واحد","إذا كان $AB/BC=4/12$ و $AE/EF=AE/9$ مع التوازي فإن $AE=3$.","اكتبي النسبة ثم اضربي الطرفين في الوسطين.",0,
+["$4/12=AE/9$","$12×AE=36$","$AE=3$ سم"])]},
+{title:"[5-4] الدائرة",points:[
+P("أجزاء الدائرة","نصف القطر من المركز إلى الدائرة، الوتر طرفاه على الدائرة، القطر وتر يمر بالمركز. قياس الزاوية المركزية = قياس قوسها.","القطر أطول وتر.",1),
+P("الأقواس والأوتار","في الدائرة الواحدة: إذا تطابق قوسان تطابق وتراهما وبالعكس. والقطر العمودي على وتر ينصّف الوتر وقوسه.","العمود من المركز يقسم الوتر نصفين.",1,
+["نصف القطر 5 وبُعد الوتر عن المركز 3","نصف الوتر $√(25−9)=4$","الوتر $8$"]),
+P("المماس","المماس يلامس الدائرة في نقطة واحدة ويعامد نصف القطر فيها. والمماسان من نقطة خارجية متطابقان.","المماس يمسّ ولا يقطع.",1)]},
+{title:"[5-5] المثلث والدائرة والقطع المستقيمة",points:[
+P("الدائرة المحيطة والمحاطة","المحيطة تمر برؤوس المثلث ومركزها تقاطع محاور الأضلاع. المحاطة تمس الأضلاع ومركزها تقاطع منصفات الزوايا.","محيطة = من الخارج = المحاور. محاطة = من الداخل = المنصفات.",1),
+P("الوتران والقاطعان","وتران متقاطعان: $AE×EB=CE×ED$. قاطعان من نقطة خارجية: (الخارجي × الكلي) للأول = (الخارجي × الكلي) للثاني.","في القاطع: الخارجي في الكل.",1,
+["$x(x+5)=4×(4+5)$","$x²+5x−36=0$","$(x+9)(x−4)=0$","$x=4$"]),
+P("المماس والقاطع","مربع طول المماس = الجزء الخارجي من القاطع × القاطع كله.","المماس تربيع = خارج × كل.",1,
+["خارج القاطع 4 وداخله 5","$t²=4×9=36$","$t=6$"])]},
+{title:"[5-6] الزوايا والدائرة",points:[
+P("الزاوية المحيطية","رأسها على الدائرة وضلعاها وتران، وقياسها نصف القوس المقابل (نصف المركزية). المحيطية المرسومة على قطر $90°$.","الواقفة على المحيط تأخذ النصف.",1,
+["القوس $140°$","المحيطية $=140/2$","$70°$"]),
+P("الزاوية المماسية","بين مماس ووتر من نقطة التماس، وقياسها نصف القوس المحصور.","مثل المحيطية: نصف القوس.",1,
+["القوس المحصور $144°$","الزاوية $=72°$"]),
+P("الزوايا الداخلية والخارجية","وتران يتقاطعان داخل الدائرة: الزاوية = نصف مجموع القوسين. قاطعان أو مماسان من خارجها: نصف الفرق بين القوسين.","داخل نجمع، خارج نطرح، وفي الحالتين نأخذ النصف.",1,
+["القوسان $100°$ و $40°$","لو تقاطعا داخلها: $(100+40)/2=70°$","لو من خارجها: $(100−40)/2=30°$"])]},
+{title:"[5-7] خطة حل المسائل (الرسم)",points:[
+P("ارسمي لتحلي","أفهم، أخطط، أحل، أتحقق. الرسم يوضح المطلوب.","إذا ضعتِ، ارسمي.",0,
+["ياسر: الرابع من الأمام والثاني من الخلف","الصفوف $4+2−1=5$","الخامس من اليسار والثاني من اليمين","الأعمدة $5+2−1=6$","المقاعد $5×6=30$"])]}],
+quiz:{mcq:[
+["محيط سداسي منتظم ضلعه 4",["$24$","$16$","$10$","$36$"]],["حجم مخروط $r=3$ و $h=4$",["$12π$","$36π$","$15π$","$9π$"]],["زاوية محيطية قوسها $80°$",["$40°$","$80°$","$160°$","$20°$"]],["المحيطية المرسومة على قطر",["$90°$","$180°$","$45°$","$60°$"]],["مركز الدائرة المحيطة بالمثلث هو تقاطع",["محاور الأضلاع","منصفات الزوايا","القطع المتوسطة","الارتفاعات"]],["مماس من نقطة طوله 7، طول المماس الآخر منها",["$7$","$14$","$3.5$","$49$"]],["ارتفاع مخروط $r=6$ و $ℓ=10$",["$8$","$4$","$16$","$√136$"]]],
+tf:[["مجموع زوايا المثلث $360°$.",0,"مجموعها $180°$."],["المماس يعامد نصف القطر عند نقطة التماس.",1],["حجم الهرم $=b×h$",0,"ينقصه $1/3$."],["أكبر زاوية تقابل أكبر ضلع.",1],["الزاوية المركزية نصف قوسها.",0,"المركزية تساوي قوسها، والمحيطية نصفه."]],
+fill:[["وتران متقاطعان $AE=3, EB=4, CE=2$ فإن $ED$","$6$"],["الزاوية المماسية لقوس $90°$","$45°$"],["مساحة قاعدة هرم 30 وارتفاعه 5، حجمه","$50$"]],
+essay:[["احسبي","المساحة الكلية لمخروط $r=5$ و $ℓ=13$","$π×5×13+π×25=90π$"],["احسبي","الزاوية الخارجية لقاطعين قوساهما $120°$ و $50°$","$(120−50)/2=35°$"],["اشرحي","لماذا ينصف العمود من المركز الوتر؟","لأنه يكوّن مثلثين قائمين متطابقين: وتراهما نصفا قطر ولهما ضلع مشترك"]]}},
+
+{id:"m6",unit:"الجزء الثاني",icon:"🎲",title:"الإحصاء والاحتمالات",topics:[
+{title:"[6-1] تصميم دراسة مسحية وتحليل نتائجها",points:[
+P("المجتمع والعينة","المجتمع هو كل من نبحث عنه، والعينة جزء منه نستنتج من خلاله. كلما كبرت العينة كانت الاستنتاجات أدق.","تذوقين ملعقة (عينة) لتحكمي على القدر (المجتمع).",1),
+P("العينة المتحيزة وغير المتحيزة","المتحيزة: ليس لكل أفراد المجتمع الفرصة نفسها في الاختيار، أو تختار جهة تميل لرأي معين. غير المتحيزة: اختيار عشوائي يعطي الجميع فرصاً متساوية.","سؤال رواد مطعم كباب عن أكلتهم المفضلة = تحيز واضح.",1,
+["مدير وزع 100 استبانة عشوائياً على طلابه","العينة: الطلاب المئة","المجتمع: جميع طلاب المدرسة","الأسلوب: دراسة مسحية","غير متحيزة لأن الاختيار عشوائي"])]},
+{title:"[6-2] البيانات والإحصاءات المضللة",points:[
+P("الرسم البياني المضلل","يكون مضللاً إذا لم تبدأ القيم من الصفر، أو كانت الفترات غير ثابتة، أو كانت أطوال الأعمدة لا تناسب قيمها.","قبل أن تصدقي الرسم، اقرئي الأرقام على المحور.",1,
+["عمود طوله ضعف الآخر","قيمتاهما $4.9$ و $4$","الضعف الحقيقي للأربعة هو $8$","إذن الرسم مضلل: لم يبدأ من الصفر"]),
+P("الإحصاءات المضللة","مثل اختيار المقياس (الوسط أو الوسيط أو المنوال) الذي يخدم صاحب الإعلان.","قيمة شاذة واحدة ترفع الوسط كثيراً، والوسيط أصدق حينها.",0,
+["رواتب: $400, 400, 500, 500, 3200$","الوسط $=5000/5=1000$","الوسيط $=500$","إعلان «معدل الراتب 1000» مضلل"])]},
+{title:"[6-3] الاحتمال التجريبي والنظري",points:[
+P("الاحتمال التجريبي","$P(E)=عدد مرات تحقق الحدث/عدد مرات التجربة$.","نجرب فعلاً ونعدّ.",1,
+["رمينا قطعة 50 مرة فظهرت الصورة 28","$P=28/50$","$=0.56$"]),
+P("الاحتمال النظري","$P(E)=m/n$ عدد نتائج الحدث على عدد عناصر فضاء العينة، وقيمته بين 0 و 1.","بدون رمي: نعدّ الحالات الممكنة.",1,
+["رمي حجرين، ما احتمال مجموع 5؟","فضاء العينة $6×6=36$","النتائج: $(1,4),(2,3),(3,2),(4,1)$","$P=4/36=1/9$"]),
+P("الحدثان المتنافيان","لا يقعان معاً، و $P(A أو B)=P(A)+P(B)$. وغير المتنافيين: $P(A)+P(B)−P(A و B)$. والمتمم: $P(ليس A)=1−P(A)$.","متنافيان = مستحيل معاً، فنجمع فقط.",1,
+["حجر واحد: احتمال 2 أو 5","متنافيان","$1/6+1/6=1/3$"])]},
+{title:"[6-4] خطة حل المسألة (عمل نموذج)",points:[
+P("عدّ الترتيبات","نعمل نموذجاً أو قائمة، ونثبت ما يفرضه الشرط أولاً. ترتيب $n$ من الأشياء المختلفة: $n!$.","ثبّتي المشروط ثم رتبي الباقي.",0,
+["5 مربعات ملونة، الأول أسود والأخير أصفر","يبقى 3 مربعات للوسط","$3!=3×2×1=6$ طرق"]),
+P("أعداد بشرط","نحدد الخانة المقيدة أولاً.","ابدئي بالخانة الأصعب.",0,
+["أرقام من $1,2,3,4$ بلا تكرار وأكبر من 4000","الآلاف يجب أن تكون $4$","الباقي $3!=6$ أعداد"])]}],
+quiz:{mcq:[
+["احتمال عدد زوجي عند رمي حجر نرد",["$1/2$","$1/3$","$1/6$","$2/3$"]],["عدد عناصر فضاء العينة لرمي حجرين",["$36$","$12$","$6$","$18$"]],["احتمال الحدث المستحيل",["$0$","$1$","$1/2$","$−1$"]],["إذا $P(A)=0.3$ فإن $P(ليس A)$",["$0.7$","$0.3$","$1.3$","$0$"]],["اختيار العينة عشوائياً يجعلها",["غير متحيزة","متحيزة","مضللة","هي المجتمع"]],["$4!$",["$24$","$10$","$16$","$4$"]]],
+tf:[["قد يساوي الاحتمال $1.5$",0,"الاحتمال بين 0 و 1."],["كبر العينة يجعل الاستنتاج أدق.",1],["الرسم الذي لا يبدأ من الصفر قد يضلل.",1],["ظهور عدد زوجي وفردي معاً على حجر واحد حدثان متنافيان.",1],["التجريبي يساوي النظري دائماً.",0,"يقتربان عند كثرة التجارب."]],
+fill:[["احتمال مجموع 7 عند رمي حجرين","$1/6$"],["ظهرت الكتابة 12 مرة من 40، احتمالها التجريبي","$0.3$"],["ماذا نسمي الجزء المأخوذ من المجتمع؟","العينة"]],
+essay:[["احسبي","احتمال أن يكون وجه الحجر الأول ضعف وجه الثاني","$(2,1),(4,2),(6,3)$ ← $3/36=1/12$"],["اشرحي","متى تكون العينة متحيزة؟","عندما لا تتساوى فرص أفراد المجتمع في الاختيار"],["احسبي","حجر واحد: عدد أكبر من 4 أو يساوي 1","$2/6+1/6=1/2$"]]}}
+];
+// ترتيب وتصنيف
+const OR={
+m1:["رتبي خطوات حل متباينة القيمة المطلقة",["نعزل القيمة المطلقة","نحولها إلى متباينة مركبة","نحل المتباينة","نكتب مجموعة الحل ونمثلها"]],
+m2:["رتبي خطوات تبسيط قسمة مقدارين نسبيين",["نحلل كل بسط ومقام","نحول القسمة إلى ضرب ونقلب الثاني","نختصر العوامل المتشابهة","نضرب البسط في البسط والمقام في المقام"]],
+m3:["رتبي خطوات إكمال المربع",["ننقل الحد المطلق للطرف الآخر","نجعل معامل x² واحداً","نضيف مربع نصف معامل x للطرفين","نأخذ الجذر التربيعي للطرفين"]],
+m4:["رتبي خطوات رسم المعادلة الخطية",["نجعل y وحدها","نعمل جدولاً ونختار قيم x","نعين النقاط","نصل بينها بمستقيم"]],
+m5:["رتبي القطع من الأقصر إلى الأطول في الدائرة نفسها",["نصف القطر","القطر","محيط الدائرة"]],
+m6:["رتبي خطوات حل المسألة",["أفهم","أخطط","أحل","أتحقق"]]};
+const CL={
+m1:["صنّفي الأعداد",{"نسبي":["$3/4$","$√49$","$0.333…$"],"غير نسبي":["$√2$","$π$","$∛7$"]}],
+m2:["أي طريقة تحليل تناسب كل مقدار؟",{"فرق مربعين":["$x²−16$","$9y²−1$"],"مربع كامل":["$x²+4x+4$","$z²−8z+16$"],"مكعبان":["$x³+1$","$27−y³$"]}],
+m3:["صنّفي حسب المميز",{"جذران مختلفان":["$x²−5x+4=0$","$x²−9=0$"],"جذر مكرر":["$x²−2x+1=0$"],"لا حل في R":["$x²+1=0$","$x²+x+1=0$"]}],
+m4:["صنّفي حسب الميل",{"موجب":["$y=2x$","$y=x−4$"],"سالب":["$y=−3x$","$x+y=1$"],"صفر":["$y=5$"]}],
+m5:["صنّفي قياس الزاوية",{"يساوي القوس":["المركزية"],"نصف القوس":["المحيطية","المماسية"]}],
+m6:["متحيزة أم غير متحيزة؟",{"متحيزة":["سؤال لاعبي نادٍ عن أفضل رياضة","سؤال زبائن مطعم كباب عن أكلتهم المفضلة"],"غير متحيزة":["سحب أسماء الطلاب بالقرعة","اختيار كل عاشر اسم من سجل المدرسة كلها"]}]};
+
+const fx=v=>typeof v=="string"?v.replace(/\$([^$]*)\$/g,(_,m)=>"\u2066"+m+"\u2069"):Array.isArray(v)?v.map(fx):v&&typeof v=="object"?Object.fromEntries(Object.entries(v).map(([k,x])=>[fx(k),fx(x)])):v;
+for(let i=0;i<DATA.length;i++)DATA[i]=fx(DATA[i]);for(const o of[OR,CL])for(const k in o)o[k]=fx(o[k]);
+/* ===== الرسوم المتحركة التفاعلية ===== */
+const NS='http://www.w3.org/2000/svg';
+var L=s=>'\u2066'+s+'\u2069';
+const fm=v=>{const r=Math.round(v*100)/100;return String(r===0?0:r).replace('-','−')};
+const sg=v=>(v<0?' − ':' + ')+fm(Math.abs(v));
+function N(p,t,a,txt){const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);if(txt!=null)e.textContent=txt;p.appendChild(e);return e}
+function card(host,title,hint){const c=add(`<div class="info-card glass"><h3>${title}</h3><p class="mu">${hint}</p></div>`,host);return c}
+function svg(c,w,h){const s=N(c,'svg',{viewBox:`0 0 ${w} ${h}`,class:'an'});s.style.maxWidth=Math.min(680,w*1.5)+'px';return s}
+function out(c){return add('<div class="readout"></div>',c)}
+function slider(c,label,min,max,step,val,fn){const r=add(`<label class="sl"><span></span><input type="range" min="${min}" max="${max}" step="${step}" value="${val}"></label>`,c),i=r.querySelector('input'),t=r.querySelector('span');const up=()=>{t.textContent=label+' = '+fm(+i.value)};up();i.oninput=()=>{up();fn(+i.value)};return{get v(){return+i.value},set v(x){i.value=x;up()}}}
+/* سحب نقطة */
+function drag(s,handle,fn){handle.classList.add('grab');handle.onpointerdown=e=>{e.preventDefault();handle.setPointerCapture(e.pointerId);const mv=v=>{const p=new DOMPoint(v.clientX,v.clientY).matrixTransform(s.getScreenCTM().inverse());fn(p.x,p.y)};handle.onpointermove=mv;handle.onpointerup=handle.onpointercancel=()=>{handle.onpointermove=null}}}
+const dot=(s,c)=>N(s,'circle',{r:11,fill:c,stroke:'#fff','stroke-width':3});
+/* حلقة حركة تتوقف عند مغادرة الصفحة */
+function player(c,fn,label='▶ تشغيل'){let on=false,t=0,last;const b=mbtn(label,()=>{on=!on;b.textContent=on?'⏸ إيقاف':label;last=null;if(on)requestAnimationFrame(step)},'',c);const step=ts=>{if(!on||!b.isConnected)return;if(last!=null){t+=(ts-last)/1000;fn(t)}last=ts;requestAnimationFrame(step)};return b}
+
+/* ---- الفصل 1: خط الأعداد ---- */
+function numLine(host){const c=card(host,'↔️ المتباينات على خط الأعداد','اسحبي النقطتين، وبدّلي بين «و» و«أو». اضغطي الزر لتبديل الدائرة بين ممتلئة وفارغة.');
+ const s=svg(c,600,130),X=v=>300+v*27,o=out(c);let a=-3,b=4,mode='and',ca=false,cb=true;
+ N(s,'line',{x1:15,y1:80,x2:585,y2:80,class:'ax'});for(let i=-10;i<=10;i++){N(s,'line',{x1:X(i),y1:73,x2:X(i),y2:87,class:'ax'});N(s,'text',{x:X(i),y:107},fm(i))}
+ const seg=N(s,'g',{}),A=dot(s,'#ef4444'),B=dot(s,'#6366f1');
+ const bar=(x1,x2)=>N(seg,'line',{x1,y1:80,x2,y2:80,class:'hl'});
+ function draw(){seg.innerHTML='';for(const[d,v,cl,col]of[[A,a,ca,'#ef4444'],[B,b,cb,'#6366f1']]){d.setAttribute('cx',X(v));d.setAttribute('cy',80);d.style.fill=cl?col:'#fff';d.style.stroke=col}
+  let t;if(mode=='and'){if(a<b){bar(X(a),X(b));t=L(`S = { x : ${fm(a)} ${ca?'≤':'<'} x ${cb?'≤':'<'} ${fm(b)} }`)}else if(a==b&&ca&&cb)t=L(`S = { ${fm(a)} }`);else t='لا توجد منطقة مشتركة: '+L('S = ∅');o.textContent=`x ${ca?'≥':'>'} ${fm(a)}  و  x ${cb?'≤':'<'} ${fm(b)}`}
+  else{if(a<b||(a==b&&(ca||cb))){bar(15,X(a));bar(X(b),585);if(a==b&&ca&&cb){}t=a==b&&(ca||cb)?'المنطقتان تغطيان الخط: '+L('S = R'):L(`x ${ca?'≤':'<'} ${fm(a)}`)+'  أو  '+L(`x ${cb?'≥':'>'} ${fm(b)}`)}else{bar(15,585);t='المنطقتان تغطيان الخط: '+L('S = R')}o.textContent=`x ${ca?'≤':'<'} ${fm(a)}  أو  x ${cb?'≥':'>'} ${fm(b)}`}
+  o.textContent=L(o.textContent.split('  ')[0])+'  '+(mode=='and'?'و':'أو')+'  '+L(o.textContent.split('  ')[2]);o.innerHTML=o.textContent+'<br><b></b>';o.querySelector('b').textContent=t}
+ const clamp=x=>Math.max(-10,Math.min(10,Math.round((x-300)/27)));
+ drag(s,A,x=>{a=clamp(x);draw()});drag(s,B,x=>{b=clamp(x);draw()});
+ const r=add('<div class="diagram-controls"></div>',c);
+ mbtn('🔁 و / أو',()=>{mode=mode=='and'?'or':'and';draw()},'',r);mbtn('⭕ الدائرة الأولى',()=>{ca=!ca;draw()},'',r);mbtn('⭕ الدائرة الثانية',()=>{cb=!cb;draw()},'',r);draw()}
+function absLine(host){const c=card(host,'📏 القيمة المطلقة = مسافة','اسحبي المركز، وغيّري نصف المسافة r.');
+ const s=svg(c,600,130),X=v=>300+v*27,o=out(c);let m=1,lt=true,r=3;
+ N(s,'line',{x1:15,y1:80,x2:585,y2:80,class:'ax'});for(let i=-10;i<=10;i++){N(s,'line',{x1:X(i),y1:73,x2:X(i),y2:87,class:'ax'});N(s,'text',{x:X(i),y:107},fm(i))}
+ const g=N(s,'g',{}),M=dot(s,'#f59e0b');
+ function draw(){g.innerHTML='';const l=m-r,h=m+r;M.setAttribute('cx',X(m));M.setAttribute('cy',80);const bar=(x1,x2)=>N(g,'line',{x1,y1:80,x2,y2:80,class:'hl'});if(lt)bar(X(l),X(h));else{bar(15,X(l));bar(X(h),585)}
+  [l,h].forEach(v=>N(g,'circle',{cx:X(v),cy:80,r:8,fill:'#fff',stroke:'#6366f1','stroke-width':3}));
+  N(g,'path',{d:`M${X(m)} 55 H${X(h)}`,class:'ax'});N(g,'text',{x:(X(m)+X(h))/2,y:45},'r = '+fm(r));
+  o.textContent=L(`|x${m?sg(-m):''}| ${lt?'<':'>'} ${r}`)+'  ←  '+(lt?L(`${fm(l)} < x < ${fm(h)}`):L(`x < ${fm(l)}`)+' أو '+L(`x > ${fm(h)}`))}
+ drag(s,M,x=>{m=Math.max(-6,Math.min(6,Math.round((x-300)/27)));draw()});
+ slider(c,'r',1,4,1,3,v=>{r=v;draw()});mbtn('🔁 أصغر / أكبر',()=>{lt=!lt;draw()},'',c);draw()}
+function machine(host){const c=card(host,'⚙️ ماكينة تركيب التطبيقات','غيّري x وشاهدي العدد يمر بالماكينة g ثم f. بدّلي الترتيب ولاحظي الفرق.');
+ const s=svg(c,600,140),o=out(c);let x=2,fg=true;const g=x=>x+1,f=x=>x*x;
+ N(s,'line',{x1:30,y1:70,x2:570,y2:70,class:'ax','stroke-dasharray':'6 6'});
+ const boxes=[200,400].map(px=>{N(s,'rect',{x:px-55,y:35,width:110,height:70,rx:18,class:'bx'});return N(s,'text',{x:px,y:128},'')});
+ const ball=N(s,'g',{}),bc=N(ball,'circle',{r:24,fill:'#f59e0b'}),bt=N(ball,'text',{y:6},'');bt.style.fill='#111';
+ const show=(px,v)=>{ball.setAttribute('transform',`translate(${px} 70)`);bt.textContent=fm(v)};
+ function reset(){const[p,q]=fg?[g,f]:[f,g];boxes[0].textContent=fg?'g(x) = x+1':'f(x) = x²';boxes[1].textContent=fg?'f(x) = x²':'g(x) = x+1';show(30,x);o.textContent=L(`(${fg?'f∘g':'g∘f'})(${fm(x)}) = ${fm(q(p(x)))}`)}
+ let run=0;const go=()=>{const id=++run,[p,q]=fg?[g,f]:[f,g],t0=performance.now();const step=t=>{if(id!=run||!s.isConnected)return;const k=Math.min(1,(t-t0)/3200),px=30+540*k;show(px,px<200?x:px<400?p(x):q(p(x)));if(k<1)requestAnimationFrame(step)};requestAnimationFrame(step)};
+ slider(c,'x',-5,5,1,2,v=>{x=v;run++;reset()});const r=add('<div class="diagram-controls"></div>',c);mbtn('▶ شغّلي الماكينة',go,'btn-primary',r);mbtn('🔁 بدّلي الترتيب',()=>{fg=!fg;run++;reset()},'',r);reset()}
+
+/* ---- الفصل 2: نموذج المساحة ---- */
+function areaModel(host){const c=card(host,'🟦 ضرب حدانيتين بالمساحات','اسحبي النقطة البيضاء لتغيير a و b. المساحة الكلية = مجموع الأربعة.');
+ const s=svg(c,400,330),o=out(c),X=90,u=22;let a=3,b=2;const g=N(s,'g',{}),h=dot(s,'#fff');h.style.stroke='#ef4444';
+ function draw(){g.innerHTML='';const w=X+a*u,hh=X+b*u;
+  [[20,20,X,X,'#6366f1','x²'],[20+X,20,a*u,X,'#0ea5e9',a+'x'],[20,20+X,X,b*u,'#10b981',b+'x'],[20+X,20+X,a*u,b*u,'#f59e0b',a*b]].forEach(([x,y,wd,ht,col,t])=>{N(g,'rect',{x,y,width:wd,height:ht,fill:col,opacity:.8,stroke:'#fff'});N(g,'text',{x:x+wd/2,y:y+ht/2+5},t)});
+  N(g,'text',{x:20+X/2,y:14},'x');N(g,'text',{x:20+X+a*u/2,y:14},a);N(g,'text',{x:9,y:20+X/2},'x');N(g,'text',{x:9,y:20+X+b*u/2},b);
+  h.setAttribute('cx',20+w);h.setAttribute('cy',20+hh);o.textContent=L(`(x + ${a})(x + ${b}) = x² + ${a+b}x + ${a*b}`)}
+ drag(s,h,(x,y)=>{a=Math.max(1,Math.min(10,Math.round((x-20-X)/u)));b=Math.max(1,Math.min(9,Math.round((y-20-X)/u)));draw()});draw()}
+function diffSq(host){const c=card(host,'✂️ لماذا a² − b² = (a−b)(a+b)؟','حرّكي المؤشر: نقص مربعاً صغيراً ثم ننقل القطعة فيصير مستطيلاً.');
+ const s=svg(c,460,250),o=out(c),A=150,B=60,x0=30,y0=30;let k=0;const g=N(s,'g',{});
+ function draw(){g.innerHTML='';const R=(x,y,w,h,col)=>N(g,'rect',{x,y,width:w,height:h,fill:col,opacity:.85,stroke:'#fff','stroke-width':2});
+  R(x0,y0,A,A-B,'#6366f1');N(g,'rect',{x:x0+A-B,y:y0+A-B,width:B,height:B,fill:'none',stroke:'#ef4444','stroke-dasharray':'6 4','stroke-width':2,opacity:1-k});
+  /* القطعة السفلية تدور وتنتقل إلى يمين القطعة العليا */
+  const w=A-B,sx=x0+w/2,sy=y0+A-B+B/2,tx=x0+A+B/2,ty=y0+w/2;const piece=N(g,'g',{transform:`translate(${sx+(tx-sx)*k} ${sy+(ty-sy)*k}) rotate(${90*k})`});N(piece,'rect',{x:-w/2,y:-B/2,width:w,height:B,fill:'#10b981',stroke:'#fff','stroke-width':2});
+  if(k>.98){N(g,'text',{x:x0+(A+B)/2,y:y0+A-B+22},'a + b');N(g,'text',{x:x0+A+B+32,y:y0+(A-B)/2+5},'a − b')}else if(k<.02){N(g,'text',{x:x0+A/2,y:y0-8},'a');N(g,'text',{x:x0+A-B/2,y:y0+A-B/2+5},'b²')}
+  o.textContent=k<.5?L('a² − b²')+' (مربع كبير ناقص مربع صغير)':L('(a − b)(a + b)')+' (مستطيل)'}
+ const sl=slider(c,'النقل',0,1,.01,0,v=>{k=v;draw()});player(c,t=>{k=(1-Math.cos(t*1.3))/2;sl.v=k;draw()});draw()}
+
+/* ---- مستوي إحداثي ---- */
+function plane(c,R=8){const s=svg(c,400,400),u=190/R,X=x=>200+x*u,Y=y=>200-y*u;for(let i=-R;i<=R;i++){N(s,'line',{x1:X(i),y1:10,x2:X(i),y2:390,class:'gr'});N(s,'line',{x1:10,y1:Y(i),x2:390,y2:Y(i),class:'gr'});if(i&&i%2==0){N(s,'text',{x:X(i),y:Y(0)+16,class:'sm'},fm(i));N(s,'text',{x:X(0)-12,y:Y(i)+4,class:'sm'},fm(i))}}
+ N(s,'line',{x1:10,y1:200,x2:390,y2:200,class:'ax'});N(s,'line',{x1:200,y1:10,x2:200,y2:390,class:'ax'});N(s,'text',{x:392,y:190},'x');N(s,'text',{x:212,y:18},'y');
+ const clip='cp'+Math.random().toString(36).slice(2);N(N(s,'clipPath',{id:clip}),'rect',{x:10,y:10,width:380,height:380});
+ return{s,X,Y,clip:`url(#${clip})`,ix:px=>Math.max(-R,Math.min(R,Math.round((px-200)/u))),iy:py=>Math.max(-R,Math.min(R,Math.round((200-py)/u)))}}
+
+/* ---- الفصل 3: نظام معادلتين + القطع المكافئ ---- */
+function system(host){const c=card(host,'✖️ الحل البياني لنظام معادلتين','اسحبي النقاط الأربع، ونقطة التقاطع هي الحل.');
+ const p=plane(c),o=out(c),pts=[[-4,-3],[4,3],[-4,4],[4,-2]],g=N(p.s,'g',{'clip-path':p.clip}),ds=pts.map((_,i)=>dot(p.s,i<2?'#ef4444':'#10b981'));
+ const eq=([x1,y1],[x2,y2])=>x1==x2?{a:1,b:0,c:x1,t:`x = ${fm(x1)}`}:(m=>({a:-m,b:1,c:y1-m*x1,t:`y = ${fm(m)}x${sg(y1-m*x1)}`}))((y2-y1)/(x2-x1));
+ function draw(){g.innerHTML='';const e=[eq(pts[0],pts[1]),eq(pts[2],pts[3])];
+  e.forEach((l,i)=>{const col=i?'#10b981':'#ef4444';const d=l.b?[[-9,l.c-l.a*-9],[9,l.c-l.a*9]]:[[l.c,-9],[l.c,9]];N(g,'line',{x1:p.X(d[0][0]),y1:p.Y(d[0][1]),x2:p.X(d[1][0]),y2:p.Y(d[1][1]),stroke:col,'stroke-width':4})});
+  pts.forEach(([x,y],i)=>{ds[i].setAttribute('cx',p.X(x));ds[i].setAttribute('cy',p.Y(y))});
+  const det=e[0].a*e[1].b-e[1].a*e[0].b;let t;if(Math.abs(det)<1e-9){const same=Math.abs(e[0].a*e[1].c-e[1].a*e[0].c)<1e-9&&Math.abs(e[0].b*e[1].c-e[1].b*e[0].c)<1e-9;t=same?'المستقيمان منطبقان: عدد لا نهائي من الحلول':'متوازيان: لا يوجد حل '+L('∅')}else{const x=(e[0].c*e[1].b-e[1].c*e[0].b)/det,y=(e[0].a*e[1].c-e[1].a*e[0].c)/det;if(Math.abs(x)<=8&&Math.abs(y)<=8)N(g,'circle',{cx:p.X(x),cy:p.Y(y),r:8,fill:'#f59e0b',class:'pulse'});t='الحل '+L(`(${fm(x)}, ${fm(y)})`)}
+  o.innerHTML=`<span style="color:#ef4444">${L(e[0].t)}</span> • <span style="color:#10b981">${L(e[1].t)}</span><br><b>${t}</b>`}
+ ds.forEach((d,i)=>drag(p.s,d,(x,y)=>{const n=[p.ix(x),p.iy(y)],q=pts[i^1];if(n[0]!=q[0]||n[1]!=q[1]){pts[i]=n;draw()}}));draw()}
+function parabola(host){const c=card(host,'🎢 المعادلة التربيعية والمميز','غيّري a و b و c: نقاط تقاطع المنحني مع محور السينات هي جذور المعادلة.');
+ const p=plane(c),o=out(c);let a=1,b=-1,cc=-6;const g=N(p.s,'g',{'clip-path':p.clip});
+ const term=()=>`${a==1?'':a==-1?'−':fm(a)}x²${b?(b<0?' − ':' + ')+(Math.abs(b)==1?'':fm(Math.abs(b)))+'x':''}${cc?sg(cc):''} = 0`;
+ function draw(){g.innerHTML='';let d='';for(let x=-9;x<=9;x+=.1){const y=a*x*x+b*x+cc;d+=(d?'L':'M')+p.X(x)+' '+p.Y(Math.max(-60,Math.min(60,y)))}N(g,'path',{d,fill:'none',stroke:a?'#6366f1':'#999','stroke-width':4});
+  if(!a){o.textContent='عندما a = 0 لا تعود المعادلة تربيعية.';return}
+  const D=b*b-4*a*cc,roots=D<0?[]:D==0?[-b/(2*a)]:[(-b-Math.sqrt(D))/(2*a),(-b+Math.sqrt(D))/(2*a)];roots.forEach(r=>N(g,'circle',{cx:p.X(r),cy:p.Y(0),r:8,fill:'#ef4444',class:'pulse'}));
+  o.innerHTML=`${L(term())}<br>${L('Δ = b² − 4ac = '+fm(D))}<br><b>${D<0?'المميز سالب: لا حل في '+L('R'):D==0?'جذر واحد مكرر '+L('x = '+fm(roots[0])):'جذران: '+L(roots.sort((x,y)=>x-y).map(fm).join(' , '))}</b>`}
+ slider(c,'a',-3,3,.5,1,v=>{a=v;draw()});slider(c,'b',-6,6,1,-1,v=>{b=v;draw()});slider(c,'c',-8,8,1,-6,v=>{cc=v;draw()});draw()}
+
+/* ---- الفصل 4 ---- */
+function slopeLab(host){const c=card(host,'⛰️ الميل ومعادلة المستقيم','اسحبي النقطتين A و B.');
+ const p=plane(c),o=out(c);let A=[-3,-2],B=[3,2];const g=N(p.s,'g',{'clip-path':p.clip}),a=dot(p.s,'#ef4444'),b=dot(p.s,'#10b981'),ta=N(p.s,'text',{},'A'),tb=N(p.s,'text',{},'B');
+ const gcd=(x,y)=>y?gcd(y,x%y):Math.abs(x)||1;const frac=(n,d)=>{if(d<0){n=-n;d=-d}const k=gcd(n,d);return d/k==1?fm(n/k):fm(n/k)+'/'+d/k};
+ function draw(){g.innerHTML='';const[x1,y1]=A,[x2,y2]=B,dx=x2-x1,dy=y2-y1;
+  if(dx){const m=dy/dx;N(g,'line',{x1:p.X(-9),y1:p.Y(y1+m*(-9-x1)),x2:p.X(9),y2:p.Y(y1+m*(9-x1)),stroke:'#6366f1','stroke-width':4})}else N(g,'line',{x1:p.X(x1),y1:10,x2:p.X(x1),y2:390,stroke:'#6366f1','stroke-width':4});
+  N(g,'path',{d:`M${p.X(x1)} ${p.Y(y1)}H${p.X(x2)}V${p.Y(y2)}`,fill:'none',stroke:'#f59e0b','stroke-width':3,'stroke-dasharray':'7 5'});
+  for(const[d,t,[x,y]]of[[a,ta,A],[b,tb,B]]){d.setAttribute('cx',p.X(x));d.setAttribute('cy',p.Y(y));t.setAttribute('x',p.X(x));t.setAttribute('y',p.Y(y)-18)}
+  let t;if(!dx)t=`الميل غير معرّف (مستقيم عمودي)<br><b>${L('x = '+fm(x1))}</b>`;else{const k=y1*dx-dy*x1;const slope=frac(dy,dx);let eq='y = '+(dy?(slope=='1'?'':slope=='−1'?'−':slope.includes('/')?'('+slope+')':slope)+'x':'')+(k?(dy?((k/dx)<0?' − ':' + '):(k/dx<0?'−':''))+frac(Math.abs(k),Math.abs(dx)):dy?'':'0');t=L(`m = (${fm(y2)} − ${fm(y1)}) / (${fm(x2)} − ${fm(x1)}) = ${slope}`)+`<br><b>${L(eq)}</b><br>${!dy?'ميل صفر: أفقي':dy*dx>0?'ميل موجب: صاعد ↗':'ميل سالب: نازل ↘'}`}o.innerHTML=t}
+ const mv=(i)=>(x,y)=>{const n=[p.ix(x),p.iy(y)],q=i?A:B;if(n[0]!=q[0]||n[1]!=q[1]){i?B=n:A=n;draw()}};drag(p.s,a,mv(0));drag(p.s,b,mv(1));draw()}
+function trig(host){const c=card(host,'📐 النسب المثلثية','اسحبي النقطة لتغيير الزاوية θ. الوتر ثابت = 1، لاحظي كيف تتغير النسب.');
+ const s=svg(c,420,330),o=out(c),R=270,x0=70,y0=290;let th=35;const g=N(s,'g',{}),h=dot(s,'#ef4444');
+ N(s,'path',{d:`M${x0+R} ${y0}A${R} ${R} 0 0 0 ${x0} ${y0-R}`,fill:'none',class:'gr'});s.appendChild(h);
+ function draw(){g.innerHTML='';const r=th*Math.PI/180,x=x0+R*Math.cos(r),y=y0-R*Math.sin(r);
+  N(g,'path',{d:`M${x0} ${y0}H${x}V${y}Z`,fill:'rgba(99,102,241,.18)'});
+  [[x0,y0,x,y0,'#10b981'],[x,y0,x,y,'#f59e0b'],[x0,y0,x,y,'#6366f1']].forEach(([a,b,d,e,col])=>N(g,'line',{x1:a,y1:b,x2:d,y2:e,stroke:col,'stroke-width':5}));
+  N(g,'path',{d:`M${x-14} ${y0}v-14h14`,fill:'none',class:'ax'});N(g,'path',{d:`M${x0+42} ${y0}A42 42 0 0 0 ${x0+42*Math.cos(r)} ${y0-42*Math.sin(r)}`,fill:'none',stroke:'#ef4444','stroke-width':3});
+  N(g,'text',{x:x0+66,y:y0-10},th+'°');N(g,'text',{x:(x0+x)/2,y:y0+24},'المجاور');N(g,'text',{x:x+34,y:(y0+y)/2},'المقابل');N(g,'text',{x:(x0+x)/2-24,y:(y0+y)/2-10},'الوتر');
+  h.setAttribute('cx',x);h.setAttribute('cy',y);o.innerHTML=[`sin ${th}° = ${Math.sin(r).toFixed(3)}`,`cos ${th}° = ${Math.cos(r).toFixed(3)}`,`tan ${th}° = ${Math.tan(r).toFixed(3)}`,`sin² + cos² = 1`].map(L).join('<br>')}
+ const sl=slider(c,'θ',5,85,1,35,v=>{th=v;draw()});drag(s,h,(x,y)=>{th=Math.max(5,Math.min(85,Math.round(Math.atan2(y0-y,x-x0)*180/Math.PI)));sl.v=th;draw()});
+ const r=add('<div class="diagram-controls"></div>',c);[30,45,60].forEach(v=>mbtn(v+'°',()=>{th=sl.v=v;draw()},'',r));draw()}
+
+/* ---- الفصل 5: مجسمات ثلاثية الأبعاد ---- */
+function solids(host){const c=card(host,'🧊 الهرم والمخروط (مجسّم دوّار)','اسحبي المجسم لتدويره، وغيّري الأبعاد.');
+ const cv=add('<canvas class="an" style="height:320px"></canvas>',c),x=cv.getContext('2d'),o=out(c);let cone=false,yaw=.6,tilt=.45,a=6,h=6;
+ function draw(){if(!cv.isConnected)return;const W=cv.clientWidth,H=cv.clientHeight,d=devicePixelRatio||1;cv.width=W*d;cv.height=H*d;x.setTransform(d,0,0,d,0,0);
+  const u=Math.min(W,H)/17,n=cone?40:4,R=cone?a/2:a/Math.SQRT2;const pr=(px,py,pz)=>{const X=px*Math.cos(yaw)-pz*Math.sin(yaw),Z=px*Math.sin(yaw)+pz*Math.cos(yaw);return[W/2+X*u,H/2-((py-h/2)*Math.cos(tilt)+Z*Math.sin(tilt))*u,Z*Math.cos(tilt)-(py-h/2)*Math.sin(tilt)]};
+  const base=[...Array(n)].map((_,i)=>{const t=2*Math.PI*i/n+Math.PI/4;return pr(R*Math.cos(t),0,R*Math.sin(t))}),top=pr(0,h,0);
+  const faces=base.map((p,i)=>[p,base[(i+1)%n],top]);faces.push(base);
+  faces.map((f,i)=>({f,i,z:f.reduce((s,p)=>s+p[2],0)/f.length})).sort((p,q)=>q.z-p.z).forEach(({f,i})=>{x.beginPath();f.forEach((p,j)=>j?x.lineTo(p[0],p[1]):x.moveTo(p[0],p[1]));x.closePath();x.fillStyle=i==n?'rgba(16,185,129,.55)':`hsla(${230+(cone?i*1.5:i*14)},80%,${55+(cone?Math.sin(i/n*6.28)*12:i*5)}%,.72)`;x.fill();x.strokeStyle=cone&&i<n?'transparent':'#fff';x.lineWidth=1.5;x.stroke()});
+  const O=pr(0,0,0);x.setLineDash([6,5]);x.strokeStyle='#ef4444';x.lineWidth=2.5;x.beginPath();x.moveTo(O[0],O[1]);x.lineTo(top[0],top[1]);x.stroke();x.setLineDash([]);x.fillStyle='#ef4444';x.font='bold 15px sans-serif';x.fillText('h',O[0]+6,(O[1]+top[1])/2);
+  const r=a/2,l=Math.hypot(r,h),P=v=>fm(v);
+  o.innerHTML=(cone?[`r = ${P(r)} , h = ${h} , ℓ = ${P(l)}`,`V = (1/3)πr²h = ${P(r*r*h/3)}π`,`A = πrℓ + πr² = ${P((r*l+r*r))}π`]:[`L = ${a} , h = ${h} , ℓ = ${P(l)}`,`V = (1/3)×${a*a}×${h} = ${P(a*a*h/3)}`,`A = ${P(2*a*l)} + ${a*a} = ${P(2*a*l+a*a)}`]).map(L).join('<br>')}
+ let px,py;cv.onpointerdown=e=>{cv.setPointerCapture(e.pointerId);px=e.clientX;py=e.clientY;cv.onpointermove=v=>{yaw+=(v.clientX-px)*.012;tilt=Math.max(-.1,Math.min(1.3,tilt+(v.clientY-py)*.008));px=v.clientX;py=v.clientY;draw()}};cv.onpointerup=cv.onpointercancel=()=>cv.onpointermove=null;
+ slider(c,'القاعدة (ضلع أو قطر)',2,8,1,6,v=>{a=v;draw()});slider(c,'الارتفاع h',2,10,1,6,v=>{h=v;draw()});
+ const r=add('<div class="diagram-controls"></div>',c);mbtn('🔁 هرم / مخروط',()=>{cone=!cone;draw()},'btn-primary',r);let last=0;player(r,t=>{yaw+=(t-last>0&&t-last<.2?t-last:.016);last=t;draw()},'🎠 دوران');requestAnimationFrame(draw)}
+function angles(host){const c=card(host,'⭕ المحيطية نصف المركزية','اسحبي A و B لتغيير القوس، واسحبي C على الدائرة: الزاوية المحيطية لا تتغير!');
+ const s=svg(c,400,370),o=out(c),cx=200,cy=185,R=150;let A=150,B=30,C=270;const g=N(s,'g',{}),hs=['#ef4444','#ef4444','#10b981'].map(v=>dot(s,v));
+ const P=t=>[cx+R*Math.cos(t*Math.PI/180),cy+R*Math.sin(t*Math.PI/180)],mod=v=>((v%360)+360)%360;
+ function draw(){g.innerHTML='';const a=P(A),b=P(B),cc=P(C);let arc=mod(B-A);const inArc=mod(C-A)<arc;const meas=inArc?360-arc:arc;const from=inArc?B:A;const s0=P(from),s1=P(from+meas);
+  N(g,'circle',{cx,cy,r:R,fill:'none',class:'ax'});N(g,'path',{d:`M${s0}A${R} ${R} 0 ${meas>180?1:0} 1 ${s1}`,fill:'none',stroke:'#f59e0b','stroke-width':8});
+  N(g,'path',{d:`M${a}L${cx},${cy}L${b}`,fill:'none',stroke:'#6366f1','stroke-width':3});N(g,'path',{d:`M${a}L${cc}L${b}`,fill:'none',stroke:'#10b981','stroke-width':3});
+  N(g,'circle',{cx,cy,r:4,class:'pt'});N(g,'text',{x:cx,y:cy-12},'O');
+  [[a,'A',A],[b,'B',B],[cc,'C',C]].forEach(([p,n,t],i)=>{hs[i].setAttribute('cx',p[0]);hs[i].setAttribute('cy',p[1]);const q=P(t);N(g,'text',{x:cx+(q[0]-cx)*1.14,y:cy+(q[1]-cy)*1.14+5},n)});
+  o.innerHTML=`القوس <b>AB</b> = المركزية = ${L(Math.round(meas)+'°')}<br><b>المحيطية ACB = ${L(fm(Math.round(meas)/2)+'°')}</b>${Math.round(meas)==180?'<br>AB قطر، فالمحيطية قائمة!':''}`}
+ const ang=(x,y)=>mod(Math.round(Math.atan2(y-cy,x-cx)*180/Math.PI));
+ drag(s,hs[0],(x,y)=>{A=ang(x,y);draw()});drag(s,hs[1],(x,y)=>{B=ang(x,y);draw()});drag(s,hs[2],(x,y)=>{C=ang(x,y);draw()});draw()}
+function thales(host){const c=card(host,'△ مبرهنة التناسب المثلثي','اسحبي رأس المثلث A، وحرّكي النقطة D. الخط DE يبقى موازياً للقاعدة BC.');
+ const s=svg(c,440,330),o=out(c),B=[50,290],C=[390,290];let A=[170,40],k=.4;const g=N(s,'g',{}),ha=dot(s,'#ef4444'),hd=dot(s,'#f59e0b');
+ function draw(){g.innerHTML='';const lerp=(p,q)=>[p[0]+(q[0]-p[0])*k,p[1]+(q[1]-p[1])*k],D=lerp(A,B),E=lerp(A,C);
+  N(g,'path',{d:`M${A}L${B}L${C}Z`,fill:'rgba(99,102,241,.14)',stroke:'#6366f1','stroke-width':3});N(g,'line',{x1:D[0],y1:D[1],x2:E[0],y2:E[1],stroke:'#f59e0b','stroke-width':4});
+  [['A',A,0,-18],['B',B,-18,8],['C',C,18,8],['D',D,-20,4],['E',E,20,4]].forEach(([n,p,dx,dy])=>N(g,'text',{x:p[0]+dx,y:p[1]+dy},n));
+  ha.setAttribute('cx',A[0]);ha.setAttribute('cy',A[1]);hd.setAttribute('cx',D[0]);hd.setAttribute('cy',D[1]);
+  const len=(p,q)=>Math.hypot(p[0]-q[0],p[1]-q[1])/40,r=(k/(1-k)).toFixed(2);
+  o.innerHTML=[`AD / DB = ${len(A,D).toFixed(2)} / ${len(D,B).toFixed(2)} = ${r}`,`AE / EC = ${len(A,E).toFixed(2)} / ${len(E,C).toFixed(2)} = ${r}`].map(L).join('<br>')+'<br><b>النسبتان متساويتان دائماً ✓</b>'}
+ drag(s,ha,(x,y)=>{A=[Math.max(40,Math.min(400,x)),Math.max(30,Math.min(200,y))];draw()});
+ drag(s,hd,(x,y)=>{const vx=B[0]-A[0],vy=B[1]-A[1];k=Math.max(.15,Math.min(.85,((x-A[0])*vx+(y-A[1])*vy)/(vx*vx+vy*vy)));draw()});draw()}
+
+/* ---- الفصل 6 ---- */
+function dice(host){const c=card(host,'🎲 التجريبي يقترب من النظري','ارمي حجرين مرات كثيرة. الأعمدة = التجريبي، والنقاط الحمراء = النظري. اضغطي على أي عمود.');
+ const s=svg(c,480,260),o=out(c);let cnt,n,sel=7;const g=N(s,'g',{});const th=k=>(6-Math.abs(k-7))/36;
+ function draw(){g.innerHTML='';for(let k=2;k<=12;k++){const x=20+(k-2)*41,f=n?cnt[k]/n:0,H=Math.min(210,f*850);const bar=N(g,'rect',{x,y:225-H,width:32,height:H,rx:6,fill:k==sel?'#f59e0b':'#6366f1'});const hit=N(g,'rect',{x,y:0,width:36,height:260,fill:'transparent'});hit.style.cursor='pointer';hit.onclick=()=>{sel=k;draw()};N(g,'circle',{cx:x+16,cy:225-th(k)*850,r:5,fill:'#ef4444'});N(g,'text',{x:x+16,y:248},k)}
+  const w=6-Math.abs(sel-7);o.innerHTML=`عدد الرميات: ${n}<br>المجموع ${sel}: النظري ${L(w+'/36 = '+th(sel).toFixed(3))}<br><b>التجريبي ${L((cnt[sel]||0)+'/'+n+(n?' = '+(cnt[sel]/n).toFixed(3):''))}</b>`}
+ const reset=()=>{cnt=Array(13).fill(0);n=0;draw()};const roll=m=>{for(let i=0;i<m;i++){cnt[2+Math.floor(Math.random()*6)+Math.floor(Math.random()*6)]++;n++}draw()};
+ const r=add('<div class="diagram-controls"></div>',c);mbtn('رمية',()=>roll(1),'',r);mbtn('100 رمية',()=>roll(100),'',r);mbtn('1000 رمية',()=>roll(1000),'btn-primary',r);mbtn('⟲ صفّري',reset,'',r);reset()}
+function space(host){const c=card(host,'🔲 فضاء العينة لحجرين','اختاري المجموع وشاهدي النتائج التي تحققه.');
+ const w=add('<div class="space" dir="ltr"></div>',c),o=out(c);let t=5;
+ function draw(){w.innerHTML='';let m=0;for(let i=1;i<=6;i++)for(let j=1;j<=6;j++){const on=i+j==t;m+=on;add(`<span class="${on?'on':''}">${i},${j}</span>`,w)}o.textContent=L(`P = ${m}/36 = ${(m/36).toFixed(3)}`)}
+ slider(c,'المجموع',2,12,1,5,v=>{t=v;draw()});draw()}
+function chart(host){const c=card(host,'📊 اكتشفي الرسم المضلل','ارفعي بداية المحور وشاهدي كيف يبدو الفرق الصغير ضخماً.');
+ const s=svg(c,360,260),o=out(c);let base=0;const g=N(s,'g',{}),v=[50,54];
+ function draw(){g.innerHTML='';const top=56,H=x=>(x-base)/(top-base)*200;v.forEach((x,i)=>{N(g,'rect',{x:80+i*130,y:230-H(x),width:70,height:H(x),rx:8,fill:i?'#10b981':'#6366f1'});N(g,'text',{x:115+i*130,y:222-H(x)},x);N(g,'text',{x:115+i*130,y:250},i?'الشركة B':'الشركة A')});N(g,'line',{x1:50,y1:230,x2:330,y2:230,class:'ax'});N(g,'text',{x:30,y:235},base);
+  o.innerHTML=`عمود B يبدو ${L(((54-base)/(50-base)).toFixed(2))} ضعف عمود A، والحقيقة ${L('1.08')} فقط.<br><b>${base?'⚠️ رسم مضلل':'✅ رسم صادق'}</b>`}
+ slider(c,'بداية المحور',0,49,1,0,x=>{base=x;draw()});draw()}
+
+const ANIM={m1:[numLine,absLine,machine],m2:[areaModel,diffSq],m3:[system,parabola],m4:[slopeLab,trig],m5:[solids,thales,angles],m6:[dice,space,chart]};
+const $=s=>document.querySelector(s);
+const app={appendChild:e=>$("#main").appendChild(e)};
+let S={};try{S=JSON.parse(localStorage.laraMath||"{}")}catch(e){}
+const save=()=>{try{localStorage.laraMath=JSON.stringify(S)}catch(e){}};
+S.done=S.done||{};S.min=S.min||{};
+let c=0,tab="l";
+const btn=(t,f,cl="btn-glass")=>`<button class="${cl}" onclick="${f}">${t}</button>`;
+function el(h){const d=document.createElement('div');d.innerHTML=h;return d.firstElementChild}
+function add(h,p){const e=el(h);(p||$("#main")).appendChild(e);return e}
+function mbtn(label,fn,cls,p){const b=add(`<button class="btn-glass ${cls==='on'?'btn-primary':cls||''}">${label}</button>`,p);b.onclick=()=>fn(b);return b}
+const shuf=a=>a.map(v=>[Math.random(),v]).sort((p,q)=>p[0]-q[0]).map(p=>p[1]);
+const CH=DATA.map(d=>({id:d.id,i:d.icon,t:d.title,unit:d.unit,topics:d.topics,
+ L:d.topics.flatMap(t=>t.points.map(p=>[p.h,p.t,p.s,p.imp,t.title,p.ex])),
+ Q:[...d.quiz.mcq.map(q=>[q[0],q[1],0]),...d.quiz.tf.map(q=>["صح أم خطأ؟ "+q[0],["صح","خطأ"],q[1]?0:1,q[2]])],
+ W:[...d.quiz.fill,...d.quiz.essay.map(q=>[q[0]+": "+q[1],q[2]])]}));
+const TABS={l:"📖 الشرح",a:"🎬 الرسوم المتحركة",t:"📝 اختبار الفصل",f:"🗂️ بطاقات",x:"🔁 أخطائي"};
+const done=h=>h.L.length?Math.round(100*h.L.filter(l=>S.done[h.id+l[0]]).length/h.L.length):0;
+function side(){$("#side").innerHTML=btn("🏠 الرئيسية","home()","chapter-nav-item")+btn("🎬 الرسوم المتحركة","animations()","chapter-nav-item")+btn("🏆 امتحان شامل","exam()","chapter-nav-item")+CH.map((h,i)=>btn(`${h.i} ${h.t}`,`open_(${i})`,"chapter-nav-item")).join("")}
+function top_(){closeModal();scrollTo(0,0)}
+function home(){top_();$("#main").innerHTML=`<section class="hero-card glass"><div class="hero-badge">✨ نسخة تفاعلية • منهج العراق</div><h1 class="hero-title"><span>ملزمة لارا</span> لمادة رياضيات الثالث المتوسط</h1><p class="hero-desc">الفصول الستة بشرح مبسط، وأمثلة محلولة خطوة خطوة، ورسوم متحركة تحركينها بإصبعك، واختبارات.</p><p class="hero-desc">المصدر: ملزمتا الأستاذ رشيد عبد الله اللهيبي والأستاذ نوار التميمي. الشرح مختصر بأسلوب مبسط، وأسئلة الاختبارات معدّة من المادة.</p></section><div class="chapters-grid">${CH.map((h,i)=>`<div class="ch-card glass" onclick="open_(${i})"><div class="ch-card-top"><div class="ch-card-icon">${h.i}</div><span class="ch-card-tag">${h.unit}</span></div><h3>${h.t}</h3><div class="ch-card-footer"><span>${h.L.length} موضوعاً • فهمتِ ${done(h)}%</span><span>${S["s"+i]!=null?"اختبارك "+S["s"+i]+"%":"ابدئي"}</span></div></div>`).join("")}<div class="ch-card glass" onclick="animations()"><div class="ch-card-top"><div class="ch-card-icon">🎬</div><span class="ch-card-tag">تفاعلي</span></div><h3>كل الرسوم المتحركة</h3><div class="ch-card-footer"><span>اسحبي وحرّكي وجرّبي</span></div></div></div>`}
+function animations(){top_();const m=$("#main");m.innerHTML=`<div class="ch-header glass"><div class="ch-header-info"><div class="ch-header-icon">🎬</div><h2>الرسوم المتحركة</h2></div>${btn("🏠 الرئيسية","home()")}</div>`;CH.forEach(h=>{add(`<h2 class="topic">${h.i} ${h.t}</h2>`,m);ANIM[h.id].forEach(f=>f(m))})}
+function open_(i,t="l"){top_();c=i;tab=t;const h=CH[c];$("#main").innerHTML=`<div class="ch-header glass"><div class="ch-header-info"><div class="ch-header-icon">${h.i}</div><h2>${h.t}</h2></div>${btn("🏠 كل الفصول","home()")}</div><div class="tabs-bar glass-subtle">${Object.entries(TABS).map(([k,v])=>btn(v,`open_(${c},'${k}')`,"tab-btn"+(k==t?" active":""))).join("")}</div><div id="body"></div>`;
+ const b=$("#body");
+ if(t=="l")learn(h,b);
+  else if(t=="a")ANIM[h.id].forEach(f=>f(b));
+  else if(t=="f")b.innerHTML=[...h.W,...h.L.filter(l=>l[3])].map(w=>`<div class="info-card glass" onclick="this.lastElementChild.hidden^=1"><h3>${w[0]}</h3><p hidden>${w[1]}</p></div>`).join("");
+ else{const all=[...h.Q.map((q,j)=>["Q",j]),...h.W.map((q,j)=>["W",j])];if(OR[h.id])all.push(["O",0]);if(CL[h.id])all.push(["C",0]);
+  const ids=t=="x"?all.filter(([k,j])=>S[c+k+j]):all;ids.length?quiz(ids):b.innerHTML=`<div class="info-card glass"><h3>لا توجد أخطاء محفوظة 🌟</h3></div>`}}
+function learn(h,b){let only=false;const prog=add('<div class="info-card glass"><h3></h3><div class="bar"><i></i></div></div>',b),up=()=>{prog.firstChild.textContent="تقدمكِ في الفصل "+done(h)+"%";prog.querySelector("i").style.width=done(h)+"%"};
+ const f=mbtn("⭐ المهم للوزاري فقط",x=>{only=!only;x.classList.toggle("btn-primary",only);draw_()},"",b);const list=add("<div></div>",b);
+ function draw_(){list.innerHTML="";let last;h.L.forEach(([title,text,simple,imp,topic,ex])=>{if(only&&!imp)return;if(topic!=last){last=topic;add(`<h2 class="topic">${topic}</h2>`,list)}
+  const card=add(`<div class="info-card glass"><h3>${imp?"⭐ ":""}${title}</h3><p>${text}</p><div class="diagram-controls"></div><div class="simple-box">${simple}</div></div>`,list),r=card.children[2],key=h.id+title;
+  const sb=card.querySelector(".simple-box");mbtn("💡 اشرح لي ببساطة",()=>sb.classList.toggle("open"),"",r);if(ex)stepper(card,ex);
+  if(window.speechSynthesis)mbtn("🔊 استمعي",()=>{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(strip(title+". "+text));u.lang="ar";speechSynthesis.speak(u)},"",r);
+  mbtn(S.done[key]?"✅ فهمتها":"فهمتها؟",x=>{if(S.done[key])delete S.done[key];else S.done[key]=1;save();x.textContent=S.done[key]?"✅ فهمتها":"فهمتها؟";up()},"",r)})}
+ up();draw_()}
+const strip=t=>t.replace(/[\u2066\u2069]/g,"");
+function stepper(card,ex){const w=add('<div class="ex"><p class="q"></p><div></div><div class="diagram-controls"></div></div>',card),[q,...steps]=ex,[qe,box,bar]=w.children;qe.textContent="✏️ "+q;let n=0,timer=null;
+ const show=()=>{if(n<steps.length){const d=add('<div class="step" dir="auto"></div>',box);d.textContent=steps[n++]}if(n==steps.length){stop();next.disabled=auto.disabled=true}};
+ const stop=()=>{clearInterval(timer);timer=null;auto.textContent="▶ شاهدي الحل"};
+ const auto=mbtn("▶ شاهدي الحل",()=>{if(timer)return stop();show();if(n<steps.length){auto.textContent="⏸ إيقاف";timer=setInterval(()=>w.isConnected?show():stop(),1300)}},"btn-primary",bar);
+ const next=mbtn("خطوة ←",()=>{stop();show()},"",bar);mbtn("⟲ من البداية",()=>{stop();box.innerHTML="";n=0;next.disabled=auto.disabled=false},"",bar)}
+/* ---- نوافذ ---- */
+function modal(h){$("#mb").innerHTML=h;$("#modal").classList.add("open")}
+function closeModal(){$("#modal").classList.remove("open")}
+function chapters(){modal(CH.map((h,i)=>btn(`${h.i} ${h.t}`,`open_(${i})`,"option-btn")).join(""))}
+function search(){modal('<input class="search-input" placeholder="ابحثي عن كلمة" oninput="find(this.value)"><div id="res"></div>')}
+function find(q){q=q.trim();$("#res").innerHTML=q?CH.flatMap((h,i)=>h.L.filter(l=>strip(l[0]+l[1]).toLowerCase().includes(q.toLowerCase())).map(l=>`<div class="info-card glass" onclick="open_(${i})"><h3>${h.i} ${l[0]}</h3><p>${l[1]}</p></div>`)).join("")||"لا توجد نتائج":""}
+function theme(){const d=document.documentElement;d.dataset.theme=d.dataset.theme=="dark"?"":"dark"}
+function exam(){top_();const items=CH.flatMap((h,i)=>shuf([...h.Q.map((q,j)=>({i,k:"Q",j})),...h.W.map((q,j)=>({i,k:"W",j}))]).slice(0,8));
+ const all=build(items,"all"),m=$("#main");let n=0,score=0;
+ (function next(){scrollTo(0,0);if(n==all.length){m.innerHTML=`<div class="score-banner glass"><h2>نتيجتك: ${score} من ${n} (${Math.round(score/n*100)}%)</h2>${btn("إعادة الامتحان","exam()")}${btn("🏠 الرئيسية","home()")}</div>`;return}
+ ask(m,all[n],`🎲 الامتحان الشامل • سؤال ${n+1} من ${all.length} • درجتك ${score}`,ok=>{if(ok)score++},()=>{n++;next()})})()}
+const KINDS={all:"🎲 متنوع",mc:"🔘 اختيارات",tf:"✔️ صح وخطأ",match:"🔗 توصيل",order:"🔢 ترتيب",cls:"🗃️ تصنيف",write:"📝 كتابي"};
+let kind="all";
+const mix=a=>a.map(v=>[Math.random(),v]).sort((p,q)=>p[0]-q[0]).map(p=>p[1]);
+const item=(i,k,j)=>k=="O"?OR[CH[i].id]:k=="C"?CL[CH[i].id]:CH[i][k][j];
+const answer=q=>q.k=="Q"?item(q.i,q.k,q.j)[1][item(q.i,q.k,q.j)[2]]:item(q.i,q.k,q.j)[1];
+const clean=w=>w.replace(/[.،؛:()]/g,"");
+const longWords=t=>t.split(/\s+/).map(clean).filter(w=>w.length>=5);
+function wrongs(q){const right=answer(q);if(q.k=="Q")return item(q.i,q.k,q.j)[1].filter(o=>o!=right);
+return mix(CH[q.i].W.map(w=>w[1]).filter(a=>a!=right)).slice(0,2)}
+function kindsFor(q){if(q.k=="O")return["order"];if(q.k=="C")return["cls"];
+ if(q.k=="W")return["write"];const a=answer(q);return a=="صح"||a=="خطأ"?["mc"]:["mc","tf"]}
+// يبني قائمة أسئلة من العناصر حسب النوع المختار
+function build(items,want){
+const groups=list=>{const out=[];const by={};list.forEach(q=>(by[q.i+q.k]=by[q.i+q.k]||[]).push(q));
+Object.values(by).forEach(g=>{g=mix(g);while(g.length){const part=[],rest=[];g.forEach(q=>(part.length<4&&!part.some(p=>answer(p)==answer(q))?part:rest).push(q));g=rest;if(part.length>1)out.push({type:"match",i:part[0].i,parts:part})}});return out};
+const single=items.filter(q=>(q.k=="Q"||q.k=="W")&&!["صح","خطأ"].includes(answer(q)));
+if(want=="match")return mix(groups(single));
+if(want!="all")return mix(items.filter(q=>kindsFor(q).includes(want)).map(q=>({...q,type:want})));
+const used={};
+const out=mix(items).map(q=>{const k=mix(kindsFor(q)).sort((a,b)=>(used[a]||0)-(used[b]||0))[0];used[k]=(used[k]||0)+1;return{...q,type:k}});
+const byCh={};groups(single).forEach(g=>byCh[g.i]=byCh[g.i]||g);
+return mix([...out,...Object.values(byCh)])}
+// يعرض سؤالاً واحداً ثم يستدعي finish(صحيح؟) و next
+function ask(box,q,head,finish,next){
+const el=(tag,cls,text)=>{const e=document.createElement(tag);e.className=cls;if(text!=null)e.textContent=text;return e};
+box.innerHTML=`<div class="question-card glass"><small>${head} • ${KINDS[q.type]}</small><p class="question-text"></p><div class="options-list"></div></div>`;
+const title=box.querySelector(".question-text"),a=box.querySelector(".options-list");
+const put=e=>(a.append(e),e);
+const button=(t,f,cls="option-btn")=>{const e=el("button",cls,t);e.onclick=()=>f(e);return put(e)};
+let over=false;
+const end=(ok,note,bad)=>{if(over)return;over=true;
+a.querySelectorAll("button,textarea").forEach(e=>e.disabled=true);
+const marks=q.parts||[q];marks.forEach(p=>{const key=p.i+p.k+p.j;(q.parts?!bad.has(p):ok)?delete S[key]:S[key]=1});save();finish(ok);
+const why=q.k=="Q"&&CH[q.i].Q[q.j][3];put(el("div","q-feedback show "+(ok?"ok":"err"),(ok?"أحسنتِ! 🌟 ":"مو صحيح. ")+(note||"")+(why?" — "+why:"")));button("التالي ←",next,"btn-glass btn-primary")};
+const choices=(list,right,note)=>{const es=mix(list).map(o=>[o,button(o,e=>{if(over)return;const ok=o==right;e.classList.add(ok?"correct":"wrong");es.find(z=>z[0]==right)[1].classList.add("correct");end(ok,note)})])};
+if(q.type=="match"){title.textContent="وصّلي كل سؤال بجوابه (اضغطي السؤال ثم الجواب)";let sel,left=q.parts.length;const bad=new Set;
+const ls=mix(q.parts),rs=mix(q.parts);
+const lb=ls.map(p=>button("❓ "+item(p.i,p.k,p.j)[0],e=>{lb.forEach(b=>b.style.outline="");e.style.outline="3px solid var(--accent)";sel=[p,e]}));
+put(el("p","", "الأجوبة:"));
+rs.forEach(p=>button(answer(p),e=>{if(!sel)return;const[s,se]=sel;if(answer(s)==answer(p)){se.disabled=e.disabled=true;se.style.outline="";se.classList.add("correct");e.classList.add("correct");sel=null;if(!--left)end(!bad.size,bad.size?"وصّلتِ الكل بعد محاولات خاطئة.":"",bad)}else{bad.add(s);e.classList.add("wrong");setTimeout(()=>e.classList.remove("wrong"),600)}}));return}
+const x=item(q.i,q.k,q.j);
+if(q.type=="order"||q.type=="arr"){const right=q.type=="order"?x[1]:x[1].split(/\s+/);
+title.textContent=q.type=="order"?x[0]:"ركّبي الجواب من الكلمات: "+x[0];
+const line=put(el("div","answer-box")),pool=put(el("div",""));pool.style.cssText="display:flex;flex-wrap:wrap;gap:8px";const got=[];
+const draw_=()=>{line.textContent=got.length?got.map(g=>g.textContent).join(q.type=="order"?" ← ":" "):"اضغطي بالترتيب الصحيح"};
+let start=mix(right);if(start.join()==right.join())start.reverse();
+start.forEach(w=>{const b=el("button","btn-glass",w);b.onclick=()=>{got.push(b);b.disabled=true;draw_()};pool.append(b)});draw_();
+button("↩️ تراجع",()=>{const b=got.pop();if(b)b.disabled=false;draw_()},"btn-glass");
+button("تحقّقي",()=>{if(got.length<right.length){line.textContent="أكملي كل الأجزاء أولاً";setTimeout(draw_,900);return}end(got.map(g=>g.textContent).join("|")==right.join("|"),"الترتيب الصحيح: "+right.join(q.type=="order"?" ← ":" "))},"btn-glass btn-primary");return}
+if(q.type=="cls"){title.textContent=x[0];const names=Object.keys(x[1]),rows=[];
+mix(names.flatMap(n=>x[1][n].map(v=>[v,n]))).forEach(([v,n])=>{const row=put(el("div","info-card glass"));row.append(el("p","",v));const wrap=el("div","diagram-controls");row.append(wrap);const r={n,pick:null,row};rows.push(r);
+names.forEach(name=>{const b=el("button","btn-glass",name);b.onclick=()=>{r.pick=name;wrap.querySelectorAll("button").forEach(z=>z.classList.toggle("btn-primary",z==b))};wrap.append(b)})});
+button("تحقّقي",e=>{if(rows.some(r=>!r.pick)){e.textContent="صنّفي كل العناصر ثم اضغطي هنا";return}rows.forEach(r=>r.row.style.outline="3px solid var("+(r.pick==r.n?"--success":"--danger")+")");const miss=rows.filter(r=>r.pick!=r.n);end(!miss.length,miss.map(r=>r.row.firstChild.textContent+": "+r.n).join(" • "))},"btn-glass btn-primary");return}
+const right=answer(q),note="الجواب: "+right;
+if(q.type=="mc"){title.textContent=x[0];choices([right,...wrongs(q)],right)}
+else if(q.type=="tf"){const truth=Math.random()<.5,shown=truth?right:mix(wrongs(q))[0];title.textContent=x[0];put(el("p","answer-box","الجواب المقترح: "+shown));choices(["✔️ صح","❌ خطأ"],truth?"✔️ صح":"❌ خطأ",note)}
+else if(q.type=="fill"){const w=mix(longWords(right).sort((p,r)=>r.length-p.length).slice(0,3))[0];
+title.textContent="أكملي الفراغ: "+x[0];put(el("p","answer-box",right.replace(w,"ـــــــــ")));
+const others=mix([...new Set(CH.flatMap((h,i)=>i==q.i?h.W.flatMap(z=>longWords(z[1])):[]))].filter(o=>!right.includes(o))).slice(0,3);choices([w,...others],w,note)}
+else{title.textContent=x[0];const t=put(el("textarea","answer-box"));t.rows=3;t.placeholder="اكتبي جوابكِ هنا";
+button("قارني مع الجواب النموذجي",e=>{e.remove();put(el("p","answer-box",note));const y=button("✅ جوابي صحيح",()=>{y.remove();n.remove();end(true)}),n=button("❌ جوابي ناقص أو خطأ",()=>{y.remove();n.remove();end(false,note)})},"btn-glass btn-primary")}}
+function quiz(ids){const b=$("#body"),items=ids.map(([k,j])=>({i:c,k,j}));
+const usable=Object.keys(KINDS).filter(k=>k=="all"||build(items,k).length);if(!usable.includes(kind))kind="all";
+b.innerHTML='<div class="diagram-controls" id="kinds" style="margin-bottom:14px"></div><div id="qbox"></div>';
+usable.forEach(k=>{const e=document.createElement("button");e.className="btn-glass"+(k==kind?" btn-primary":"");e.textContent=KINDS[k];e.onclick=()=>{kind=k;quiz(ids)};$("#kinds").append(e)});
+const list=build(items,kind).slice(0,20),box=$("#qbox");let n=0,score=0;
+(function next(){if(n==list.length){const p=Math.round(score/n*100);if(tab=="t"&&kind=="all"){S["s"+c]=p;save()}box.innerHTML=`<div class="score-banner glass"><h2>نتيجتك: ${score} من ${n} (${p}%)</h2>${btn("إعادة بأسئلة جديدة",`open_(${c},tab)`)}</div>`;return}
+ask(box,list[n],`سؤال ${n+1} من ${list.length}`,ok=>{if(ok)score++},()=>{n++;next()})})()}
+/* ===== الحاسبة الرياضية ===== */
+let cExp="",cAns=0,cDone=false;
+function calcEval(src){
+ const s=src.replace(/\s/g,"");let i=0;
+ const eat=t=>s.startsWith(t,i)?(i+=t.length,true):false;
+ const sum=()=>{let v=term();for(;;){if(eat("+"))v+=term();else if(eat("−"))v-=term();else return v}};
+ const term=()=>{let v=unary();for(;;){if(eat("×"))v*=unary();else if(eat("÷"))v/=unary();else if(i<s.length&&/^(\d|\.|\(|π|√|∛|sin|cos|tan|Ans)/.test(s.slice(i)))v*=unary();else return v}};
+ const unary=()=>eat("−")?-unary():eat("+")?unary():power();
+ const power=()=>{let v=post();if(eat("^")){const e=unary();if(v<0&&!Number.isInteger(e))throw 0;v=Math.pow(v,e)}return v};
+ const post=()=>{let v=atom();for(;;){if(eat("²"))v*=v;else if(eat("³"))v=v*v*v;else if(eat("!")){if(v<0||v>170||!Number.isInteger(v))throw 0;let f=1;for(let k=2;k<=v;k++)f*=k;v=f}else if(eat("%"))v/=100;else return v}};
+ const atom=()=>{if(eat("(")){const v=sum();if(!eat(")")&&i<s.length)throw 0;return v}
+  if(eat("√"))return Math.sqrt(post());if(eat("∛"))return Math.cbrt(post());
+  for(const f of["sin","cos","tan"])if(eat(f)){const a=post();if(f=="tan"&&Math.abs(a%180)==90)throw 0;return Math[f](a*Math.PI/180)}
+  if(eat("π"))return Math.PI;if(eat("Ans"))return cAns;
+  const m=/^(\d+(\.\d*)?|\.\d+)/.exec(s.slice(i));if(!m)throw 0;i+=m[0].length;return +m[0]};
+ const v=sum();if(i<s.length||!isFinite(v))throw 0;return v}
+const calcFmt=v=>String(+v.toPrecision(10)).replace(/-/g,"−");
+/* تبسيط الجذر: √72 = 6√2 */
+function calcHint(src){const m=/^√\(?(\d{1,9})\)?$/.exec(src);if(!m)return"";let n=+m[1],o=1;for(let k=2;k*k<=n;k++)while(n%(k*k)==0){n/=k*k;o*=k}return o>1&&n>1?`\u2066√${m[1]} = ${o}√${n}\u2069`:""}
+function calcShow(res,hint){const e=$("#cExp");if(!e)return;e.textContent=cExp||"0";e.scrollLeft=e.scrollWidth;
+ let live="";if(res==null){try{if(cExp)live="= "+calcFmt(calcEval(cExp))}catch(x){}}$("#cRes").textContent=res==null?live:res;$("#cHint").textContent=hint||""}
+function calcKey(k){
+ if(k=="C"){cExp="";cDone=false}
+ else if(k=="⌫"){cExp=cExp.replace(/(sin\(|cos\(|tan\(|Ans|√\(|∛\(|.)$/,"");cDone=false}
+ else if(k=="="){if(!cExp)return;try{const v=calcEval(cExp);cAns=v;cDone=true;return calcShow("= "+calcFmt(v),calcHint(cExp))}catch(x){return calcShow("خطأ في العملية")}}
+ else{const add_=/^(sin|cos|tan|√|∛)$/.test(k)?k+"(":k;
+  if(cDone){cExp=/^(\+|−|×|÷|\^|²|³|!|%)$/.test(k)?"Ans":"";cDone=false}
+  if(cExp.length<80)cExp+=add_}
+ calcShow()}
+function calc(){const keys=["sin","cos","tan","π","Ans","√","∛","x²","x³","xⁿ","(",")","n!","%","⌫","7","8","9","÷","C","4","5","6","×","−","1","2","3","+","=","0","."];
+ const val={"x²":"²","x³":"³","xⁿ":"^","n!":"!"};
+ modal(`<h3></h3><div class="calc" dir="ltr"><div class="screen"><div id="cExp"></div><div id="cRes"></div><div id="cHint"></div></div><div class="keys">${keys.map(k=>`<button class="btn-glass${k=="="?" btn-primary eq":k=="0"?" zero":""}" onclick="calcKey('${val[k]||k}')">${k}</button>`).join("")}</div></div><p class="mu">الزوايا بالدرجات. اكتبي √ ثم العدد ليظهر تبسيط الجذر.</p>`);
+ $("#mb h3").textContent="الحاسبة الرياضية";calcShow()}
+document.addEventListener("keydown",e=>{if(!$("#modal").classList.contains("open")||!$("#cExp"))return;const map={"*":"×","/":"÷","-":"−",Enter:"=",Backspace:"⌫",Delete:"C"};const k=map[e.key]||(/^[0-9.+()^%!=]$/.test(e.key)?e.key:null);if(k){e.preventDefault();calcKey(k)}});
+const PAL=[["أزرق","#0284c7","#6366f1"],["وردي","#db2777","#f472b6"],["بنفسجي","#7c3aed","#a855f7"],["أخضر","#059669","#14b8a6"],["برتقالي","#ea580c","#f59e0b"],["أحمر","#dc2626","#fb7185"]];
+function paint(a,b){const r=document.documentElement.style;r.setProperty("--accent",a);r.setProperty("--accent-2",b);[a,b,a,b].forEach((v,i)=>r.setProperty("--bg-blob-"+(i+1),v+"66"));try{localStorage.laraMathColor=JSON.stringify([a,b])}catch(e){}}
+function colors(){modal('<h3>🎨 اختاري اللون</h3>'+PAL.map(([n,a,b])=>`<button class="sw" title="${n}" aria-label="${n}" style="background:linear-gradient(135deg,${a},${b})" onclick="paint('${a}','${b}')"></button>`).join("")+'<p>أو لونك الخاص: <input type="color" value="#db2777" oninput="paint(this.value,this.value)"></p>')}
+try{const k=JSON.parse(localStorage.laraMathColor||"null");if(k)paint(...k)}catch(e){}
+side();home();
+</script></body></html>
